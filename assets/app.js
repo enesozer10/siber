@@ -1,5 +1,6 @@
 // Yeni ders ekleyince sadece bu listeye bir satır ekle.
 const dersler = [
+  { ad: "Siber Güvenliğe Giriş", dosya: "siber-guvenlige-giris.html" },
   { ad: "Ağ Temelleri", dosya: "ag-temelleri.html" },
   { ad: "Web Temelleri", dosya: "web-temelleri.html" },
 ];
