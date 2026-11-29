@@ -5,26 +5,129 @@ body {
     color: #2c3e50;
     line-height: 1.7;
     margin: 0;
-    padding: 30px 15px;
+    padding: 0 15px 40px;
 }
 
-/* Menü (app.js üretir) */
+/* ===== Üst çubuk ===== */
 #menu {
-    max-width: 900px;
-    margin: 0 auto 25px auto;
+    position: sticky;
+    top: 0;
+    z-index: 50;
     display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-#menu a {
+    align-items: center;
+    gap: 16px;
+    margin: 0 -15px 28px -15px;
+    padding: 12px 18px;
     background: #1e293b;
     color: #fff;
-    text-decoration: none;
-    padding: 6px 14px;
-    border-radius: 6px;
-    font-size: 0.9rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
 }
-#menu a:hover { background: #0d6efd; }
+#menu .marka {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.15rem;
+    letter-spacing: 0.3px;
+    margin-right: auto;
+}
+#menu .ust-link { color: #cbd5e1; text-decoration: none; font-size: 0.95rem; }
+#menu .ust-link:hover { color: #fff; }
+#sb-ac {
+    background: none;
+    border: 1px solid #475569;
+    color: #fff;
+    font-size: 1.2rem;
+    line-height: 1;
+    border-radius: 6px;
+    padding: 5px 10px;
+    cursor: pointer;
+}
+#sb-ac:hover { background: #334155; }
+
+/* ===== Yan menü ===== */
+#yan-menu {
+    position: fixed;
+    top: 0; bottom: 0; left: 0;
+    width: 320px;
+    max-width: 86vw;
+    background: #fff;
+    z-index: 100;
+    transform: translateX(-105%);
+    transition: transform 0.25s ease;
+    overflow-y: auto;
+    box-shadow: 4px 0 18px rgba(0,0,0,0.2);
+    padding-bottom: 30px;
+}
+.yan-acik #yan-menu { transform: none; }
+#perde { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.45); z-index: 90; }
+.yan-acik #perde { display: block; }
+.sb-ust {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 18px; background: #1e293b; color: #fff;
+    position: sticky; top: 0; z-index: 1;
+}
+.sb-ust button { background: none; border: 0; color: #fff; font-size: 1.2rem; cursor: pointer; }
+#yan-menu h3 {
+    margin: 20px 18px 6px; font-size: 0.78rem; text-transform: uppercase;
+    letter-spacing: 1px; color: #64748b;
+}
+#yan-menu ul, #yan-menu ol { list-style: none; margin: 0; padding: 0; }
+.sb-ders {
+    display: flex; justify-content: space-between; gap: 8px;
+    padding: 10px 18px; color: #1e293b; text-decoration: none; font-weight: 600;
+}
+.sb-ders small { color: #64748b; font-weight: 400; white-space: nowrap; }
+.sb-ders:hover { background: #f1f5f9; }
+.sb-ders.aktif { background: #e7f0ff; color: #0d6efd; border-left: 4px solid #0d6efd; padding-left: 14px; }
+.sb-bolum a {
+    display: block; padding: 7px 18px 7px 34px; font-size: 0.9rem;
+    color: #475569; text-decoration: none; line-height: 1.4;
+}
+.sb-bolum a:hover { background: #f8fafc; }
+.sb-bolum a.aktif { color: #0d6efd; font-weight: 700; background: #f1f6ff; }
+
+/* ===== Ana sayfa listesi ===== */
+.ana { max-width: 900px; margin: 0 auto; }
+.ana h1 { font-size: 1.7rem; color: #1a252f; margin: 10px 0 18px; }
+.ders-listesi { list-style: none; padding: 0; margin: 0 0 34px; display: grid; gap: 10px; }
+.ders-listesi a {
+    display: flex; align-items: center; gap: 14px;
+    background: #fff; padding: 16px 20px; border-radius: 10px;
+    text-decoration: none; color: #1a252f;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05); border-left: 5px solid #0d6efd;
+}
+.ders-listesi a:hover { box-shadow: 0 4px 14px rgba(13,110,253,0.2); }
+.ders-listesi .no {
+    background: #e7f0ff; color: #0d6efd; font-weight: 700;
+    border-radius: 50%; width: 30px; height: 30px;
+    display: flex; align-items: center; justify-content: center; flex: none;
+}
+.ders-listesi .ad { flex: 1; font-weight: 600; }
+.ders-listesi small { color: #64748b; white-space: nowrap; }
+
+/* ===== Bölümler arası ilerleme ===== */
+.lesson-article.gizli { display: none; }
+.pager {
+    max-width: 900px; margin: 0 auto 40px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.pager button {
+    background: #0d6efd; color: #fff; border: 0; border-radius: 8px;
+    padding: 12px 20px; font-size: 1rem; font-weight: 600; cursor: pointer;
+}
+.pager button:hover:not(:disabled) { background: #0a58ca; }
+.pager button:disabled { background: #cbd5e1; cursor: default; }
+.pg-sayac { color: #64748b; font-weight: 600; }
+
+/* ===== En üste dön ===== */
+#yukari {
+    position: fixed; right: 18px; bottom: 22px; z-index: 40;
+    width: 46px; height: 46px; border-radius: 50%; border: 0;
+    background: #1e293b; color: #fff; font-size: 1.4rem; cursor: pointer;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+    opacity: 0; pointer-events: none; transition: opacity 0.2s;
+}
+#yukari.goster { opacity: 1; pointer-events: auto; }
 
 /* Her Bir Ders Kartı */
 .lesson-article {
@@ -168,13 +271,20 @@ body {
 .lesson-code { max-width: 100%; overflow-x: auto; }
 .training-markdown pre { white-space: pre; max-width: 100%; }
 
+/* Satır içi uzun kod parçaları mobilde sayfayı taşırmasın */
+.training-markdown :not(pre) > code { overflow-wrap: anywhere; }
+.lesson-article { box-sizing: border-box; }
+@media (max-width: 600px) {
+    .lesson-article { padding: 22px 18px; }
+}
+
 /* Geniş tablolar mobilde taşmasın */
 .markdown-table { overflow-x: auto; }
 
 /* PDF çıktısı (Ctrl+P) */
 @media print {
     body { background-color: #ffffff; padding: 0; }
-    #menu { display: none; }
+    #menu, #yan-menu, #perde, .pager, #yukari { display: none; }
     .lesson-article {
         box-shadow: none;
         border: 1px solid #ddd;

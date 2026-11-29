@@ -3,20 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Siber Vatan Ders Notları</title>
+    <title>Siber Güvenlik</title>
     <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
     <nav id="menu"></nav>
-    <article class="lesson-article">
-        <header class="lesson-heading">
-            <div class="course-kicker">Siber Vatan</div>
-            <h1>Ders Notlarım</h1>
-        </header>
-        <div class="training-markdown">
-            <p>Üstteki menüden ders seç.</p>
-        </div>
-    </article>
+
+    <main class="ana">
+        <h1 id="dersler">Dersler</h1>
+        <ol id="ders-listesi" class="ders-listesi"></ol>
+
+        <section id="notlar-bolumu" hidden>
+            <h1 id="notlar">Notlarım</h1>
+            <ol id="not-listesi" class="ders-listesi"></ol>
+        </section>
+    </main>
+
     <script src="assets/app.js"></script>
 </body>
 </html>
