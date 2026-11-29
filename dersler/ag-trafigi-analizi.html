@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ağ Trafiği Analizi</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <nav id="menu"></nav>
+
+<article class="lesson-article"><header class="lesson-heading"><div class="course-kicker">Bölüm 1 / 9</div><h1>Giriş</h1></header><div class="training-markdown"><p>Ağ Trafiği Analizi, bir bilgisayar ağındaki veri paketlerinin akışını izleme ve analiz etme işlemidir. Bu analiz, ağ performansını optimize etmek, güvenlik açıklarını ve tehditleri belirlemek ve ağ kullanım trendlerini anlamak için kullanılır.</p>
+<p>Ayrıca, güvenlik standartlarının karşılanmasını da kolaylaştırır. Saldırganlar tespitten kaçınmak için yöntemlerini güncelledikleri için, güvenlik analistlerinin onları bulması ve önlem alması zorlaşabilir. Böylesi durumlarda da Ağ Trafiği Analizi önem kazanır. Bu teknoloji sıklıkla şunlar için kullanılır:</p>
+<ul>
+<li>Anormallik Tespiti: Ağdaki sıra dışı ve şüpheli trafik modellerini belirleyerek, siber saldırıların erken aşamada tespit edilmesini sağlar.</li>
+<li>Uyumluluk Raporlama: Ağ güvenliğinin ilgili yasalara ve düzenlemelere uymasını sağlamada yardımcı olur.</li>
+<li>Monitörleme: Standart dışı portlardan gelen trafiğin, şüpheli kaynakların ve HTTP hataları veya TCP sorunları gibi ağ protokolü arızalarının tespit edilmesini sağlar.</li>
+<li>Botnet Aktivitelerini ve Uzaktan Erişim Saldırılarını Tespit: Botnet tarafından kontrol edilen cihazların ağdaki faaliyetlerini izleyerek, botnet saldırılarının önlenmesine yardımcı olur.</li>
+</ul></div>
+</article>
+
+<article class="lesson-article"><header class="lesson-heading"><div class="course-kicker">Bölüm 2 / 9</div><h1>Hatırlatmalar</h1></header><div class="training-markdown"><p>Direkt olarak tcpdump ve WireShark gibi ağ analizi araçlarına ve bunların kullanımına geçmeden önce ufak bir tekrar yapmakta fayda var.</p>
+<h2 id="baslik-1" tabindex="-1">Ağ Yapıları</h2>
+<p>Ağ, birbirleriyle iletişim kurabilen birden fazla bilgisayar ve cihazdan oluşan bir sistemdir.</p>
+<p>Ağ Türleri:</p>
+<ul>
+<li>Yerel Alan Ağı (LAN): Kablolu veya kablosuz bağlantı ile sınırlı bir alanda (bina, ofis gibi) bir araya gelen cihazlar arasındaki ağdır.</li>
+<li>Geniş Alan Ağı (WAN): Şehirlerarası veya kıtalararası bağlantıları içeren geniş coğrafi alanlarda kullanılan ağdır.</li>
+<li>Metropoliten Alan Ağı (MAN): Bir şehir gibi belirli bir coğrafi bölgeyi kapsayan ağdır.</li>
+</ul>
+<p>Ağ Cihazları:</p>
+<ul>
+<li>Yönlendirici (Router): Farklı ağlar arasındaki veri paketlerini yönlendirir.</li>
+<li>Anahtar (Switch): Aynı ağdaki cihazlar arasındaki veri iletişimini sağlar.</li>
+<li>Modem: İnternet servis sağlayıcısının ağına bağlantıyı sağlar.</li>
+<li>Ağ Arabirimi Kartı (NIC): Bir bilgisayarın ağa bağlanmasını sağlar.</li>
+</ul>
+<p>Ağ Protokolü: Ağdaki cihazların birbirleriyle nasıl iletişim kuracağını tanımlayan kurallar bütünüdür. TCP/IP en yaygın kullanılan ağ protokolüdür.</p>
+<p>IP Adresi: Bir ağdaki her cihaza atanan benzersiz bir sayısal kimliktir.</p>
+<p>MAC Adresi: Bir ağ arabirimi kartına (NIC) atanan benzersiz bir fiziksel kimliktir.</p>
+<p>Alt Ağ: Bir ağın daha küçük parçalara bölünmesi, ağ trafiğini optimize etmeye ve güvenliği artırmaya yardımcı olur.</p>
+<p>VPN (Sanal Özel Ağ): İnternet üzerinden güvenli bir bağlantı kurarak özel bir ağ oluşturur.</p>
+<p>DNS (Alan Adı Sistemi): Alan adlarını IP adreslerine çevirerek internette gezinmeyi kolaylaştırır.</p>
+<p>DHCP (Dinamik Ana Bilgisayar Yapılandırma Protokolü): Ağdaki cihazlara otomatik olarak IP adresi atar.</p>
+<p>NAT (Ağ Adresi Çevirisi): Birden fazla cihazın tek bir IP adresi ile internete erişmesine olanak tanır.</p>
+<p>Güvenlik Duvarı (Firewall): Yetkisiz erişimi engellemek ve ağ güvenliğini sağlamak için kullanılır.</p>
+<h2 id="baslik-2" tabindex="-1">TCP/IP</h2>
+<p>TCP/IP (Transmission Control Protocol/Internet Protocol - İletim Denetim Protokolü/İnternet Protokolü), modern internetin ve birçok özel bilgisayar ağının temelini oluşturan bir iletişim protokolleri ailesidir.  İnternet üzerindeki cihazların birbirleriyle nasıl iletişim kurduğunu tanımlayan standartlaştırılmış bir kurallar bütünüdür.</p>
+<p>TCP/IP, farklı donanım ve yazılımlara sahip cihazların farklı ağlar üzerinden kesintisiz veri alışverişi yapabilmesini sağlar. Verilerin bir kaynaktan hedefe doğru taşınırken takip ettiği yolu, veri paketlerine bölünmesini, iletilmesini, birleştirilmesini ve hataların nasıl kontrol edileceğini tanımlar.</p>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="TCP/IP: büyüt"><img decoding="async" class="loading-image is-shown" alt="TCP/IP" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/92703b61-e6fc-4600-9ad6-5c26a104be2d/basic_TCP-IP_node-en-197a106ee.webp"></button></span></p>
+<h2 id="baslik-3" tabindex="-1">Yaygın Portlar ve Servisler</h2>
+<p>Port: Bir bilgisayar programının ağ üzerinden veri gönderip alabildiği sanal bir bağlantı noktasıdır. Her port numarası belirli bir servise ayrılmıştır.</p>
+<p>Yaygın Portlar ve Servisler:</p>
+<div class="markdown-table" tabindex="0" role="region" aria-label="Ders tablosu"><table><thead><tr><th>Port Numarası</th><th>Servis</th><th>Açıklama</th></tr></thead><tbody><tr><td>21</td><td>FTP</td><td>Dosya Transfer Protokolü</td></tr><tr><td>22</td><td>SSH</td><td>Güvenli Kabuk Protokolü</td></tr><tr><td>23</td><td>Telnet</td><td>Uzaktan Erişim Protokolü</td></tr><tr><td>25</td><td>SMTP</td><td>Basit E-posta Aktarım Protokolü</td></tr><tr><td>53</td><td>DNS</td><td>Alan Adı Sistemi</td></tr><tr><td>80</td><td>HTTP</td><td>Hiper Metin Transfer Protokolü (Web)</td></tr><tr><td>443</td><td>HTTPS</td><td>Güvenli HTTP</td></tr><tr><td>110</td><td>POP3</td><td>Postane Ofisi Protokolü 3 (Gelen E-posta)</td></tr><tr><td>143</td><td>IMAP</td><td>İnternet Mesaj Erişim Protokolü (Gelen E-posta)</td></tr><tr><td>161</td><td>SNMP</td><td>Basit Ağ Yönetim Protokolü</td></tr><tr><td>3389</td><td>RDP</td><td>Uzaktan Masaüstü Protokolü</td></tr></tbody></table></div></div>
+</article>
+
+<article class="lesson-article"><header class="lesson-heading"><div class="course-kicker">Bölüm 3 / 9</div><h1>Temel Araçlar</h1></header><div class="training-markdown"><h2 id="baslik-1" tabindex="-1">tcpdump</h2>
+<p>Güçlü bir komut satırı aracıdır. Farklı filtrelere (protokol, IP adresi, port numarası gibi) dayalı olarak bir ağ arabiriminde paketleri yakalamanızı sağlar.</p>
+<ul>
+<li>Avantajları: Son derece hızlı ve esnek, hafif, birçok Unix benzeri sistemde bulunur.</li>
+<li>Zorlukları: Grafik arayüzü yok, büyük yakalamaları analiz etmeyi zorlaştırabilir.</li>
+</ul>
+<h2 id="baslik-2" tabindex="-1">Wireshark</h2>
+<p>Zengin bir kullanıcı arayüzüne sahip popüler grafiksel paket analiz aracıdır.Kapsamlı analiz özellikleri, protokol ayrıştırıcıları ve görselleştirmeler sunar.</p>
+<ul>
+<li>Avantajları: Derin paket incelemesi, kullanıcı dostu arayüz, filtreleme yetenekleri, yakalama dosyalarını kaydetme ve yükleme yeteneği.</li>
+<li>Zorlukları: Etkili kullanmak için pratik gerekir.</li>
+</ul>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="Wireshark: büyüt"><img decoding="async" class="loading-image is-shown" alt="Wireshark" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/aeac6d5c-08d1-43c6-97cd-cb29f6799e2a/Wireshark_-_TCP-80e6120ca.webp"></button></span></p>
+<h2 id="baslik-3" tabindex="-1">Merkezi Analiz Platformları</h2>
+<h2 id="baslik-4" tabindex="-1">Elastic (ELK) Stack</h2>
+<p>Açık kaynaklı araçlardan oluşan bir pakettir. Birden fazla veri kaynağında güçlü arama ve analiz, özelleştirilebilir görselleştirmeler, büyük ölçekli izleme için ölçeklenebilirlik gibi özellikler sunar. İlk başta kurması ve ayarlama yapması zor olabilir. Aşağıdaki programlardan oluşur</p>
+<ul>
+<li>Elasticsearch: Ölçeklenebilir arama ve analiz motoru.</li>
+<li>Logstash: Log toplama ve işleme hattı.</li>
+<li>Beats (örn. Packetbeat): Ağ verileri için hafif veri taşıyıcılar</li>
+<li>Kibana: Veri görselleştirme ve gösterge panosu arayüzü.</li>
+</ul>
+<h2 id="baslik-5" tabindex="-1">SIEM (Güvenlik Bilgileri ve Olay Yönetimi)</h2>
+<p>Ağ trafiği dahil olmak üzere çeşitli günlük ve olay verilerini toplayan özel güvenlik platformları. SIEM örnekleri olarak Splunk, QRadar, ArcSight verilebilir.</p>
+<ul>
+<li>Avantajları: Farklı kaynaklardan gelen logların korelasyonu, tehdit algılama ve uyarma, olay müdahale (SOAR) desteği</li>
+<li>Zorlukları: Pahalı olabilir, karmaşık kurulum ve bakım gerektirebilir, sürekli monitörleme yapacak güvenlik analistleri gerekebilir.</li>
+</ul>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="SIEM (Güvenlik Bilgileri ve Olay Yönetimi): büyüt"><img decoding="async" class="loading-image is-shown" alt="SIEM (Güvenlik Bilgileri ve Olay Yönetimi)" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/aeac6d5c-08d1-43c6-97cd-cb29f6799e2a/splunk-cd005251a.webp"></button></span></p></div>
+</article>
+
+<article class="lesson-article"><header class="lesson-heading"><div class="course-kicker">Bölüm 4 / 9</div><h1>Ağ Analizi Süreci</h1></header><div class="training-markdown"><p>Ağ trafiği analizi, karmaşıklığı değişken bir süreçtir. Basit bir gözlemden, karmaşık veri yakalama ve analizlere kadar geniş bir yelpazede uygulanabilir.</p>
+<h2 id="baslik-1" tabindex="-1">Basit</h2>
+<p>Wireshark veya tcpdump gibi araçlar ile canlı trafik akışını izlemek, ağdaki aktiviteler hakkında genel bir fikir edinmek için faydalı bir başlangıç noktası olabilir. Bu, sorun giderme veya trafik modellerini anlama gibi basit amaçlar için kullanılabilir.</p>
+<h2 id="baslik-2" tabindex="-1">Karmaşık</h2>
+<p>Daha derinlemesine analizlerde, özellikle güvenlik odaklı çalışmalarda, NTA oldukça karmaşık bir hale gelebilir. Bu tür analizlerde ağdan veri yakalamak için taps kullanılabilir, yakalanan veriler SIEM sistemi ile entegre edilebilir ve saldırı imzalarını veya şüpheli aktiviteleri belirlemek için yakalanan paketler (PCAP dosyaları) titizlikle incelenebilir.</p>
+<h2 id="baslik-3" tabindex="-1">İş Akışı</h2>
+<p>Ama genel olarak özetleyecek olursak tüm analizler 3 adımdan oluşur.</p>
+<ol>
+<li>Ingest (Veri Alımı):</li>
+</ol>
+<ul>
+<li>Veri Yakalama: Bu adımda,  tcpdump, Wireshark veya Elastic Stack'teki Beats gibi araçları kullanarak ağ trafiği yakalanır.</li>
+<li>Toplama: Mevcut loglardan (güvenlik duvarı logları, uygulama logları, web sunucusu logları, vb.) ek veri toplanabilir. Bu, ağ etkinliğinin daha kapsamlı bir görünümünü oluşturur.</li>
+<li>Veri Saklama ve Dizine Ekleme: Yakalanan trafik, Wireshark'ta pcap dosyaları olarak saklanabilir veya Elastic Stack veya bir SIEM gibi veri depolamak ve dizin oluşturmak (indeks) için merkezi bir sisteme gönderilebilir.</li>
+</ul>
+<ol start="2">
+<li>Filter (Filtreleme):</li>
+</ol>
+<ul>
+<li>Hedeflerin Tanımlanması: Neyi aradığınıza açık olun: belirli bir saldırı tipi, sorun giderme için bir anormallik, performans sorunları vb.</li>
+<li>Arama Sorgularının Oluşturulması: Araçlarınızı kullanarak aradığınız trafik türüne uyacak filtreler oluşturun. Örneğin:
+<ul>
+<li>Belirli bir protokol (HTTP, DNS, vb.)</li>
+<li>Kaynak/hedef IP adresi ile ilgili trafik</li>
+<li>Belirli bir portları kullanan iletişim</li>
+</ul>
+</li>
+<li>Filtrelenen Verilerin İşlenmesi: Filtreler uygulandıktan sonra artık daha küçük, odaklanmış verilerle çalışıyorsunuz.</li>
+</ul>
+<ol start="3">
+<li>Analyze (Analiz):</li>
+</ol>
+<ul>
+<li>Kalıpların ve Anormalliklerin Aranması: Belirlediğiniz hedeflere bağlı olarak, filtrelenmiş trafikte dikkat çekici kalıplar ararsınız. Örneğin:
+<ul>
+<li>Trafikteki büyük artışlar veya beklenmedik düşüşler</li>
+<li>Şüpheli portlardaki veya hedef protokollerle ilgili trafik</li>
+<li>Yetkisiz erişim girişimleri belirtileri (giriş denemelerinde başarısızlıklar gibi)</li>
+</ul>
+</li>
+<li>Temel Çizginin Karşılaştırması:  'Normal' trafik nasıl görünür, bunu anlamak işleri bağlama oturtmak açısından önemlidir. Temel bir çizgi, anormallikleri tanımlamanıza yardımcı olur.</li>
+<li>Araştırma ve Raporlama: Anomali bulduğunuzda, daha derinlemesine araştırma yapmak ve nedenlerini belirlemek gerekir. Bulguları ve alınabilecek önlemleri içeren bir rapor oluşturmanız gerekebilir.</li>
+<li>Bu aşamada notlar almak (kağıt, markdown, mind-mapping vs.) ve bulguların bir özetini geçmek önem kazanır.</li>
+</ul>
+<h2 id="baslik-4" tabindex="-1">Analiz Yaklaşımı</h2>
+<h4 id="baslik-5" tabindex="-1">Önce standart protokoller</h4>
+<p>HTTP, DNS, DHCP gibi yaygın protokollerin anlaşılması önemlidir. Bu protokollerle ilgili gerçekleşen trafik ile beklentileriniz arasındaki farklar, sorun veya saldırı belirtilerini ortaya çıkarabilir.</p>
+<p>Örneğin eğer iç ağda SSH bağlantıları çok kullanılmıyorsa bir anda birden çok sunucuya yollanan SSH istekleri dikkatinizi çekmelidir.</p>
+<h4 id="baslik-6" tabindex="-1">Hedef odaklı olun</h4>
+<p>Neyi aradığınıza net bir şekilde karar verin. Performans sorunlarını mı arıyorsunuz, bir güvenlik ihlalini mi, yoksa sıra dışı durumları mı? Filtrelerinizi bu hedeflere uygun tasarlayın.</p>
+<p>Bir güvenlik ihlali araştırırken, belirli bir IP adresine yapılan tüm TCP bağlantıları filtrelenir ve bu bağlantılarda kullanılan paketlerin içerikleri (payload) analiz edilir.</p>
+<h4 id="baslik-7" tabindex="-1">Kalıpları arayın</h4>
+<p>Trafik yoğunluğundaki dalgalanmalar, sıra dışı protokoller, başarısız erişim denemeleri gibi kalıplar gözlemleyin.</p>
+<p>Birden çok client aynı anda bir sunucuya istek atıyorsa bu bir C&amp;C sunucusu olabilir.</p>
+<h4 id="baslik-8" tabindex="-1">Uçtan uca bağlantıları inceleyin</h4>
+<p>Bireysel cihazlar arasındaki iletişimlere dikkat edin. Kötü niyetli aktivitelerde şüpheli hedef IP, yetkisiz erişim denemeleri gibi göstergelere rastlayabilirsiniz.</p>
+<p>Genelde iç ağlarda clienttan clienta bağlantılar çok olmaz. Yönetici dışındaki bir istemci eğer sunucuya RDP veya VNC gibi protokoller ile bağlanmaya çalışıyorsa alarmlar çalmaya başlayabilir.</p>
+<h4 id="baslik-9" tabindex="-1">Ayrışan olayları arayın</h4>
+<p>Ağınızda normalde görülmeyen olaylar (nadir kullanılan portlar, bilinmeyen protokoller) dikkatle incelenmelidir.</p>
+<p>Örneğin bir sunucu başka bir istemci ile web sunucusu olmadığı halde 443 portu üzerinden konuşmaya başlıyorsa bu şüpheli bir olaydır.</p>
+<h4 id="baslik-10" tabindex="-1">Yardım istemekten korkmayın</h4>
+<p>Ağ trafiği analizi karmaşık olabilir. Daha deneyimli kişilerle işbirliği yapın, farklı bakış açılarından faydalanın.</p></div>
+</article>
+
+<article class="lesson-article"><header class="lesson-heading"><div class="course-kicker">Bölüm 5 / 9</div><h1>tcpdump</h1></header><div class="training-markdown"><h2 id="baslik-1" tabindex="-1">Tcpdump Temelleri</h2>
+<h3 id="baslik-2" tabindex="-1">Kurulum</h3>
+<p>Çoğu Linux dağıtımı varsayılan olarak tcpdump içerir. Yüklü değilse, dağıtımınızın paket yöneticisini kullanın:</p>
+<ul>
+<li>Debian/Ubuntu: <code>sudo apt-get install tcpdump</code></li>
+<li>RHEL/Fedora: <code>sudo dnf install tcpdump</code></li>
+</ul>
+<h3 id="baslik-3" tabindex="-1">Sürüm Doğrulama</h3>
+<p>Tcpdump kurulumunuzu ve sürümünüzü kontrol edin:</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code>which tcpdump</code></pre></div>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code>tcpdump <span class="tok-flag">--version</span></code></pre></div>
+<h3 id="baslik-4" tabindex="-1">Trafik Yakalama</h3>
+<p>Tcpdump'ı çalıştırmak için root ya da sudo'ya ihtiyacınız olabilir.</p>
+<p>Mevcut arabirimleri listelemek için</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code>tcpdump <span class="tok-flag">-D</span></code></pre></div>
+<p>Belirtilen arabirimde basit bir paket yakalama başlatmak için ('eth0' yazan yeri yakalama yapmak istediğiniz interface ile değiştirin):</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code>tcpdump <span class="tok-flag">-i</span> eth0</code></pre></div>
+<h3 id="baslik-5" tabindex="-1">Tcpdump Çıktısını Anlama</h3>
+<p>Çıktıda her satır yakalanan bir paketi temsil eder. Paketlerin formatı ise aşağıdaki gibidir</p>
+<ul>
+<li>Zaman Damgası: Paketin yakalandığı zaman.</li>
+<li>Protokol: Protokol türü (TCP, UDP, ICMP, vb.).</li>
+<li>Kaynak ve Hedef: IP adresleri ve bağlantı noktası numaraları.</li>
+<li>Paket Boyutu: Paketin bayt cinsinden uzunluğu.</li>
+<li>Ek Bilgiler: Bayraklar, sıra numaraları ve diğer protokol özel bilgiler içerebilir.</li>
+</ul>
+<p>Örneğin</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code><span class="tok-num">13</span>:<span class="tok-num">38</span>:<span class="tok-num">45.232106</span> IP <span class="tok-num">192.168.122.59</span>.<span class="tok-num">58774</span> &gt; <span class="tok-num">93.184.216.34</span>.http: Flags [.], ack <span class="tok-num">1021</span>, win <span class="tok-num">501</span>, options [nop,nop,TS val <span class="tok-num">1034903020</span> ecr <span class="tok-num">4089339606</span>], length <span class="tok-num">0</span></code></pre></div>
+<p>Paketinin formatı</p>
+<ul>
+<li>Zaman Damgası: <code>13:38:45.232106</code> - Paketin yakalandığı zaman (saat, dakika, saniye, mikro saniye).</li>
+<li>Kaynak: <code>IP 192.168.122.59.58774</code> - Paketin kaynak IP adresi ve bağlantı noktası numarası.</li>
+<li>Hedef: <code>93.184.216.34.http</code> - Paketin hedef IP adresi ve bağlantı noktası numarası (bu durumda "http" protokolüne işaret ediyor).</li>
+<li>Protokol: <code>IP</code> - Paketin protokolü (bu durumda Internet Protocol).</li>
+<li>Bayraklar: <code>Flags [.],</code> - TCP bayrakları. Bu durumda:
+<ul>
+<li><code>.</code> - ACK bayrağı set edilmiş.</li>
+<li>Diğer bayraklar (<code>SYN</code>, <code>FIN</code>, <code>RST</code>, <code>PSH</code>, <code>URG</code>) set edilmemiş.</li>
+</ul>
+</li>
+<li>ACK Numarası: <code>ack 1021</code> - Alıcı tarafından onaylanan TCP paket sırası numarası.</li>
+<li>Pencere Boyutu: <code>win 501</code> - Alıcının kabul edebileceği veri miktarı.</li>
+<li>Seçenekler: <code>options [nop,nop,TS val 1034903020 ecr 4089339606]</code> - TCP seçenekleri:
+<ul>
+<li><code>nop</code> - Boş seçenekler.</li>
+<li><code>TS val 1034903020</code> - Gönderen zaman damgası.</li>
+<li><code>ecr 4089339606</code> - Alıcı onay numarası.</li>
+</ul>
+</li>
+<li>Uzunluk: <code>length 0</code> - Paketin veri kısmının uzunluğu (bu durumda 0).</li>
+</ul>
+<h3 id="baslik-6" tabindex="-1">Trafiği Filtreleme</h3>
+<p>Tcpdump, belirli trafiğe odaklanmak için filtreleme seçenekleri içerir:</p>
+<ul>
+<li>
+<p>Protokole Göre:</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code>tcpdump 'tcp'  # Yalnızca TCP trafiği</code></pre></div>
+</li>
+<li>
+<p>Ana Bilgisayara Göre:</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code>tcpdump 'host <span class="tok-num">192.168.1.100</span>'  # Belirli bir IP adresine giden/gelen trafik</code></pre></div>
+</li>
+<li>
+<p>Bağlantı Noktasına Göre:</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code>tcpdump 'port <span class="tok-num">80</span>'  # <span class="tok-num">80</span> numaralı bağlantı noktasındaki trafik (HTTP)</code></pre></div>
+</li>
+<li>
+<p>Kombinasyonlar: or ve and gibi mantıksal operatörlerin kullanımı</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code>tcpdump 'tcp and port <span class="tok-num">22</span>' # ssh VE tcp diyebiliyoruz. </code></pre></div>
+</li>
+</ul>
+<h3 id="baslik-7" tabindex="-1">Dosya Okuma/Yazma</h3>
+<p>Daha sonra analiz edilebilecek "output.pcap" adında bir dosya oluşturmak ve okumak için</p>
+<ul>
+<li>
+<p>Yakalamaları Kaydetme:</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code>tcpdump -i eth0 -w output.pcap </code></pre></div>
+</li>
+<li>
+<p>Dosyadan Okuma:</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code>tcpdump -r output.pcap </code></pre></div>
+</li>
+</ul></div>
+</article>
+
+<article class="lesson-article"><header class="lesson-heading"><div class="course-kicker">Bölüm 6 / 9</div><h1>Wireshark ile Ağ Analizi</h1></header><div class="training-markdown"><p>Wireshark, ağ trafiğini yakalamak, incelemek ve sorun gidermek için kullanılan dünyanın önde gelen, ücretsiz ve açık kaynaklı bir paket analiz aracıdır. En popüler ve yaygın kullanılan ağ analiz araçlarından biridir.</p>
+<h2 id="baslik-1" tabindex="-1">Özellikler</h2>
+<ul>
+<li>Canlı Paket Yakalama: Wireshark, Ethernet, Wi-Fi, Bluetooth ve daha fazlasını içeren çeşitli ağ arabirimlerinden canlı trafik yakalama yeteneğine sahiptir.</li>
+<li>Derin İnceleme: Wireshark, yüzlerce protokolu (TCP, UDP, HTTP, DNS, DHCP vb.) çözümleyebilir ve bunların içeriklerini ayrıntılı olarak gösterebilir.</li>
+<li>Güçlü Filtreleme: Belirli paketleri bulmak için zengin bir filtreleme dili sağlar. Protokollere, IP adreslerine, bağlantı noktalarına ve diğer kriterlere göre filtreleyebilirsiniz.</li>
+<li>Paket Yeniden Oluşturma: Wireshark, TCP oturumlarını ve veri akışlarını yeniden yapılandırabilir. Bu, web sayfalarını, dosya aktarımlarını ve daha fazlasını yeniden yapılandırmayı mümkün kılar.</li>
+<li>Geniş Platform Desteği: Windows, macOS, Linux ve diğer işletim sistemlerinde kullanılabilir.</li>
+<li>Grafik Kullanıcı Arayüzü (GUI): Kullanıcı dostu bir arayüze sahiptir, bu da onu yeni başlayanlar için bile kullanımı kolaylaştırır.</li>
+</ul>
+<h2 id="baslik-2" tabindex="-1">Kullanmanın Şartları</h2>
+<ul>
+<li>Yeterli Ayrıcalıklar: Wireshark'ı etkili bir şekilde kullanmak için, canlı trafik yakalamak amacıyla root veya yönetici ayrıcalıklarına ihtiyacınız olabilir.</li>
+<li>Temel Ağ Bilgisi: Farklı protokol ve ağ konseptleri hakkında temel bir anlayışa sahip olmak en iyi şekilde yararlanmak için faydalıdır.</li>
+<li>Sabır: Ağ sorunlarını gidermek ve Wireshark'ı etkili bir şekilde kullanmak zaman ve sabır gerektirir.</li>
+</ul>
+<h2 id="baslik-3" tabindex="-1">Wireshark'ı Linux'a Yükleme</h2>
+<p>Çoğu Linux dağıtımı Wireshark'ı varsayılan paket depolarına dahil eder. Dağıtımınızın paket yöneticisini kullanarak kolayca kurabilirsiniz:</p>
+<p>Debian/Ubuntu:</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code>sudo apt update 
+sudo apt install wireshark</code></pre></div>
+<p>RHEL/Fedora:</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code>sudo dnf install wireshark </code></pre></div>
+<h2 id="baslik-4" tabindex="-1">Kurulum Sonrası</h2>
+<ol>
+<li>
+<p>Canlı trafik yakalama yeteneği için, Wireshark'a yeterli izinler vermeniz gerekebilir:</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code>sudo usermod -aG wireshark &lt;KULLANICI_ADI&gt; </code></pre></div>
+</li>
+<li>
+<p>Ayarların geçerli olması için oturumunuzu kapatıp yeniden açın.</p>
+</li>
+</ol>
+<p>Wireshark'ı başlatmak için şu komutu kullanın:</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code>wireshark</code></pre></div>
+<h2 id="baslik-5" tabindex="-1">Wireshark Arayüzü</h2>
+<p>Wireshark GUI Bölümleri</p>
+<ol>
+<li>
+<p>Araç Çubuğu:  Anahtar işlevlere hızlı erişim sağlar. Başlatma/durdurma, yakalama kaydetme, açma, filtre uygulama ve arayüz özelleştirme gibi temel eylemler için butonlar içerir.</p>
+</li>
+<li>
+<p>Görüntüleme Filtresi Çubuğu: Yakalanan paketleri güçlü filtreleme ifadeleriyle daraltmanıza olanak tanır. Buradaki filtreler, ekranda size neyin gösterildiğini sınırlar, ancak yakalanan verileri değiştirmez.</p>
+</li>
+<li>
+<p>Son Dosyalar: Geçerli oturumunuzda son zamanlarda açılmış olan yakalama dosyalarına hızlı erişim sağlar.</p>
+</li>
+<li>
+<p>Yakalama Filtresi ve Arabirimler: Canlı bir yakalama başlatmadan önce arayüzü seçmenize ve isteğe bağlı olarak bir yakalama filtresi tanımlamanıza olanak tanır. Yakalama filtreleri, yalnızca belirli verileri yakalamanız gerektiğinde yararlıdır.</p>
+</li>
+<li>
+<p>Durum Çubuğu: Hızlı paket sayısı, görüntülenen paketler, profil adı, zaman aralığı gibi bilgileri görüntüler. Ek olarak, potansiyel ağ sorunlarıyla ilgili mesajlar görünebilir.</p>
+</li>
+</ol>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="Wireshark Arayüzü: büyüt"><img decoding="async" class="loading-image is-loading" alt="Wireshark Arayüzü" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/4e5ed5cf-75f8-426f-bff5-36bf45f8cc8f/gui-aa72834e2.webp"></button></span></p>
+<h2 id="baslik-6" tabindex="-1">Ağ Trafiği Yakalama ve Kaydetme</h2>
+<p>Menüdeki arabirimlerden aktif olan herhangi birine çift tıklayarak ya da araç çubuğundaki yüzgeç sembolüne basarak dinleme işlemine başlayabiliriz.</p>
+<p>Yeterince paket yakaladıktan sonra yüzgecin sağındaki kırmızı kare sembolüne basarak durdurup dosya olarak kaydedebiliriz.</p>
+<h2 id="baslik-7" tabindex="-1">Kaydedilen Dosyayı Açmak</h2>
+<p>PCAP Dosyaları Yükleme</p>
+<ol>
+<li>Wireshark'ı açın</li>
+<li>Dosya Aç:</li>
+</ol>
+<ul>
+<li>"Dosya" -&gt; "Aç" seçeneğine gidin. (Ctrl + O)</li>
+<li>Alternatif olarak, çoğu sistemde dosyayı dosya yöneticinizden direkt olarak Wireshark'ın ana penceresine sürükleyip bırakabilirsiniz.</li>
+</ul>
+<ol start="3">
+<li>PCAP Dosyasını Seçin: Açılan pencereden analiz etmek istediğiniz PCAP dosyasını bulun ve seçin.</li>
+<li>Aç'a tıklayın: "Aç" düğmesine tıkladığınızda PCAP dosyası Wireshark içinde yüklenecektir.</li>
+</ol>
+<h2 id="baslik-8" tabindex="-1">Wireshark Arayüzünde PCAP Verilerini Anlamak</h2>
+<p>Wireshark arayüzü esas olarak üç bölüme ayrılmıştır:</p>
+<ol>
+<li>Paket Listesi Bölmesi:</li>
+</ol>
+<ul>
+<li>Wireshark arayüzünün üst bölümüdür.</li>
+<li>Yakalanan her paket, tek bir satırda özetlenir.</li>
+<li>Özet bilgiler paket numarası, zaman damgası, kaynak IP, hedef IP, protokol ve temel bilgi gibi detaylara sahiptir.</li>
+</ul>
+<ol start="2">
+<li>Paket Detayları Bölmesi:</li>
+</ol>
+<ul>
+<li>Arayüzün orta bölümü.</li>
+<li>Paket Listesi Bölmesi'nde seçtiğiniz bir pakete ait detaylı protokol katmanlarını gösterir (Örnek: Ethernet, IP, TCP, HTTP).</li>
+<li>Katmanları genişlettiğinizde o katmana ait başlık bilgilerini ve verileri inceyebilirsiniz.</li>
+</ul>
+<ol start="3">
+<li>Paket Baytları Bölmesi:</li>
+</ol>
+<ul>
+<li>Arayüzün alt bölümü.</li>
+<li>Paket Listesi'nde seçtiğiniz paketin ham, hexadecimal formattaki içeriğini gösterir.</li>
+</ul>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="Wireshark Arayüzünde PCAP Verilerini Anlamak: büyüt"><img decoding="async" class="loading-image is-loading" alt="Wireshark Arayüzünde PCAP Verilerini Anlamak" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/4e5ed5cf-75f8-426f-bff5-36bf45f8cc8f/packets-ba62a9dfe.webp"></button></span></p>
+<h2 id="baslik-9" tabindex="-1">Paket Detayları</h2>
+<h2 id="baslik-10" tabindex="-1">Paket Renklendirme</h2>
+<p>Varsayılan Renk Kuralları: Wireshark, yaygın protokoller ve olağan/olağan dışı aktiviteler için bir dizi varsayılan renk kuralıyla birlikte gelir. Örneğin:</p>
+<ul>
+<li>TCP trafikleri açık mor</li>
+<li>UDP trafikleri açık mavi</li>
+<li>HTTP trafikleri açık yeşil</li>
+<li>Hatalı paketler siyah</li>
+</ul>
+<p>Renklendirme Kurallarını Özelleştirme: Tercihlerinize göre özelleştirebilirsiniz.</p>
+<ol>
+<li>"View" -&gt; "Coloring Rules" menüsüne gidin.</li>
+<li>Mevcut kuralları düzenleyebilir veya yenilerini oluşturabilirsiniz.</li>
+<li>Renkler, protokollere, bağlantı noktası numaralarına veya diğer filtrelere göre ayarlanabilir.</li>
+</ol>
+<h2 id="baslik-11" tabindex="-1">Paket İnceleme</h2>
+<p>Wireshark’ın yakalanan bir paketin yapısını analiz etme ve farklı protokol katmanlarını tanımlama sürecidir. Bu, paketin her katmanındaki başlıkları ve verileri kolayca yorumlamanıza olanak tanır.</p>
+<p>Paket Detayları bölümü, yakalanan paket hakkında ayrıntılı bilgi sağlar. Burada, her protokol katmanı ile ilgili önemli bilgileri bulabilirsiniz:</p>
+<ul>
+<li>Frame (Çerçeve):  Ethernet düzeyinde bir çerçeveyi temsil eder. Kaynak ve hedef MAC adreslerini ve Ethernet tipini içerir.</li>
+<li>Network Layer (Ağ Katmanı): IP başlığı gibi ağ katmanı bilgilerini görüntüler. Kaynak ve hedef IP adreslerini içerir.</li>
+<li>Transport Layer (Taşıma Katmanı): TCP veya UDP başlığı gibi taşıma katmanı bilgilerini gösterir. Kaynak ve hedef bağlantı noktalarını içerir.</li>
+<li>Application Layer (Uygulama Katmanı): HTTP, DNS, FTP vb. gibi belirli uygulama protokollerine ilişkin verileri gösterir.</li>
+</ul>
+<h2 id="baslik-12" tabindex="-1">Paketlerde Gezinme</h2>
+<p>Wireshark büyük veri yakalamalarında analiz yapmayı kolaylaştırmak için çeşitli paketler arasında gezinme yöntemleri sunar.</p>
+<p>Packet Numbers (Paket Numaraları)</p>
+<ul>
+<li>Her pakete yakalanma sırasına göre bir numara atanır.</li>
+<li>Paket Listesi bölmesinde, en soldaki sütunda görüntülenir.</li>
+<li>İlgilendiğiniz belirli bir pakete hızlıca ulaşabilmeniz için önemli bir referanstır.</li>
+</ul>
+<p>Go to Packet (Pakete Git)</p>
+<ol>
+<li>Araç çubuğundan "Go" -&gt; "Go to Packet..." menüsüne gidin.</li>
+<li>Paket numarasını girin.</li>
+<li>"Go to Packet" düğmesine tıklayın.</li>
+</ol>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="Paketlerde Gezinme: büyüt"><img decoding="async" class="loading-image is-loading" alt="Paketlerde Gezinme" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/4e5ed5cf-75f8-426f-bff5-36bf45f8cc8f/goto-a5efb45b1.webp"></button></span></p>
+<p>Find Packets (Paketleri Bul)</p>
+<ol>
+<li>"Edit" -&gt; "Find Packet..." menüsüne gidin.</li>
+<li>Arama kriterinizi belirtin:</li>
+</ol>
+<ul>
+<li>String tabanlı arama (paket verilerinde belirli bir veri zincirini arama)</li>
+<li>Protokollere dayalı arama</li>
+<li>Belirli alanlardaki değerlere dayalı arama</li>
+</ul>
+<ol start="3">
+<li>"Find" butonuna tıklayın.</li>
+</ol>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="Paketlerde Gezinme: büyüt"><img decoding="async" class="loading-image is-loading" alt="Paketlerde Gezinme" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/4e5ed5cf-75f8-426f-bff5-36bf45f8cc8f/find-98c6d3ef7.webp"></button></span></p></div>
+</article>
+
+<article class="lesson-article"><header class="lesson-heading"><div class="course-kicker">Bölüm 7 / 9</div><h1>Yakalama Öncesi Filtreleme</h1></header><div class="training-markdown"><p>Yakalama Öncesi filtreleme, paketler ağ arayüzü tarafından alınır alınmaz yani Wireshark tarafından belleğe alınmadan önce uygulanır.</p>
+<p>Yakalama Filtreleri (Capture Filters) Wireshark'ta yakalama öncesi filtreleri tanımlamak için kullanılır. Bunlar sınırlı bir sözdizimine sahiptir ve temel olarak protokol, IP adresi, bağlantı noktası numarası veya MAC adresi gibi kriterlere dayanır. Örneğin "tcp port 80" sadece TCP port 80 trafiğini yakalar.</p>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="Ders görseli: büyüt"><img decoding="async" class="loading-image is-shown" alt="Ders görseli" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/9ab3a8ed-7fd0-4a21-b4de-daec09cea683/capture1-de8cfd164.webp"></button></span>
+<span class="lesson-image"><button class="lesson-image-open" aria-label="Ders görseli: büyüt"><img decoding="async" class="loading-image is-shown" alt="Ders görseli" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/9ab3a8ed-7fd0-4a21-b4de-daec09cea683/capture2-3b2c0d84f.webp"></button></span></p>
+<h2 id="baslik-1" tabindex="-1">Capture Filter Syntax (Yakalama Filtresi Sözdizimi)</h2>
+<p>Wireshark'ın yakalama filtreleri, paketleri yakalamayı sınırlamak için kullandığı belirli bir sözdizimi olan  BPF'ye (Berkeley Packet Filter) dayanır. Aşağıdaki temel unsurları içerir:</p>
+<ol>
+<li>Primitives (İlkel Ögeler)</li>
+</ol>
+<p>İlkel öğeler, bir paketin belirli alanlarını temsil eder. Örneğin:</p>
+<ul>
+<li><code>host 192.168.1.10</code> (192.168.1.10 IP adresine sahip bir hostu belirtmek için)</li>
+<li><code>ether src 00:11:22:33:44:55</code> (Belirli bir MAC adresini belirtmek için)</li>
+<li><code>port 80</code> (Port 80'i belirtmek için)</li>
+<li><code>tcp</code>, <code>udp</code>, <code>icmp</code> (Protokol türlerini belirtmek için)</li>
+</ul>
+<ol start="2">
+<li>Operators (Operatörler)</li>
+</ol>
+<p>İşleçler, ilkel öğeleri birleştirmemizi sağlar:</p>
+<ul>
+<li><code>and</code> (veya &amp;&amp;)</li>
+<li><code>or</code> (veya ||)</li>
+<li><code>not</code> ( değil !)</li>
+</ul>
+<ol start="3">
+<li>Parantezler</li>
+</ol>
+<p>Karmaşık ifadelerde öncelik belirtmek için parantez kullanılır.</p>
+<p>Örnek Yakalama Filtreleri</p>
+<ul>
+<li>Sadece HTTP trafiği: <code>tcp port 80</code></li>
+<li>Belirli bir IP adresinden veya adresine giden trafik: <code>host 192.168.1.10</code></li>
+<li>DNS veya HTTP trafiği: <code>port 53 or port 80</code></li>
+<li>192.168.1.10 adresine giden TCP trafiği dışındaki tüm trafik: <code>not tcp dst host 192.168.1.10</code></li>
+</ul>
+<h2 id="baslik-2" tabindex="-1">Yakalama Sonrası Filtreleme</h2>
+<p>Yakalama Sonrası filtreleme ağa gelen verinin tamamının bellekten yüklendikten sonra, belleğe zaten yüklenmiş veriler üzerinden, daha karmaşık aramalar yapmak ve yakalanan trafikte detaylı analiz ihtiyacınızda kullanılır.</p>
+<p>Görüntüleme Filtreleri (Display Filters): Wireshark'ta yakalama sonrası filtreleri tanımlamak için kullanılır. Çok daha gelişmiş, kapsamlı bir sözdizimine sahiptir, böylece çok özel gereksinimlere göre filtreleme yapılabilir.</p>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="Yakalama Sonrası Filtreleme: büyüt"><img decoding="async" class="loading-image is-loading" alt="Yakalama Sonrası Filtreleme" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/9ab3a8ed-7fd0-4a21-b4de-daec09cea683/display-e988215f1.webp"></button></span></p>
+<h2 id="baslik-3" tabindex="-1">Display Filter Syntax (Görüntüleme Filtresi Sözdizimi)</h2>
+<p>Wireshark'ın görüntüleme filtreleri genişletilmiş bir BPF sözdizimine dayanır ve şunları içerir:</p>
+<ul>
+<li>Alan Adları: Wireshark, her protokol için tanımlanmış bir dizi alan adına sahiptir. Örneğin, <code>ip.addr</code>, <code>tcp.port</code>, <code>http.request.method</code>.</li>
+<li>Karşılaştırma Operatörleri:
+<ul>
+<li><code>==</code> (Eşittir)</li>
+<li><code>!=</code> (Eşit Değildir)</li>
+<li><code>&gt;</code>  (Büyüktür)</li>
+<li><code>&lt;</code>  (Küçüktür)</li>
+<li><code>&gt;=</code> (Büyük veya Eşittir)</li>
+<li><code>&lt;=</code> (Küçük veya Eşittir)</li>
+</ul>
+</li>
+<li>Mantıksal Operatörler:
+<ul>
+<li><code>and</code> (veya &amp;&amp;)</li>
+<li><code>or</code> (veya ||)</li>
+<li><code>not</code> ( değil !)</li>
+</ul>
+</li>
+<li>Parantezler: Karmaşık ifadelerde öncelik belirtmek için parantez kullanılır.</li>
+</ul>
+<p>Örnek Görüntüleme Filtreleri</p>
+<ul>
+<li>Sadece HTTP POST İstekleri: <code>http.request.method == POST</code></li>
+<li>192.168.1.0/24 alt ağındaki tüm trafik: <code>ip.addr &gt;= 192.168.1.0 and ip.addr &lt;= 192.168.1.255</code></li>
+<li>HTTP hataları (4xx veya 5xx durum kodları): <code>http.response.code &gt;= 400 and http.response.code &lt;= 599</code></li>
+<li>Belirli boyuttaki paketler:  <code>frame.len &gt; 1000</code></li>
+</ul>
+<h2 id="baslik-4" tabindex="-1">Protokol Filtreleri</h2>
+<p>Wireshark'ın protokol filtreleri, yakalanan paketleri protokollere göre hızlı bir şekilde filtrelemenize izin verir. En yaygın kullanılan bazı ağ protokolleri için filtreler sağlar.</p>
+<h2 id="baslik-5" tabindex="-1">TCP/UDP</h2>
+<ul>
+<li>TCP: Wireshark'ta TCP trafiğini filtrelemek için filtre çubuğuna <code>tcp</code> yazın.</li>
+<li>UDP: Benzer şekilde, <code>udp</code> yazarak yalnızca User Datagram Protocol kullanan paketleri filtreleyebilirsiniz.</li>
+</ul>
+<h2 id="baslik-6" tabindex="-1">HTTP</h2>
+<ul>
+<li>Tüm HTTP trafiği: <code>http</code> filtresi, HTTP protokolünü kullanan her paketi gösterecektir.</li>
+<li>HTTP istekleri: <code>http.request</code> filtresi, yalnızca HTTP isteklerini (ör. GET, POST) görüntüler.</li>
+<li>HTTP yanıtları: <code>http.response</code> filtresi, yalnızca HTTP yanıtlarını (ör. 200 OK, 404 Not Found) gösterecektir.</li>
+<li>HTTP durum kodları: <code>http.response.code == 200</code> gibi belirli durum kodlarına göre filtreleyebilirsiniz.</li>
+</ul>
+<h2 id="baslik-7" tabindex="-1">DNS</h2>
+<ul>
+<li>Tüm DNS trafiği: <code>dns</code> filtresini kullanarak DNS sorguları ve yanıtları dahil tüm DNS trafiğini izole edebilirsiniz.</li>
+<li>DNS yanıtları: <code>dns.resp.name </code> filtresi DNS sorgularından ziyade yalnızca yanıtları görüntüler.</li>
+<li>Belirli alanlar: <code>dns.qry.name == example.com</code> gibi belirli alanlara göre filtreleme yapabilir.</li>
+</ul>
+<h2 id="baslik-8" tabindex="-1">Gelişmiş Filtreleme</h2>
+<p>Evet, Wireshark içerisinde sıkça kullanılan görüntüleme filtrelerinden bazılarını ele alalım:</p>
+<h3 id="baslik-9" tabindex="-1">Filtre: "contains"</h3>
+<p>Belirli bir alt dizeyi/karakter dizisini içeren paketleri bulur. Büyük/küçük harf duyarlıdır.</p>
+<p>Örneğin "example.com" ifadesini içeren tüm HTTP isteklerini bulmak için:</p>
+<p><code>http contains "example.com"</code></p>
+<h3 id="baslik-10" tabindex="-1">Filtre: "matches"</h3>
+<p>Belirli bir düzenli ifadeye (regular expression) uyan paketleri bulur. Düzenli ifadeler, metin içindeki kalıpları eşleştirmeyi sağlar.</p>
+<p>Örneğin 4 haneli sayıyla biten URL'leri bulmak için:</p>
+<p><code>http.request.uri matches "[0-9]{4}$" </code></p>
+<h3 id="baslik-11" tabindex="-1">Filtre: "in"</h3>
+<p>Paketleri, değerlerinin önceden tanımlanmış bir liste içinde olup olmamasına göre filtreler.</p>
+<p>Örneğin 80, 443 ve 53 portlarını kullanan trafiği bulmak için:</p>
+<p><code>tcp.port in {80, 443, 53} </code></p></div>
+</article>
+
+<article class="lesson-article"><header class="lesson-heading"><div class="course-kicker">Bölüm 8 / 9</div><h1>İstatistikler</h1></header><div class="training-markdown"><p>Wireshark'ın istatistikler sekmesi, yakalanan ağ trafiği hakkında değerli özet bilgileri sağlar. Bu bölümde öne çıkan bazı istatistik seçeneklerini ele alalım:</p>
+<h3 id="baslik-1" tabindex="-1">Resolved Addresses (Çözümlenen Adresler)</h3>
+<p>Yakalanan trafikte bulunan MAC ve IP adresleri için DNS çözümlemesi yoluyla elde edilen hostname (makine adı) bilgilerini görüntüler. İnsan tarafından okunması kolay host isimlerini kullanarak ağdaki cihazları hızlı bir şekilde tanımlamak için kullanılır.</p>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="Resolved Addresses (Çözümlenen Adresler): büyüt"><img decoding="async" class="loading-image is-shown" alt="Resolved Addresses (Çözümlenen Adresler)" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/9a250164-a055-493e-a074-a25ebb011b91/resolved-d7d9138d5.webp"></button></span></p>
+<h3 id="baslik-2" tabindex="-1">Protocol Hierarchy (Protokol Hiyerarşisi)</h3>
+<p>Yakalanan trafikte hangi protokollerin bulunduğu ve bunların göreli yüzdeleri hakkında görsel bir hiyerarşik grafik sağlar. Trafiğin temel bileşimini (örn: Ağdaki trafik %60 HTTP ise) hızlıca anlamanıza yardımcı olur.</p>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="Protocol Hierarchy (Protokol Hiyerarşisi): büyüt"><img decoding="async" class="loading-image is-shown" alt="Protocol Hierarchy (Protokol Hiyerarşisi)" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/9a250164-a055-493e-a074-a25ebb011b91/hierarchy-7119ecb22.webp"></button></span></p>
+<h3 id="baslik-3" tabindex="-1">Conversations (Konuşmalar)</h3>
+<p>Herhangi iki nokta arasındaki trafik akışlarının bir listesini gösterir. Belirli iletişimleri kolayca ayırt etmenizi sağlar ve ağdaki hangi cihazların iletişim kurduğunu anlamanıza yardımcı olur.
+Bu pencere dört sekme içerir:</p>
+<ul>
+<li>Ethernet: MAC adresleri arasındaki konuşmaları (conversations) gösterir.</li>
+<li>IP: IP adresleri arasındaki veri akışını gösterir.</li>
+<li>TCP: TCP bağlantı noktası ve IP çiftlerine göre trafiği gösterir.</li>
+<li>UDP: UDP bağlantı noktası ve IP çiftlerine göre trafiği gösterir.</li>
+</ul>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="Conversations (Konuşmalar): büyüt"><img decoding="async" class="loading-image is-shown" alt="Conversations (Konuşmalar)" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/9a250164-a055-493e-a074-a25ebb011b91/convo-6d8fec786.webp"></button></span></p>
+<h3 id="baslik-4" tabindex="-1">Endpoints (Uç Noktalar)</h3>
+<p>En çok trafik gönderen veya alan ana bilgisayarları/cihazları hızlı bir şekilde belirlemek için kullanılır. Konuşmalara benzer şekilde dört sekme içerir.</p>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="Endpoints (Uç Noktalar): büyüt"><img decoding="async" class="loading-image is-loading" alt="Endpoints (Uç Noktalar)" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/9a250164-a055-493e-a074-a25ebb011b91/ep-43f8e9a91.webp"></button></span></p>
+<h3 id="baslik-5" tabindex="-1">DNS</h3>
+<p>Yakalanan trafikteki DNS sorgularının ve yanıtlarının istatistiklerini gösterir. DNS ile ilgili sorun gidermede (örn: yavaş çözümlemeler, başarısız sorgular) ve ağda hangi alan adlarının sorgulandığını analiz etmede yararlıdır.</p>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="DNS: büyüt"><img decoding="async" class="loading-image is-loading" alt="DNS" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/9a250164-a055-493e-a074-a25ebb011b91/dns-e9d66cefc.webp"></button></span></p>
+<h3 id="baslik-6" tabindex="-1">HTTP</h3>
+<p>HTTP istek yöntemleri (GET, POST, vb.), durum kodları, istek URLleri ve bunları içeren paketler hakkındaki istatistiklerle birlikte HTTP trafiğinin derinlemesine bir analizini sağlar. Web trafiği analizi, web uygulamalarının sorunlarını giderme ve HTTP ile ilgili davranışların veya saldırıların belirlenmesi için kullanılır.</p>
+<h3 id="baslik-7" tabindex="-1">IPv4 Statistics (IPv4 İstatistikleri) ve IPv6 Statistics (IPv6 İstatistikleri)</h3>
+<p>IP paketlerinin toplam sayısı, hedef ve kaynak adresleriyle bölünmüş trafik hacmi, paket boyutuna göre paketlerin dağılımı gibi detaylı IPv4 veya IPv6 paket istatistiklerini gösterir.</p></div>
+</article>
+
+<article class="lesson-article"><header class="lesson-heading"><div class="course-kicker">Bölüm 9 / 9</div><h1>Analiz</h1></header><div class="training-markdown"><p>Wireshark'ın Analiz sekmesi, ağ trafiğini incelemek için güçlü araçlar sunar. Bu bölümde öne çıkan bazı özelliklerden bahsedelim:</p>
+<h2 id="baslik-1" tabindex="-1">TCP Akışlarını Takip Etme</h2>
+<p>Bir TCP bağlantı akışındaki tüm paketleri tek bir pencerede toplamanıza olanak tanır. Pencerede ham paket verileri yerine ilgili protokol tarafından yorumlanmış konuşmanın içeriğini görürsünüz.</p>
+<ol>
+<li>TCP akışına ait bir pakete sağ tıklayın.</li>
+<li>"Follow"  -&gt; "TCP Stream"i seçin.</li>
+<li>Açılan pencerede konuşmanın yorumlanmış içeriği görüntülenir.</li>
+</ol>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="TCP Akışlarını Takip Etme: büyüt"><img decoding="async" class="loading-image is-shown" alt="TCP Akışlarını Takip Etme" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/7add0045-e38b-4976-b2cf-6b5058745270/tcpstream-ef49245b0.webp"></button></span></p>
+<h2 id="baslik-2" tabindex="-1">Belirli TCP Akışını Filtreleme</h2>
+<p>Diğer trafikler arasında belirli bir konuşmayı analiz etmeyi kolaylaştırır. Bir TCP akışıyla ilgili olan tüm paketleri izole etmek istiyorsanız bu özellik çok yardımcı olur.</p>
+<ol>
+<li>TCP akışındaki bir pakete sağ tıklayın.</li>
+<li>"Apply as Filter" -&gt; "Selected" seçeneğini belirleyin. (Ya da "Prepare as Filter" seçeneğini kullanarak bu akış için bir filtre butonu oluşturabilirsiniz.)</li>
+<li>Wireshark, yalnızca o akışa ait paketleri gösterecektir.</li>
+</ol>
+<h2 id="baslik-3" tabindex="-1">Arayüzden Dosya Çıkarma</h2>
+<p>Wireshark, HTTP, FTP vb. protokollerle aktarılan dosyaları doğrudan yakalama dosyalarından çıkarmanıza olanak tanır.</p>
+<p>Kullanım Adımları:</p>
+<p>File &gt; Export Objects &gt; HTTP seçin</p>
+<p>Ya da</p>
+<ol>
+<li>Dosya içeren pakete sağ tıklayın.</li>
+<li>"Follow" -&gt; protokol (örneğin, "HTTP Stream") seçeneğini seçin.</li>
+<li>Açılan pencerede "Save As" butonuna tıklayın.</li>
+<li>Dosyayı kaydetmek için bir konum seçin.</li>
+</ol>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="Arayüzden Dosya Çıkarma: büyüt"><img decoding="async" class="loading-image is-shown" alt="Arayüzden Dosya Çıkarma" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/7add0045-e38b-4976-b2cf-6b5058745270/export-f6b371c00.webp"></button></span></p></div>
+</article>
+
+    <script src="../assets/app.js"></script>
+</body>
+</html>

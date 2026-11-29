@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Olay Müdahale Yaşam Döngüsü</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <nav id="menu"></nav>
+
+    <article class="lesson-article"><header class="lesson-heading"><div class="course-kicker">Bölüm 1 / 10</div><h1>Giriş</h1></header><div class="training-markdown"><p>Siber güvenlik dünyasında, "hacklenmeyecek sistem yoktur, henüz hacklenmemiş sistem vardır" sözü yaygın bir gerçeği yansıtır. Kurumlar ne kadar güçlü güvenlik önlemleri alırlarsa alsınlar, siber saldırganlar her zaman bir açık bulma potansiyeline sahiptir. İşte bu noktada <strong>Olay Müdahale (Incident Response - IR)</strong> devreye girer.</p>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="Ders görseli: büyüt"><img decoding="async" class="loading-image is-shown" alt="Ders görseli" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/b8f415dc-9d5c-4d01-a692-e3dc1fa2a5af/ir-center-720eabbea.webp"></button></span></p>
+<h2 id="baslik-1" tabindex="-1">Olay Müdahale Nedir?</h2>
+<p>Olay Müdahale, bir kuruluşun siber güvenlik olaylarını (siber saldırı, veri sızıntısı vb.) tespit etme, analiz etme, kontrol altına alma ve bu olayların sonuçlarını yönetme sürecidir. Temel amaç, saldırının verdiği zararı en aza indirmek, kurtarma süresini (Recovery Time) kısaltmak ve maliyetleri düşürmektir.</p>
+<p>Profesyonel bir Olay Müdahale süreci şunları sağlar:</p>
+<ul>
+<li><strong>Hızlı Müdahale:</strong> Olayın hemen fark edilip aksiyon alınması.</li>
+<li><strong>Düzenli Yaklaşım:</strong> Panik yerine önceden belirlenmiş prosedürlerin uygulanması.</li>
+<li><strong>Veri Bütünlüğü:</strong> Delillerin (evidence) yasal süreçlere uygun şekilde toplanması.</li>
+<li><strong>Sürekli İyileştirme:</strong> Yaşanan olaydan ders çıkararak güvenlik duruşunun güçlendirilmesi.</li>
+</ul>
+<h2 id="baslik-2" tabindex="-1">Temel Kavramlar</h2>
+<p>Olay müdahale sürecini anlamak için bazı temel terimlere hakim olmak gerekir:</p>
+<h3 id="baslik-3" tabindex="-1">1. Event (Olay) vs. Incident (Vaka/Güvenlik İhlali)</h3>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="1. Event (Olay) vs. Incident (Vaka/Güvenlik İhlali): büyüt"><img decoding="async" class="loading-image is-shown" alt="1. Event (Olay) vs. Incident (Vaka/Güvenlik İhlali)" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/b8f415dc-9d5c-4d01-a692-e3dc1fa2a5af/event-vs-incident-3efc7c48e.webp"></button></span></p>
+<p>Bu iki terim sıklıkla karıştırılır ancak aralarında önemli bir fark vardır:</p>
+<ul>
+<li><strong>Event:</strong> Bir sistem veya ağda meydana gelen gözlemlenebilir herhangi bir durumdur.
+<ul>
+<li><em>Örnek:</em> Bir kullanıcının dosya paylaşımına bağlanması, bir sunucunun yeniden başlatılması, bir web isteğinin gelmesi.</li>
+</ul>
+</li>
+<li><strong>Incident (Security Incident):</strong> Bir güvenlik politikasının ihlali veya güvenlik riski oluşturan olaydır. Her incident bir event'tir, ancak her event bir incident değildir.
+<ul>
+<li><em>Örnek:</em> Yetkisiz bir kullanıcının veritabanına erişmeye çalışması, sisteme Ransomware bulaşması, DDoS saldırısı.</li>
+</ul>
+</li>
+</ul>
+<h3 id="baslik-4" tabindex="-1">2. CSIRT, CERT ve SOC</h3>
+<p>Olay müdahale ekipleri genellikle şu kısaltmalarla anılır:</p>
+<ul>
+<li><strong>CSIRT (Computer Security Incident Response Team):</strong> Odak noktası doğrudan olay müdahalesidir. Olayı analiz eder, müdahale eder ve raporlar.</li>
+<li><strong>CERT (Computer Emergency Response Team):</strong> Genellikle CSIRT ile eş anlamlı kullanılır, ancak bazen ülke veya sektör çapındaki koordinasyon merkezlerini ifade eder (örneğin TR-CERT).</li>
+<li><strong>SOC (Security Operations Center):</strong> 7/24 izleme (monitoring) yapan, alarmları (alert) ilk karşılayan ve analiz eden merkezdir. SOC analistleri genellikle "Tier 1" seviyesinde ilk müdahaleyi yapar ve durumu gerekirse CSIRT ekibine (Tier 2/3) yönlendirir (escalation).</li>
+</ul>
+<h2 id="baslik-5" tabindex="-1">Olay Müdahale Neden Gereklidir?</h2>
+<p>İyi yapılandırılmış bir IR süreci olmayan kurumlar, bir saldırı anında şu sorunlarla karşılaşır:</p>
+<ol>
+<li><strong>Panik ve Kaos:</strong> Kimin ne yapacağının belli olmaması.</li>
+<li><strong>Delil Kaybı:</strong> Sistemlerin yanlışlıkla kapatılması veya logların silinmesi sonucu saldırının kaynağının bulunamaması.</li>
+<li><strong>Sürecin Uzaması:</strong> Saldırganın ağda günlerce, hatta aylarca (Dwell Time) kalması.</li>
+<li><strong>İtibar Kaybı:</strong> Müşterilere ve kamuoyuna yanlış veya geç bilgi verilmesi.</li>
+</ol>
+<h2 id="baslik-6" tabindex="-1">Olay Müdahale Döngüsü'ne Genel Bakış</h2>
+<p>Olay müdahale düz bir çizgi değil, bir döngüdür. Bir olay bittiğinde süreç tamamlanmaz; elde edilen tecrübelerle "Hazırlık" aşaması güçlendirilir.</p>
+<p>Bu eğitimde, endüstride en çok kabul gören modeller üzerinden (NIST ve SANS) bu döngünün her bir adımını en ince teknik detayına kadar inceleyeceğiz. Hazırlık aşamasında hangi logların açılması gerektiğinden, analiz aşamasında bir <code>shell.php</code> dosyasının HTTP trafiğinde nasıl göründüğüne kadar derinlemesine bir yolculuğa çıkacağız.</p>
+<p>Bir sonraki bölümde, bu süreci yöneten standart frameworkleri inceleyerek temelimizi sağlamlaştıracağız.</p></div>
+</article>
+
+<article class="lesson-article"><header class="lesson-heading"><div class="course-kicker">Bölüm 2 / 10</div><h1>Olay Müdahale Frameworkleri</h1></header><div class="training-markdown"><p>Olay müdahale süreçlerini standartlaştırmak için dünya genelinde kabul görmüş iki ana framework bulunmaktadır: <strong>NIST</strong> (National Institute of Standards and Technology) ve <strong>SANS</strong> Enstitüsü modelleri. Her iki model de benzer adımları içerir, ancak isimlendirme ve gruplandırma açısından küçük farklar gösterirler.</p>
+<p>Bir Siber Güvenlik Analisti olarak bu adımları ezbere bilmek değil, mantığını kavramak ve bir olay anında nerede olduğunuzu ("Şu an Sınırlama aşamasındayım") bilmek hayati önem taşır.</p>
+<h2 id="baslik-1" tabindex="-1">1. NIST SP 800-61 Rev. 2 (The NIST Model)</h2>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="1. NIST SP 800-61 Rev. 2 (The NIST Model): büyüt"><img decoding="async" class="loading-image is-shown" alt="1. NIST SP 800-61 Rev. 2 (The NIST Model)" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/6b6b1992-ccf4-4be8-81c7-279bfc11e485/nist-ir-model-1ccc96bc7.webp"></button></span></p>
+<p>NIST'in "Computer Security Incident Handling Guide" dokümanında tanımlanan model, süreci 4 ana başlıkta toplar:</p>
+<ol>
+<li><strong>Preparation (Hazırlık):</strong> Olay öncesi yapılan tüm çalışmalar.</li>
+<li><strong>Detection &amp; Analysis (Tespit ve Analiz):</strong> Olayın fark edilmesi ve doğrulama süreci.</li>
+<li><strong>Containment, Eradication, &amp; Recovery (Sınırlama, Etkisiz Hale Getirme ve Kurtarma):</strong> Saldırının durdurulması, temizlenmesi ve sistemin geri yüklenmesi. (NIST bu üç adımı tek bir evre olarak gruplar çünkü bu adımlar genellikle iç içe geçer).</li>
+<li><strong>Post-Incident Activity (Olay Sonrası Aktiviteler):</strong> Ders çıkarma ve raporlama.</li>
+</ol>
+<h2 id="baslik-2" tabindex="-1">2. SANS PICERL Model</h2>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="2. SANS PICERL Model: büyüt"><img decoding="async" class="loading-image is-shown" alt="2. SANS PICERL Model" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/6b6b1992-ccf4-4be8-81c7-279bfc11e485/sans-ir-model-4c53baa12.webp"></button></span></p>
+<p>SANS Enstitüsü, süreci daha ayrıntılı bir şekilde 6 adıma böler (PICERL kısaltmasıyla bilinir):</p>
+<ol>
+<li><strong>P</strong>reparation (Hazırlık)</li>
+<li><strong>I</strong>dentification (Tanımlama/Tespit)</li>
+<li><strong>C</strong>ontainment (Sınırlama)</li>
+<li><strong>E</strong>radication (Etkisiz Hale Getirme)</li>
+<li><strong>R</strong>ecovery (Kurtarma)</li>
+<li><strong>L</strong>essons Learned (Ders Çıkarma)</li>
+</ol>
+<h3 id="baslik-3" tabindex="-1">Karşılaştırma Tablosu</h3>
+<p>Aşağıdaki tablo, iki modelin birbiriyle nasıl eşleştiğini gösterir:</p>
+<div class="markdown-table" tabindex="0" role="region" aria-label="Ders tablosu"><table><thead><tr><th style="text-align: left;">NIST Aşaması</th><th style="text-align: left;">SANS Aşaması</th><th style="text-align: left;">Açıklama</th></tr></thead><tbody><tr><td style="text-align: left;"><strong>Preparation</strong></td><td style="text-align: left;"><strong>Preparation</strong></td><td style="text-align: left;">Ekibin kurulması, araçların hazırlanması, politika oluşturma.</td></tr><tr><td style="text-align: left;"><strong>Detection &amp; Analysis</strong></td><td style="text-align: left;"><strong>Identification</strong></td><td style="text-align: left;">Olayın varlığının doğrulanması, kapsamının belirlenmesi.</td></tr><tr><td style="text-align: left;"><strong>Containment, Eradication, &amp; Recovery</strong></td><td style="text-align: left;"><strong>Containment</strong></td><td style="text-align: left;">Saldırının yayılmasının engellenmesi (Ağdan izole etme vb.).</td></tr><tr><td style="text-align: left;"><strong>Containment, Eradication, &amp; Recovery</strong></td><td style="text-align: left;"><strong>Eradication</strong></td><td style="text-align: left;">Kök nedenin (Root Cause) temizlenmesi (Malware silme, yama geçme).</td></tr><tr><td style="text-align: left;"><strong>Containment, Eradication, &amp; Recovery</strong></td><td style="text-align: left;"><strong>Recovery</strong></td><td style="text-align: left;">Sistemlerin normal operasyona döndürülmesi ve izlenmesi.</td></tr><tr><td style="text-align: left;"><strong>Post-Incident Activity</strong></td><td style="text-align: left;"><strong>Lessons Learned</strong></td><td style="text-align: left;">"Ne yanlış gitti? Ne iyi yapıldı?" sorularının cevaplanması.</td></tr></tbody></table></div>
+<h2 id="baslik-4" tabindex="-1">Hangi Modeli Kullanmalıyız?</h2>
+<p>Sektörde genellikle <strong>SANS PICERL</strong> modeli, adımları daha net ayırdığı için operasyonel süreçlerde (Playbook hazırlarken) daha sık referans alınır. Ancak resmi raporlamalarda ve uyumluluk (compliance) süreçlerinde NIST standartlarına atıfta bulunulur.</p>
+<p>Bu eğitim serisinde, konuyu en detaylı ve anlaşılır şekilde işleyebilmek için <strong>SANS PICERL</strong> modelinin 6 aşamasını temel alarak ilerleyeceğiz. Her bir aşamayı ayrı bir bölüm olarak, teknik derinliğiyle ele alacağız.</p>
+<h2 id="baslik-5" tabindex="-1">"The Golden Hour" (Altın Saat) Kavramı</h2>
+<p>Hangi framework'ü kullanırsanız kullanın, olay müdahalesinde zaman en kritik faktördür. Tıpta olduğu gibi siber güvenlikte de "Golden Hour" kavramı vardır. Bir saldırı tespit edildikten sonraki ilk saatler, saldırganın izlerini sürmek ve zararı sınırlamak için en kritik zamandır.</p>
+<ul>
+<li>Saldırganlar genellikle tespitten kaçınmak için logları silmeye veya lateral movement (yanal hareket) ile başka sistemlere sıçramaya çalışırlar.</li>
+<li>Doğru bir IR framework'ü uygulamak, bu kritik saatlerde paniklemeyi önler ve analistin "Şimdi ne yapmalıyım?" sorusuna anında cevap bulmasını sağlar.</li>
+</ul>
+<p>Bir sonraki bölümde, olay gerçekleşmeden önce yapılması gerekenleri kapsayan <strong>Hazırlık (Preparation)</strong> aşaması ile sürece başlıyoruz.</p></div>
+</article>
+
+<article class="lesson-article"><header class="lesson-heading"><div class="course-kicker">Bölüm 3 / 10</div><h1>Hazırlık Aşaması</h1></header><div class="training-markdown"><p>Olay Müdahale döngüsünün en önemli ama genellikle en çok ihmal edilen aşaması Hazırlık (Preparation) aşamasıdır. Bir yangın çıktığında itfaiye ekibinin hortumlarının çalışmadığını veya suyunun olmadığını fark etmesi felakettir. Siber güvenlikte de saldırı anında logların tutulmadığını veya yedeklerin çalışmadığını fark etmek aynı etkiyi yaratır.</p>
+<p>Hazırlık aşaması iki ana kategoriye ayrılır:</p>
+<ol>
+<li><strong>İnsanlar ve Süreçler (People &amp; Process):</strong> Politika, eğitim ve organizasyon.</li>
+<li><strong>Teknoloji ve Veri (Technology &amp; Data):</strong> Araçlar, loglama, baselining.</li>
+</ol>
+<h2 id="baslik-1" tabindex="-1">1. İnsanlar ve Süreçler</h2>
+<h3 id="baslik-2" tabindex="-1">Ekip Yapısı ve İletişim</h3>
+<p>Bir olay anında kimin aranacağı belli olmalıdır. İletişim listesi (Call Tree) hazırlanmalı ve güncel tutulmalıdır.</p>
+<ul>
+<li><strong>Primary Contact:</strong> Olayı teknik olarak yönetecek kişi.</li>
+<li><strong>Escalation:</strong> Olayın boyutu büyüdüğünde haber verilecek yöneticiler (CISO, CTO).</li>
+<li><strong>Legal &amp; PR:</strong> Hukuk birimi ve halkla ilişkiler (gerekirse).</li>
+</ul>
+<h3 id="baslik-3" tabindex="-1">Politikalar ve Prosedürler</h3>
+<p>Kurumun "Olay Müdahale Politikası" yazılı olmalıdır. Hangi durumun "olay" sayılacağı, kimin hangi yetkiye sahip olduğu (örneğin sunucuyu fişten çekme yetkisi kimde?) önceden belirlenmelidir.</p>
+<h3 id="baslik-4" tabindex="-1">Eğitim ve Simülasyonlar</h3>
+<p>Ekip, gerçek bir saldırı olmadan önce senaryolar üzerinde çalışmalıdır (Tabletop Exercises).</p>
+<ul>
+<li><em>Örnek Senaryo:</em> "Pazartesi sabahı CEO'dan gelen bir e-posta ile tüm şirkete fidye yazılımı (Ransomware) bulaştı. Ne yaparsınız?"</li>
+</ul>
+<h2 id="baslik-5" tabindex="-1">2. Teknoloji ve Veri Hazırlığı</h2>
+<p>Teknik hazırlık, bir analistin olay anında "görebilmesini" sağlar. Eğer log yoksa, analiz yapılamaz.</p>
+<h3 id="baslik-6" tabindex="-1">Log Yönetimi ve Görünürlük (Visibility)</h3>
+<p>Olay anında aşağıdaki kaynaklardan logların toplanıyor ve merkezi bir yerde (SIEM) saklanıyor olması şarttır:</p>
+<ul>
+<li><strong>Endpoint Logs:</strong> İşletim sistemi logları. Windows için <code>Sysmon</code> gibi gelişmiş loglama araçları kurulmalıdır. Standart Windows Event Logları (Security, System, Application) çoğu zaman yetersiz kalır.
+<ul>
+<li><em>Örnek:</em> Powershell komutlarının loglanması (Script Block Logging) açık olmalıdır.</li>
+</ul>
+</li>
+<li><strong>Network Logs:</strong> Firewall, Proxy, DNS logları.</li>
+<li><strong>Application Logs:</strong> Web sunucusu (IIS, Nginx, Apache) erişim ve hata logları.</li>
+</ul>
+<h3 id="baslik-7" tabindex="-1">Baseline (Referans Noktası) Oluşturma</h3>
+<p>Sistemlerinizin "normal" davranışını bilmezseniz, "anormal" olanı tespit edemezsiniz.</p>
+<ul>
+<li><strong>Ağ Trafiği:</strong> Normalde sunucularınız hangi ülkelere bağlanır? Günlük veri çıkışı kaç MB'dır?</li>
+<li><strong>Süreçler:</strong> Sunucularda normalde hangi <code>service account</code>'lar çalışır?</li>
+<li><em>Örnek:</em> Eğer bir muhasebe sunucusu normalde sadece 08:00-18<span></span> arası trafik üretiyorsa ve gece 03<span></span>'te 5 GB veri upload ediyorsa, bu bir anomalidir. Bunu bilmek için "normal"i (baseline) önceden kaydetmiş olmalısınız.</li>
+</ul>
+<h3 id="baslik-8" tabindex="-1">Kritik Varlıkların Belirlenmesi (Asset Management)</h3>
+<p>Neyi koruduğunuzu bilmelisiniz. Kurumun "Crown Jewels" (En değerli varlıkları) nelerdir?</p>
+<ul>
+<li>Müşteri veritabanı.</li>
+<li>Kaynak kod deposu.</li>
+<li>Active Directory sunucusu.
+Bu varlıklar olay anında öncelikli korunacak ve kurtarılacak sistemlerdir.</li>
+</ul>
+<h3 id="baslik-9" tabindex="-1">Gerekli Araçların Hazırlanması (Incident Response Toolkit)</h3>
+<p>Olay anında internet erişiminiz olmayabilir veya sistemlere güvenemeyebilirsiniz. Bu yüzden temiz bir "Müdahale Çantası" (dijital veya fiziksel) hazır olmalıdır:</p>
+<ul>
+<li><strong>Clean Laptop:</strong> Zararlı yazılım analizi veya güvenli iletişim için izole, temiz bir bilgisayar.</li>
+<li><strong>Bootable USBs:</strong> İmaj almak veya sistemi temiz başlatmak için (örneğin CAINE, SIFT Workstation gibi Forensics dağıtımları).</li>
+<li><strong>Forensics Yazılımları:</strong> FTK Imager, KAPE, Volatility, Eric Zimmerman Tools.</li>
+<li><strong>Yedekler:</strong> Kritik sistemlerin ve konfigürasyon dosyalarının çevrimdışı (offline) yedekleri.</li>
+</ul>
+<h2 id="baslik-10" tabindex="-1">Özet: Hazırlık Checklist</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input disabled="" type="checkbox"> Olay Müdahale Planı yazılı mı?</li>
+<li class="task-list-item"><input disabled="" type="checkbox"> İletişim listesi güncel mi?</li>
+<li class="task-list-item"><input disabled="" type="checkbox"> SIEM veya Log sunucusuna kritik loglar akıyor mu?</li>
+<li class="task-list-item"><input disabled="" type="checkbox"> Kritik sistemlerin yedeği var mı ve geri dönüş testi yapıldı mı?</li>
+<li class="task-list-item"><input disabled="" type="checkbox"> Ekip, temel analiz araçlarına (Forensics tools) sahip mi ve kullanmayı biliyor mu?</li>
+</ul>
+<p>Bir sonraki aşamada, bu hazırlıkların meyvesini toplayacağımız <strong>Tespit ve Analiz (Detection &amp; Analysis)</strong> aşamasına geçeceğiz.</p></div>
+</article>
+
+<article class="lesson-article"><header class="lesson-heading"><div class="course-kicker">Bölüm 4 / 10</div><h1>Tespit ve Analiz Aşaması</h1></header><div class="training-markdown"><p>Bu aşama, Olay Müdahale sürecinin en teknik ve en zorlu kısmıdır. Bir olayın varlığını belirlemek (Detection) ve ne olduğunu anlamak (Analysis) bu evrede gerçekleşir. Saldırganlar gizlenmek için ellerinden geleni yaparlar, analistlerin görevi ise bu gizliliği ortadan kaldırmaktır.</p>
+<h2 id="baslik-1" tabindex="-1">1. Tespit Kaynakları</h2>
+<p>Bir olay genellikle iki şekilde tespit edilir:</p>
+<ol>
+<li>
+<p><strong>Otomatik Tespitler (Alerts):</strong></p>
+<ul>
+<li><strong>SIEM (Security Information and Event Management):</strong> Korelasyon kuralları (Correlation Rules) ile üretilen alarmlar.
+<ul>
+<li><em>Örnek:</em> "Aynı IP adresinden 1 dakika içinde 10 başarısız giriş denemesi."</li>
+</ul>
+</li>
+<li><strong>EDR (Endpoint Detection and Response):</strong> Uç noktalardaki şüpheli proses aktiviteleri.</li>
+<li><strong>IDS/IPS:</strong> Ağ trafiğindeki imza tabanlı saldırı tespitleri.</li>
+<li><strong>Antivirüs:</strong> Bilinen zararlı yazılım imzaları.</li>
+</ul>
+</li>
+<li>
+<p><strong>Manuel Tespitler ve Bildirimler:</strong></p>
+<ul>
+<li><strong>Kullanıcı Bildirimleri:</strong> "Bilgisayarım çok yavaşladı", "Garip bir pop-up çıktı", "Mouse kendi kendine hareket ediyor".</li>
+<li><strong>Threat Hunting (Tehdit Avcılığı):</strong> Analistin proaktif olarak sistemde anomali araması.</li>
+<li><strong>Üçüncü Parti Bildirimleri:</strong> İnternet servis sağlayıcısının (ISP) veya ulusal CERT ekibinin "IP adresinizden botnet trafiği geliyor" uyarısı.</li>
+</ul>
+</li>
+</ol>
+<h2 id="baslik-2" tabindex="-1">2. Tespit Yöntemleri: İmza vs. Anomali</h2>
+<p>Tespit mekanizmaları genellikle iki temel mantığa dayanır:</p>
+<h3 id="baslik-3" tabindex="-1">A. İmza Tabanlı (Signature-Based) Tespit</h3>
+<p>Bilinen tehditlerin "parmak izini" arar.</p>
+<ul>
+<li><strong>Avantajı:</strong> Yanlış alarm (False Positive) oranı düşüktür. Ne aradığını bilir.</li>
+<li><strong>Dezavantajı:</strong> Sadece bilineni bulur. Yeni çıkan (Zero-day) saldırıları veya şekil değiştiren (polymorphic) zararlıları kaçırır.</li>
+<li><em>Örnek:</em> Bir dosyanın hash değerinin (MD5/SHA256) bilinen bir virüs listesinde (VirusTotal) aranması.</li>
+</ul>
+<h3 id="baslik-4" tabindex="-1">B. Anomali/Davranış Tabanlı (Anomaly/Behavior-Based) Tespit</h3>
+<p>Normalden sapmaları arar.</p>
+<ul>
+<li><strong>Avantajı:</strong> Bilinmeyen saldırıları yakalayabilir.</li>
+<li><strong>Dezavantajı:</strong> Yanlış alarm (False Positive) oranı yüksektir. Meşru bir işlem de anomali gibi görünebilir.</li>
+<li><em>Örnek:</em> Bir Word dokümanının (<code>winword.exe</code>) <code>powershell.exe</code>'yi çalıştırması. Bu teknik olarak mümkündür ama normal bir kullanıcı davranışı değildir; yüksek ihtimalle makro virüsüdür.</li>
+</ul>
+<h2 id="baslik-5" tabindex="-1">3. Olayın Doğrulanması ve Sınıflandırma (Triage)</h2>
+<p>Her alarm bir olay (incident) değildir. Analistin ilk görevi "Triage" (Önceliklendirme/Ayıklama) yapmaktır. Bu süreçte şu sorular sorulur:</p>
+<ol>
+<li><strong>Is it real? (Gerçek mi?):</strong> False Positive mi yoksa True Positive mi?</li>
+<li><strong>Scope (Kapsam):</strong> Kaç sistem etkilendi? Sadece bir laptop mı yoksa tüm sunucu ağı mı?</li>
+<li><strong>Impact (Etki):</strong> Hangi veriler risk altında? Gizlilik (Confidentiality), Bütünlük (Integrity) veya Erişilebilirlik (Availability) kaybı var mı?</li>
+</ol>
+<h3 id="baslik-6" tabindex="-1">False Positive Örneği</h3>
+<p>Bir güvenlik tarayıcısının (Nessus, OpenVAS) ağda tarama yapması, IDS sisteminde binlerce "Port Scan" alarmı üretir. Bu bir saldırı değil, planlı bir testtir. Bu bir <strong>False Positive</strong> durumudur (Alarm var, tehdit yok).</p>
+<h3 id="baslik-7" tabindex="-1">True Positive Örneği</h3>
+<p>Bir web sunucusunun loglarında, URL parametrelerinde SQL komutları (<code>UNION SELECT</code>) görülmesi ve sunucunun veritabanı hatası yerine veri boyutu yüksek (200 OK ve büyük Content-Length) bir cevap dönmesi. Bu gerçek bir <strong>SQL Injection</strong> saldırısıdır.</p>
+<h2 id="baslik-8" tabindex="-1">4. Olay Şiddet Seviyeleri (Severity Levels)</h2>
+<p>Olaylar genellikle önem derecesine göre sınıflandırılır:</p>
+<ul>
+<li><strong>Düşük (Low):</strong> Bireysel virüs bulaşması (AV tarafından temizlenmiş), başarısız tarama girişimleri.</li>
+<li><strong>Orta (Medium):</strong> Politikaların ihlali, kritik olmayan sistemlerin etkilenmesi.</li>
+<li><strong>Yüksek (High):</strong> Kritik sunuculara erişim, veri sızıntısı şüphesi, aktif Ransomware.</li>
+<li><strong>Kritik (Critical):</strong> İş sürekliliğinin durması, büyük çaplı veri kaybı, kurumsal itibarın çökmesi.</li>
+</ul>
+<hr>
+<h2 id="baslik-9" tabindex="-1">5. Teknik Analiz Yöntemleri ve Örnekler</h2>
+<p>Tespit edilen bir şüphenin "nasıl, ne zaman ve kim tarafından" gerçekleştirildiğini anlamak için derinlemesine teknik analiz yapmamız gerekir. Bu bölümde, Log Analizi, Ağ Analizi ve Bellek/Disk Analizi temellerini inceleyeceğiz.</p>
+<h3 id="baslik-10" tabindex="-1">A. Web Saldırıları Analizi (Log Tabanlı)</h3>
+<p>Web saldırıları genellikle web sunucusu (Apache, Nginx, IIS) erişim loglarında (access logs) iz bırakır. Bir analist, HTTP isteklerini okuyabilmeli ve içindeki payload'ları tanıyabilmelidir.</p>
+<h4 id="baslik-11" tabindex="-1">Örnek Senaryo: SQL Injection</h4>
+<p>Saldırgan, veritabanından veri çekmek için bir e-ticaret sitesinin arama kutusunu kullanıyor.</p>
+<p><strong>Normal İstek (Payloadsız):</strong>
+Kullanıcı "iphone" kelimesini aratıyor.</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code class="hljs"><span class="hljs-keyword">GET</span> <span class="hljs-string">/search.php?q=iphone</span> <span class="hljs-meta">HTTP/1.1</span>
+<span class="hljs-attribute">Host</span><span class="hljs-punctuation">: </span>vulnerable-shop.com
+<span class="hljs-attribute">User-Agent</span><span class="hljs-punctuation">: </span>Mozilla/5.0...</code></pre></div>
+<ul>
+<li><strong>Response:</strong> <code>200 OK</code> (Ürün listesi döner).</li>
+</ul>
+<p><strong>Saldırı İsteği (Payloadlı - SQL Injection):</strong>
+Saldırgan, veritabanı versiyonunu öğrenmek için payload gönderiyor.</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code class="hljs"><span class="hljs-keyword">GET</span> <span class="hljs-string">/search.php?q=iphone'</span> <span class="hljs-keyword">UNION</span> <span class="hljs-string">SELECT</span> 1,@@version-- <span class="hljs-string">HTTP/1.1
+Host:</span> vulnerable-shop.com
+<span class="hljs-attribute">User-Agent</span><span class="hljs-punctuation">: </span>Mozilla/5.0...</code></pre></div>
+<ul>
+<li>
+<p><strong>Analiz:</strong></p>
+<ul>
+<li><code>'</code> (Tek tırnak): SQL sorgusunu kırmak için.</li>
+<li><code>UNION SELECT</code>: İkinci bir sorguyu birleştirmek için.</li>
+<li><code>@@version</code>: Veritabanı sürümünü döndüren komut.</li>
+<li><code>--</code>: Sorgunun geri kalanını yorum satırı yapmak için.</li>
+</ul>
+</li>
+<li>
+<p><strong>Beklenen Response (Zafiyet varsa):</strong></p>
+<ul>
+<li>HTTP Status: <code>200 OK</code></li>
+<li>Content: Sayfa içeriğinde "iphone" ürünlerinin yanında veritabanı sürümü (örneğin <code>5.7.33-log</code>) görünür.</li>
+<li><em>Analist Notu:</em> Eğer dönen cevap boyutu (Content-Length), normal isteğe göre belirgin şekilde farklıysa, injection başarılı olmuş olabilir.</li>
+</ul>
+</li>
+</ul>
+<h4 id="baslik-12" tabindex="-1">Örnek Senaryo: Command Injection</h4>
+<p>Saldırgan, sistem üzerinde komut çalıştırmayı dener.</p>
+<p><strong>Saldırı İsteği (Payloadlı):</strong></p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code class="hljs"><span class="hljs-keyword">POST</span> <span class="hljs-string">/ping.php</span> <span class="hljs-meta">HTTP/1.1</span>
+<span class="hljs-attribute">Host</span><span class="hljs-punctuation">: </span>target-server.com
+<span class="hljs-attribute">Content-Type</span><span class="hljs-punctuation">: </span>application/x-www-form-urlencoded
+
+ip=127.0.0.1; cat /etc/passwd</code></pre></div>
+<ul>
+<li><strong>Analiz:</strong>
+<ul>
+<li><code>;</code> (Noktalı virgül): Linux'ta komut ayırıcıdır. İlk komut bittikten sonra ikincisini çalıştırır.</li>
+<li><code>cat /etc/passwd</code>: Kullanıcı listesini okuyan komut.</li>
+</ul>
+</li>
+<li><strong>Response:</strong> Response gövdesinde <code>root:x:0:0:...</code> gibi satırlar görülürse saldırı başarılıdır.</li>
+</ul>
+<h3 id="baslik-13" tabindex="-1">B. Windows Sistem Analizi (Endpoint)</h3>
+<p>Bir Windows makinenin ele geçirildiğinden (compromised) şüpheleniyorsanız, aşağıdaki alanları kontrol etmelisiniz:</p>
+<h4 id="baslik-14" tabindex="-1">1. Şüpheli İşlemler (Processes)</h4>
+<p><code>Task Manager</code> veya daha gelişmişi <code>Process Hacker</code> / <code>Process Explorer</code> gibi araçlarla süreç ağacı (process tree) incelenir.</p>
+<ul>
+<li><strong>Anomali Örnekleri:</strong>
+<ul>
+<li><code>svchost.exe</code> dosyasının <code>C:\Windows\System32</code> dışında bir yerden (örneğin <code>C:\Users\Admin\AppData\Temp</code>) çalışması.</li>
+<li><code>lsass.exe</code> sürecinin bir ebeveyn süreci (parent process) olarak <code>winlogon.exe</code> dışında bir şeye sahip olması.</li>
+<li>Yazım hataları: <code>scvhost.exe</code> (svchost.exe taklidi), <code>chorme.exe</code>.</li>
+</ul>
+</li>
+</ul>
+<h4 id="baslik-15" tabindex="-1">2. Başlangıç Öğeleri (Persistence)</h4>
+<p>Saldırganlar sistemi yeniden başlattığınızda da içeride kalmak için "Kalıcılık" (Persistence) sağlarlar.</p>
+<ul>
+<li><strong>Kayıt Defteri (Registry):</strong>
+<ul>
+<li><code>HKCU\Software\Microsoft\Windows\CurrentVersion\Run</code></li>
+<li><code>HKLM\Software\Microsoft\Windows\CurrentVersion\Run</code></li>
+</ul>
+</li>
+<li><strong>Zamanlanmış Görevler (Scheduled Tasks):</strong>
+<ul>
+<li>Terminal komutu: <code>schtasks /query /fo LIST /v</code></li>
+</ul>
+</li>
+<li><strong>Startup Klasörü:</strong>
+<ul>
+<li><code>C:\Users\[User]\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup</code></li>
+</ul>
+</li>
+</ul>
+<h4 id="baslik-16" tabindex="-1">3. Powershell Logları</h4>
+<p>Saldırganlar genellikle dosyasız (fileless) saldırılar için Powershell kullanır.</p>
+<ul>
+<li><strong>Event ID 4104 (Script Block Logging):</strong> Çalıştırılan Powershell kodunun içeriğini gösterir. Base64 ile şifrelenmiş (<code>-EncodedCommand</code>) komutları burada çözülmüş (decoded) halde görebilirsiniz.</li>
+</ul>
+<h3 id="baslik-17" tabindex="-1">C. Bellek (RAM) Analizi Temelleri</h3>
+<p>Disk üzerindeki dosyaları silseniz bile, çalışan zararlı yazılım RAM'de iz bırakır. <code>Volatility</code> gibi araçlarla RAM imajı analiz edilir.</p>
+<ul>
+<li><strong>Neler Bulunabilir?</strong>
+<ul>
+<li>Gizli (Hidden) processler.</li>
+<li>Açık ağ bağlantıları (Network connections) - <code>netstat</code> çıktısı gibi.</li>
+<li>Komut satırı geçmişi (cmd history).</li>
+<li>Kopyalanmış şifreler veya hashler.</li>
+</ul>
+</li>
+</ul>
+<h2 id="baslik-18" tabindex="-1">6. Analiz Araç Seti</h2>
+<p>Olay analizinde sık kullanılan bazı araçlar:</p>
+<ul>
+<li><strong>Wireshark:</strong> Ağ trafiği (PCAP) analizi.</li>
+<li><strong>Sysinternals Suite:</strong> Windows sistem analizi (Process Explorer, Autoruns).</li>
+<li><strong>Volatility:</strong> Bellek forensiği.</li>
+<li><strong>CyberChef:</strong> Veri çözme (Base64, Hex decoding) işlemleri için "İsviçre Çakısı".</li>
+</ul>
+<p>Analiz sonucunda "Evet, bir olay var, kapsamı bu ve şu sistemler etkilendi" diyebiliyorsanız, artık <strong>Sınırlama (Containment)</strong> aşamasına geçmeye hazırsınız demektir.</p></div>
+</article>
+
+<article class="lesson-article"><header class="lesson-heading"><div class="course-kicker">Bölüm 5 / 10</div><h1>Sınırlama Stratejileri</h1></header><div class="training-markdown"><p>Bir saldırı tespit edildiğinde ve analiz edilip doğrulandığında, bir sonraki öncelik "kanamayı durdurmaktır". Sınırlama (Containment) aşaması, saldırganın ağ içinde daha fazla yayılmasını (Lateral Movement) ve verileri çalmasını engellemek için yapılır.</p>
+<p>Sınırlama genellikle iki aşamada uygulanır:</p>
+<h2 id="baslik-1" tabindex="-1">1. Kısa Vadeli Sınırlama (Short-Term Containment)</h2>
+<p>Amaç, saldırının etkisini <strong>anında</strong> durdurmaktır. Bu aşamada "kök neden" analizi henüz bitmemiş olabilir, ancak acil müdahale gerekir.</p>
+<ul>
+<li><strong>Ağdan İzole Etme (Isolation):</strong> Etkilenen sunucunun veya bilgisayarın ağ kablosunu çekmek veya sanal makine ise vNIC (Virtual Network Interface Card) bağlantısını kesmek.</li>
+<li><strong>IP Engelleme:</strong> Firewall üzerinden saldırganın C2 (Command &amp; Control) sunucusuna ait IP adresini engellemek.</li>
+<li><strong>Hesap Kilitleme:</strong> Ele geçirildiği düşünülen kullanıcı hesabını (örneğin Active Directory'de) devre dışı bırakmak.</li>
+</ul>
+<h2 id="baslik-2" tabindex="-1">2. Uzun Vadeli Sınırlama (Long-Term Containment)</h2>
+<p>Amaç, sistemleri temizleyip tekrar ayağa kaldırmadan önce güvenliği sağlamlaştırmaktır.</p>
+<ul>
+<li><strong>Geçici Yamalar (Temporary Fixes):</strong> Zafiyetli uygulamaya bir "Virtual Patch" uygulamak veya WAF (Web Application Firewall) kuralı yazmak.</li>
+<li><strong>Segmentasyon:</strong> Etkilenen alt ağı (VLAN) diğer güvenli ağlardan tamamen ayırmak.</li>
+<li><strong>Password Reset:</strong> Tüm yönetici şifrelerinin değiştirilmesi (Golden Ticket saldırısı şüphesi varsa <code>krbtgt</code> hesabının şifresinin iki kez değiştirilmesi).</li>
+</ul>
+<h2 id="baslik-3" tabindex="-1">Sık Yapılan Hatalar: "Fişi Çekmek" Her Zaman Doğru Mu?</h2>
+<p>Çoğu kişi bir siber saldırı durumunda hemen "fişi çekmeyi" (sistemi kapatmayı) düşünür. Ancak bu her zaman doğru değildir.</p>
+<p><strong>Neden Kapatmamalısınız?</strong></p>
+<ol>
+<li><strong>RAM'deki Deliller Kaybolur:</strong> Zararlı yazılımın bellekteki izleri, şifre çözme anahtarları ve açık ağ bağlantıları bilgisayar kapandığında silinir (Volatile Data).</li>
+<li><strong>Saldırganı Uyandırabilirsiniz:</strong> Bazı saldırganlar, bağlantıları kesildiğinde otomatik olarak veriyi silen (wiper) veya şifreleyen (ransomware) "Dead Man's Switch" mekanizmaları kurabilirler.</li>
+</ol>
+<p><strong>Doğru Yaklaşım:</strong>
+Eğer veri kaybı riski çok yüksek değilse, önce RAM imajı alınmalı, ardından ağ bağlantısı kesilmeli (sistem çalışmaya devam ederken) ve analiz yapılmalıdır. Ancak aktif bir Ransomware şifreleme yapıyorsa, sistemi hemen kapatmak veri kurtarmak için en iyi seçenek olabilir.</p>
+<h2 id="baslik-4" tabindex="-1">Segmentasyon ve VLAN Kullanımı</h2>
+<p>Sınırlama aşamasında en etkili yöntemlerden biri ağ segmentasyonudur.</p>
+<ul>
+<li><em>Örnek:</em> Muhasebe departmanındaki bir bilgisayara zararlı yazılım bulaştıysa, tüm muhasebe VLAN'ının sunucu VLAN'ına erişimi geçici olarak kısıtlanabilir. Böylece zararlı yazılım sunuculara sıçrayamaz.</li>
+</ul>
+<h2 id="baslik-5" tabindex="-1">Kanıtların Korunması (Preservation of Evidence)</h2>
+<p>Sınırlama yaparken delilleri yok etmemeye özen gösterilmelidir.</p>
+<ul>
+<li>Hukuki süreç ihtimali varsa, disklerin "Forensic Image" (birebir kopyası) alınmalıdır.</li>
+<li>Alınan imajın Hash değeri (MD5/SHA256) hesaplanmalı ve not edilmelidir. Bu, delilin değişmediğini kanıtlar (Chain of Custody).</li>
+</ul>
+<p>Sınırlama başarıyla tamamlandığında, artık saldırgan ağda hareket edemez durumdadır. Ancak zararlı yazılım ve arka kapılar hala sistemde olabilir. Bir sonraki aşama olan <strong>Etkisiz Hale Getirme (Eradication)</strong> ile bu kalıntıları temizleyeceğiz.</p></div>
+</article>
+
+<article class="lesson-article"><header class="lesson-heading"><div class="course-kicker">Bölüm 6 / 10</div><h1>Etkisiz Hale Getirme Aşaması</h1></header><div class="training-markdown"><p>Saldırı sınırlandırıldıktan sonra, tehdidin sistemlerden tamamen temizlenmesi gerekir. Etkisiz Hale Getirme (Eradication), kök nedenin (root cause) ortadan kaldırıldığı ve saldırganın tekrar giriş yapmasını engelleyen önlemlerin alındığı aşamadır.</p>
+<p>Bu aşamada yapılan işlemler "yama yapmak"tan öte, sistemi sterilize etmektir.</p>
+<h2 id="baslik-1" tabindex="-1">1. Kök Nedenin Belirlenmesi ve Giderilmesi</h2>
+<p>Sadece virüsü silmek yetmez; virüsün <strong>nasıl</strong> girdiğini bulup o yolu kapatmalısınız. Aksi takdirde, saldırgan aynı kapıdan tekrar girer.</p>
+<ul>
+<li><strong>Zafiyet (Vulnerability):</strong> Eğer saldırgan bir <code>Exploit</code> (örneğin EternalBlue) kullanarak girdiyse, ilgili sistemin yaması (patch) yüklenmelidir.</li>
+<li><strong>Zayıf Şifre:</strong> Eğer saldırgan RDP'ye Brute Force yaparak girdiyse, şifre politikası güçlendirilmeli ve MFA (Multi-Factor Authentication) açılmalıdır.</li>
+<li><strong>Phishing:</strong> Eğer kullanıcı bir linke tıkladıysa, e-posta ağ geçidi (Email Gateway) kuralları sıkılaştırılmalı ve kullanıcı eğitimi planlanmalıdır.</li>
+</ul>
+<h2 id="baslik-2" tabindex="-1">2. Zararlı Yazılımların Temizlenmesi</h2>
+<p>Tespit edilen tüm zararlı dosyalar, arka kapılar (backdoors) ve saldırganın oluşturduğu araçlar (tools) silinmelidir.</p>
+<ul>
+<li><strong>Antivirüs/EDR Taraması:</strong> Tam sistem taraması yapılmalıdır.</li>
+<li><strong>Manuel Temizlik:</strong> Otomatik araçların bulamadığı persistence (kalıcılık) mekanizmaları (Registry kayıtları, zamanlanmış görevler) manuel olarak silinmelidir.</li>
+</ul>
+<h2 id="baslik-3" tabindex="-1">3. Yeniden Kurulum vs. Temizleme</h2>
+<p>Siber güvenlikte altın bir kural vardır: <strong>"Bir sistem bir kez ele geçirildiyse (compromised), ona asla %100 güvenemezsiniz."</strong></p>
+<p>Bu yüzden, profesyonel yaklaşım genellikle virüsü temizlemek yerine sistemi <strong>sıfırdan kurmaktır (Re-imaging)</strong>.</p>
+<ul>
+<li><strong>Neden?</strong> Rootkit gibi gelişmiş zararlılar kendilerini işletim sistemi çekirdeğine (Kernel) veya BIOS/UEFI'ye saklayabilirler. Antivirüsler bunları göremeyebilir.</li>
+<li><strong>Öneri:</strong> Verileri yedekleyin (sadece verileri, çalıştırılabilir dosyaları değil!), diski formatlayın ve temiz bir imajdan (Golden Image) kurulum yapın.</li>
+</ul>
+<h2 id="baslik-4" tabindex="-1">4. Kimlik Bilgilerinin Yenilenmesi</h2>
+<p>Saldırgan sistemde olduğu süre boyunca hashleri çalmış (Dump LSASS) veya Keylogger kullanmış olabilir.</p>
+<ul>
+<li>Tüm etkilenen kullanıcıların şifreleri değiştirilmelidir.</li>
+<li>Servis hesapları (Service Accounts) ve veritabanı bağlantı şifreleri yenilenmelidir.</li>
+<li>SSH keyleri ve API tokenları iptal edilip (revoke) yenileri oluşturulmalıdır.</li>
+</ul>
+<h2 id="baslik-5" tabindex="-1">5. Güvenlik İyileştirmeleri</h2>
+<p>Sistemi eskisinden daha güvenli hale getirin:</p>
+<ul>
+<li>Gereksiz portları kapatın.</li>
+<li>Uygulamaları en az yetki (Least Privilege) prensibiyle çalıştırın.</li>
+<li>Loglamayı artırın.</li>
+</ul>
+<p>Sistem temizlendi, açıklar kapandı ve güvenlik sıkılaştırıldı. Ancak sistem hala üretim ortamına (production) alınmadı. Bunu <strong>Kurtarma (Recovery)</strong> aşamasında kontrollü bir şekilde yapacağız.</p></div>
+</article>
+<article class="lesson-article"><header class="lesson-heading"><div class="course-kicker">Bölüm 7 / 10</div><h1>Kurtarma Aşaması</h1></header><div class="training-markdown"><p>Etkisiz hale getirme işlemi tamamlandıktan sonra, sistemlerin ve servislerin normal işleyişine döndürülmesi gerekir. Ancak bu "düğmeye basıp açmak" kadar basit değildir. Sistemin tekrar enfekte olmayacağından emin olmak ve kademeli bir geçiş sağlamak için <strong>Kurtarma (Recovery)</strong> aşaması titizlikle yürütülmelidir.</p>
+<h2 id="baslik-1" tabindex="-1">1. Geri Yükleme ve Doğrulama</h2>
+<p>Temizlenen veya sıfırdan kurulan sistemler, üretim ortamına (production) alınmadan önce test edilmelidir.</p>
+<ul>
+<li><strong>Yedekten Dönme:</strong> Eğer temiz bir yedekten dönülüyorsa, yedeğin alındığı tarihin saldırıdan <strong>önce</strong> olduğundan emin olunmalıdır. Aksi takdirde, yedeğin içinde de zararlı yazılım (time-bomb) olabilir.</li>
+<li><strong>Fonksiyonel Testler:</strong> Sistem beklenen performansta çalışıyor mu? Veritabanı bağlantıları düzgün mü?</li>
+<li><strong>Güvenlik Taraması:</strong> Sistem canlıya alınmadan önce son bir kez zafiyet taramasından geçirilmelidir.</li>
+</ul>
+<h2 id="baslik-2" tabindex="-1">2. Kademeli Açılış</h2>
+<p>Tüm sistemleri aynı anda açmak riskli olabilir. Kademeli bir yaklaşım izlenmelidir:</p>
+<ol>
+<li>Önce kritik altyapı sunucuları (DNS, DC).</li>
+<li>Ardından iş uygulamaları.</li>
+<li>En son son kullanıcı erişimleri.</li>
+</ol>
+<p>Bu süreçte, her açılan sistemin davranışı yakından izlenir.</p>
+<h2 id="baslik-3" tabindex="-1">3. Gelişmiş İzleme</h2>
+<p>Sistem açıldığında, "hasta hala yoğun bakımdadır". Saldırganın geri dönme ihtimaline karşı izleme seviyesi artırılmalıdır.</p>
+<ul>
+<li><strong>Log Seviyeleri:</strong> Geçici bir süre için log seviyesi <code>Verbose</code> veya <code>Debug</code> moduna alınabilir.</li>
+<li><strong>Alarm Eşikleri (Thresholds):</strong> SIEM kuralları daha hassas hale getirilebilir. Örneğin, normalde 10 hatalı girişte alarm veriyorsa, bu süreçte 3 hatalı girişte alarm verecek şekilde ayarlanabilir.</li>
+<li><strong>Özel Alarmlar:</strong> Saldırıda kullanılan spesifik IOC'ler (Indicators of Compromise - IP adresleri, dosya isimleri) için özel alarmlar tanımlanmalıdır.</li>
+</ul>
+<h2 id="baslik-4" tabindex="-1">4. "Ne Zaman Bitti?" Kararı</h2>
+<p>Operasyonun ne zaman normale döneceğine (Normal Business Operations) genellikle yönetim ve teknik ekip (CSIRT Lideri) birlikte karar verir. Şu kriterler sağlandığında kurtarma tamamlanmış sayılır:</p>
+<ul>
+<li>Tüm etkilenen sistemler temizlendi ve yamalandı.</li>
+<li>İş süreçleri aksamadan çalışıyor.</li>
+<li>Belirli bir süre (örneğin 48 saat) boyunca herhangi bir şüpheli aktivite veya tekrar enfeksiyon (re-infection) görülmedi.</li>
+</ul>
+<p>Sistemler çalışıyor, kriz sona erdi. Ancak işimiz henüz bitmedi. Gelecekte aynı hataya düşmemek için <strong>Olay Sonrası Aktiviteler (Post-Incident Activity)</strong> aşamasına geçmeliyiz.</p></div>
+</article>
+
+<article class="lesson-article"><header class="lesson-heading"><div class="course-kicker">Bölüm 8 / 10</div><h1>Olay Sonrası Aktiviteler</h1></header><div class="training-markdown"><p>Kriz geçti, adrenalin düştü ve herkes normal işine döndü. Genellikle bu noktada dosya kapatılır. Ancak Olay Müdahale döngüsünün en değerli kısmı burasıdır: <strong>Ders Çıkarma (Lessons Learned).</strong></p>
+<p>Bu aşama, yaşanan olayı analiz ederek kurumu daha dirençli hale getirmeyi ve IR sürecinin kendisini iyileştirmeyi hedefler.</p>
+<h2 id="baslik-1" tabindex="-1">1. Ders Çıkarma Toplantısı (Post-Mortem / Lessons Learned Meeting)</h2>
+<p>Olay kapandıktan sonra (genellikle ilk 2 hafta içinde), olaya müdahale eden tüm ekipler bir araya gelmelidir. Bu toplantı bir "suçlama seansı" değil, yapıcı bir analiz sürecidir.</p>
+<p>Toplantıda şu sorulara dürüstçe cevap aranır:</p>
+<ul>
+<li>Tam olarak ne oldu ve ne zaman oldu?</li>
+<li>Olayı tespit etmemiz ne kadar sürdü? (MTTD - Mean Time To Detect)</li>
+<li>Olayı çözmemiz ne kadar sürdü? (MTTR - Mean Time To Respond)</li>
+<li>Hangi prosedürler işe yaradı, hangileri yaramadı?</li>
+<li>Hangi araçlar eksikti veya yetersiz kaldı?</li>
+<li>İletişim kopukluğu yaşandı mı?</li>
+</ul>
+<h2 id="baslik-2" tabindex="-1">2. Olay Raporu (Incident Report)</h2>
+<p>Yönetime, hukuk departmanına veya (gerekirse) denetçilere sunulmak üzere resmi bir rapor hazırlanmalıdır. Bu rapor teknik detayların yanı sıra yönetici özeti de içermelidir.</p>
+<h3 id="baslik-3" tabindex="-1">Örnek Olay Raporu Şablonu</h3>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code><span class="tok-prompt"># </span>Olay Müdahale Raporu (Incident Response Report)
+
+**Olay ID:** IR-<span class="tok-num">2023</span>-<span class="tok-num">001</span>
+**Tarih:** <span class="tok-num">25</span> Ekim <span class="tok-num">2023</span>
+**Hazırlayan:** CSIRT Lideri
+**Olay Türü:** Ransomware / Veri Sızıntısı
+**Şiddet Seviyesi:** Kritik (Critical)
+
+<span class="tok-comment">## 1. Yönetici Özeti (Executive Summary)</span>
+*Teknik olmayan bir dille olayın özeti, etkisi ve sonucu.*
+<span class="tok-num">23</span> Ekim <span class="tok-num">2023</span> tarihinde saat <span class="tok-num">09</span>:<span class="tok-num">15</span>'te Finans departmanındaki bir sunucuda Ransomware aktivitesi tespit edilmiştir. Olay, bir kullanıcının oltalama (phishing) e-postasını açmasıyla başlamıştır. Müdahale ekibi <span class="tok-num">15</span> dakika içinde olayı tespit etmiş, <span class="tok-num">45</span> dakika içinde sunucuyu izole etmiştir. Veri kaybı yaşanmamış, sistemler yedekten dönülerek <span class="tok-num">6</span> saat içinde tekrar hizmete alınmıştır.
+
+<span class="tok-comment">## 2. Olayın Zaman Çizelgesi (Timeline)</span>
+*   **<span class="tok-num">23</span> Ekim <span class="tok-num">08</span>:<span class="tok-num">30</span>:** Saldırgan `muhasebe@company.com` adresine zararlı ek içeren e-posta gönderdi.
+*   **<span class="tok-num">23</span> Ekim <span class="tok-num">08</span>:<span class="tok-num">45</span>:** Kullanıcı eki açtı, zararlı yazılım (Emotet) çalıştı.
+*   **<span class="tok-num">23</span> Ekim <span class="tok-num">09</span>:<span class="tok-num">00</span>:** C2 sunucusu ile iletişim kuruldu ve Ransomware indirildi.
+*   **<span class="tok-num">23</span> Ekim <span class="tok-num">09</span>:<span class="tok-num">15</span>:** SIEM, "Çok sayıda dosya adı değişikliği" alarmı üretti (Tespit).
+*   **<span class="tok-num">23</span> Ekim <span class="tok-num">09</span>:<span class="tok-num">30</span>:** CSIRT olayı doğruladı ve sunucunun ağ bağlantısını kesti (Sınırlama).
+*   **...**
+
+<span class="tok-comment">## 3. Teknik Analiz ve Kök Neden (Root Cause Analysis)</span>
+Olayın kök nedeni, kullanıcının zararlı makro içeren bir Excel dosyasını çalıştırmasıdır. Antivirüs yazılımı imza tabanlı olduğu için yeni varyantı tespit edememiştir.
+*   **IOCs (Indicators of Compromise):**
+    *   Malware Hash: `a1b2c3d4...`
+    *   C2 IP: `<span class="tok-num">192.0.2.55</span>`
+
+<span class="tok-comment">## 4. Alınan Aksiyonlar (Actions Taken)</span>
+*   Etkilenen sunucu formatlandı.
+*   Kullanıcı şifreleri değiştirildi.
+*   Firewall'da C2 IP'si engellendi.
+
+<span class="tok-comment">## 5. İyileştirme Önerileri (Recommendations)</span>
+*   [ ] E-posta güvenlik ağ geçidi (Email Gateway) kuralları sıkılaştırılmalı.
+*   [ ] Kullanıcılara oltalama simülasyonu eğitimi verilmeli.
+*   [ ] Endpointlerde "Makro çalıştırma" GPO ile yasaklanmalı.</code></pre></div>
+<h2 id="baslik-4" tabindex="-1">3. Metrikler ve KPI'lar</h2>
+<p>IR ekibinin başarısını ölçmek için veriye ihtiyaç vardır:</p>
+<ul>
+<li><strong>False Positive Rate:</strong> Alarmların yüzde kaçı yanlıştı?</li>
+<li><strong>Detection Time:</strong> Saldırı başladıktan ne kadar sonra fark ettik?</li>
+<li><strong>Containment Time:</strong> Fark ettikten ne kadar sonra saldırganı durdurduk?</li>
+</ul>
+<h2 id="baslik-5" tabindex="-1">4. Döngünün Tamamlanması</h2>
+<p>"İyileştirme Önerileri" kısmındaki maddeler hayata geçirildiğinde, <strong>Hazırlık (Preparation)</strong> aşaması güncellenmiş olur ve döngü daha güçlü bir şekilde başa döner. Bir sonraki olayda daha hızlı ve daha etkili olursunuz.</p></div>
+</article>
+
+<article class="lesson-article"><header class="lesson-heading"><div class="course-kicker">Bölüm 9 / 10</div><h1>Olay Müdahale İçin Playbook</h1></header><div class="training-markdown"><p>Her olay benzersizdir, ancak olay türleri (Phishing, Malware, DDoS) genellikle benzer kalıpları izler. Bir kriz anında tekerleği yeniden icat etmemek için, her olay türü için adım adım ne yapılacağını anlatan rehberlere <strong>Playbook</strong> (veya Runbook) denir.</p>
+<p>Bu bölümde, sektörde en sık karşılaşılan iki senaryo için örnek birer Playbook inceleyeceğiz.</p>
+<h2 id="baslik-1" tabindex="-1">Senaryo 1: Oltalama (Phishing) Analiz Playbook'u</h2>
+<p><strong>Amaç:</strong> Şüpheli bir e-postanın zararlı olup olmadığını belirlemek ve kullanıcıları korumak.</p>
+<h3 id="baslik-2" tabindex="-1">1. Hazırlık ve Tetikleme (Trigger)</h3>
+<ul>
+<li><strong>Kaynak:</strong> Kullanıcı bildirimi ("PhishAlarm" butonu) veya Email Gateway alarmı.</li>
+<li><strong>Araçlar:</strong> Sandbox (Cuckoo, Joe Sandbox), Header Analyzer, URL Scanner.</li>
+</ul>
+<h3 id="baslik-3" tabindex="-1">2. Analiz Adımları (Analysis Steps)</h3>
+<ol>
+<li><strong>Header Analizi:</strong>
+<ul>
+<li><code>Return-Path</code> ve <code>From</code> adresleri eşleşiyor mu?</li>
+<li>SPF/DKIM/DMARC kayıtları <code>PASS</code> mi <code>FAIL</code> mi?</li>
+<li><em>Örnek:</em> Gönderen <code>admin@paypal-support.com</code> (Fake domain) ama görünen isim "PayPal Support".</li>
+</ul>
+</li>
+<li><strong>Gövde ve Link Analizi:</strong>
+<ul>
+<li>E-postadaki linklere tıklamadan, üzerine gelerek (hover) gerçek URL'i kontrol et.</li>
+<li>URL'i <code>VirusTotal</code> veya <code>URLScan.io</code> üzerinde tarat.</li>
+<li><em>Payload:</em> URL <code>http://bit.ly/55f...</code> gibi kısaltılmış mı?</li>
+</ul>
+</li>
+<li><strong>Ek (Attachment) Analizi:</strong>
+<ul>
+<li>Dosyayı izole bir ortamda (Sandbox) çalıştır.</li>
+<li>Hash değerini alıp Threat Intelligence kaynaklarında sorgula.</li>
+</ul>
+</li>
+</ol>
+<h3 id="baslik-4" tabindex="-1">3. Müdahale (Containment &amp; Eradication)</h3>
+<ul>
+<li><strong>Eğer Zararlıysa:</strong>
+<ul>
+<li>E-postayı sunucudan (Exchange/Office 365) tüm kullanıcıların posta kutusundan sil (Purge).</li>
+<li>Gönderen domaini ve IP'yi karalisteye (Blacklist) al.</li>
+<li>Linke tıklayan kullanıcıları tespit et (Proxy loglarından).</li>
+<li>Tıklayan kullanıcıların parolasını sıfırla ve bilgisayarlarını tarat.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="baslik-5" tabindex="-1">Senaryo 2: Ransomware (Fidye Yazılımı) Playbook'u</h2>
+<p><strong>Amaç:</strong> Fidye yazılımının yayılmasını durdurmak ve verileri kurtarmak.</p>
+<h3 id="baslik-6" tabindex="-1">1. Tetikleme (Trigger)</h3>
+<ul>
+<li>Kullanıcı ekranında fidye notu belirmesi.</li>
+<li>Dosya uzantılarının değişmesi (örneğin <code>.locked</code>, <code>.enc</code>).</li>
+<li>SIEM'den gelen "High Frequency File Modification" alarmı.</li>
+</ul>
+<h3 id="baslik-7" tabindex="-1">2. Sınırlama (Containment) - <em>Çok Kritik!</em></h3>
+<ol>
+<li><strong>Ağ Bağlantısını Kes:</strong> Etkilenen cihazın LAN kablosunu çek veya Wi-Fi'ı kapat. (Sistemi kapatma! RAM analizi için lazım olabilir).</li>
+<li><strong>Yanal Hareketi Engelle:</strong> Switch veya Firewall üzerinden ilgili VLAN'ı izole et.</li>
+<li><strong>Paylaşımları Kapat:</strong> Dosya sunucularındaki (File Server) paylaşımları geçici olarak durdur veya salt okunur (Read-Only) moda al.</li>
+</ol>
+<h3 id="baslik-8" tabindex="-1">3. Analiz (Analysis)</h3>
+<ol>
+<li><strong>Varyant Tespiti:</strong> Hangi fidye yazılımı? (WannaCry, Ryuk, Conti?). <code>ID Ransomware</code> gibi sitelerden fidye notunu veya şifreli dosyayı yükleyerek tespit et.</li>
+<li><strong>Giriş Noktası (Entry Point):</strong> Nasıl girdi? (RDP, Phishing, Zafiyet?). Bunu bulamazsanız, temizledikten sonra tekrar girerler.</li>
+<li><strong>Decryptor Kontrolü:</strong> <code>No More Ransom</code> projesinde bu varyant için ücretsiz şifre çözücü var mı?</li>
+</ol>
+<h3 id="baslik-9" tabindex="-1">4. Kurtarma (Recovery)</h3>
+<ol>
+<li><strong>Sistemi Sıfırla:</strong> Diski tamamen formatla (Wipe). Asla temizleyip kullanmaya çalışma.</li>
+<li><strong>Yedekten Dön:</strong> <em>Saldırı tarihinden önceki</em> temiz bir yedekten verileri yükle.</li>
+<li><strong>Yedeği Tara:</strong> Geri yüklenen verileri güncel antivirüs ile tarat.</li>
+</ol>
+<p>Bu playbooklar, olay anında paniklemeyi önler ve standart bir kalite sağlar. Kurumunuzun yapısına göre bu adımları özelleştirmelisiniz.</p></div>
+</article>
+
+<article class="lesson-article"><header class="lesson-heading"><div class="course-kicker">Bölüm 10 / 10</div><h1>Yasal Süreçler ve İletişim</h1></header><div class="training-markdown"><p>Olay müdahalesi sadece teknik bir süreç değildir; aynı zamanda yasal ve iletişimsel bir kriz yönetimidir. Yanlış bir iletişim, teknik zarardan daha büyük bir itibar kaybına yol açabilir. Delillerin yanlış toplanması ise saldırganın mahkemede ceza almasını engelleyebilir.</p>
+<h2 id="baslik-1" tabindex="-1">1. Delil Zinciri</h2>
+<p>Adli bilişimde (Forensics), bir delilin (hard disk, log dosyası, USB) olay yerinden alınıp mahkemeye sunulana kadar geçen süreçte kimlerin elinden geçtiğinin, nerede saklandığının ve bütünlüğünün bozulmadığının kayıt altına alınmasına <strong>Chain of Custody</strong> denir.</p>
+<p>Eğer bu zincir kırılırsa (örneğin delil kilitli olmayan bir odada bırakılırsa), mahkeme bu delili "güvenilmez" sayar ve reddeder.</p>
+<h3 id="baslik-2" tabindex="-1">CoC Formu Nasıl Doldurulur?</h3>
+<p>Bir Chain of Custody formu (Excel veya kağıt) şunları içermelidir:</p>
+<ul>
+<li><strong>Case ID:</strong> Olay numarası.</li>
+<li><strong>Item Description:</strong> Delilin tanımı (Marka, Model, Seri No).</li>
+<li><strong>Original Hash:</strong> Delilin alındığı andaki Hash değeri (MD5/SHA256).</li>
+<li><strong>Timestamp:</strong> Tarih ve Saat.</li>
+<li><strong>From / To:</strong> Kimden kime teslim edildi? (İmza karşılığı).</li>
+</ul>
+<h2 id="baslik-3" tabindex="-1">2. Veri Koruma ve Bildirim Yükümlülükleri</h2>
+<p>Küresel siber güvenlik ekosisteminde, kişisel veri ihlalleri meydana geldiğinde yasal otoriteleri ve etkilenen bireyleri bilgilendirmek çoğu yargı bölgesinde yasal bir zorunluluktur. Bu düzenlemelere uyum sağlamak, ağır mali cezalardan ve itibar kaybından korunmak için kritiktir.</p>
+<ul>
+<li><strong>Küresel Standartlar (Örn. GDPR):</strong> Genel Veri Koruma Tüzüğü (GDPR) dünya genelinde bir referans noktası kabul edilir ve ihlalin fark edilmesinden itibaren <strong>72 saat</strong> içinde ilgili denetim otoritesine bildirim yapılmasını şart koşar.</li>
+<li><strong>Yaygın Uygulama:</strong> Dünyanın pek çok bölgesinde (ABD, Asya-Pasifik vb.), ihlalin ciddiyetine bağlı olarak benzer katı bildirim süreleri ve ağır mali yaptırımlar uygulanmaktadır.</li>
+</ul>
+<p><strong>Stratejik Zorunluluk:</strong>
+Bu süreçlerde zamanla yarışıldığı için, Olay Müdahale (IR) ekibinin <strong>Hukuk ve Uyum (Legal &amp; Compliance) departmanları</strong> ile kesintisiz ve anlık iletişim içinde olması şarttır.</p>
+<p>Süreç boyunca <strong>"Sızan veriler arasında kişisel veri (PII) bulunuyor mu?"</strong> sorusuna verilecek net ve hızlı yanıt, yasal yükümlülüklerin devreye girip girmeyeceğini belirleyen hayati faktördür.</p>
+<h2 id="baslik-4" tabindex="-1">3. Kriz İletişimi</h2>
+<p>Olay anında kiminle nasıl konuşulacağı önceden belirlenmelidir.</p>
+<h3 id="baslik-5" tabindex="-1">İç İletişim (Internal)</h3>
+<ul>
+<li>Çalışanlara ne söylenecek? ("Sistemlerde bakım var" mı yoksa "Saldırı altındayız" mı?)</li>
+<li>Genellikle "need-to-know" (bilmesi gerekenler) prensibi uygulanır. Panik yaratmamak için detaylar sadece ilgili teknik ekiple paylaşılır.</li>
+</ul>
+<h3 id="baslik-6" tabindex="-1">Dış İletişim (External)</h3>
+<ul>
+<li><strong>Müşteriler:</strong> Güven şeffaflıkla sağlanır, ancak teknik detaylara boğmadan durum anlatılmalıdır.</li>
+<li><strong>Basın:</strong> Sadece belirlenen bir sözcü konuşmalıdır.</li>
+<li><strong>Hukuk Otoriteleri:</strong> Savcılık veya siber suçlarla mücadele ekipleriyle işbirliği.</li>
+</ul>
+<h2 id="baslik-7" tabindex="-1">Örnek İletişim Hataları</h2>
+<ul>
+<li><strong>Erken Konuşmak:</strong> "Hiçbir veri çalınmadı" dedikten 2 gün sonra "Pardon, her şey çalınmış" demek. (Kesinleşmeden konuşmayın).</li>
+<li><strong>Sessiz Kalmak:</strong> Müşteriler olayı Twitter'dan (X) duyarsa güven kaybedersiniz.</li>
+</ul>
+<p>Profesyonel bir olay müdahale süreci, teknik beceri kadar yasal uyumluluk ve doğru iletişimi de gerektirir.</p></div>
+</article>
+
+      <script src="../assets/app.js"></script>
+</body>
+</html>

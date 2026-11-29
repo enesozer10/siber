@@ -159,6 +159,15 @@ body {
 .hljs-attribute { color: #86efac; }
 .hljs-number    { color: #fda4af; }
 
+/* Terminal/komut çıktısı renkleri (tok- sınıfları) */
+.tok-num    { color: #fda4af; }
+.tok-prompt { color: #94a3b8; }
+.tok-url    { color: #7dd3fc; }
+
+/* Uzun komut çıktıları sayfayı taşırmasın, kutu içinde kayarak okunsun */
+.lesson-code { max-width: 100%; overflow-x: auto; }
+.training-markdown pre { white-space: pre; max-width: 100%; }
+
 /* Geniş tablolar mobilde taşmasın */
 .markdown-table { overflow-x: auto; }
 

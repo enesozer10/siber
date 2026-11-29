@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OSINT ile Bilgi Toplama</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <nav id="menu"></nav>
+
+<article class="lesson-article"><header class="lesson-heading"><div class="course-kicker">Bölüm 1 / 7</div><h1>Giriş</h1></header><div class="training-markdown"><h2 id="baslik-1" tabindex="-1">OSINT (Open Source Intelligence) Nedir?</h2>
+<p>OSINT, açık kaynak istihbaratının (Open Source Intelligence) kısaltmasıdır. Bu, halka açık kaynaklardan elde edilen bilgilerin toplanması, analiz edilmesi ve kullanılması sürecidir. Geleneksel istihbarat toplama yöntemlerinden farklı olarak, OSINT, kamu kaynaklarından elde edilen verilere dayanır. İnternet üzerindeki web siteleri, sosyal medya platformları, haber kaynakları, halka açık veritabanları ve diğer çevrimiçi kaynaklar, OSINT için potansiyel kaynaklardır.</p>
+<h2 id="baslik-2" tabindex="-1">OSINT'in Önemi ve Kullanım Alanları</h2>
+<p>OSINT'in önemi gün geçtikçe artmaktadır çünkü dijital çağda bilgi erişimi kolaylaşmıştır. Birçok sektörde OSINT, stratejik karar alma süreçlerinin önemli bir parçası haline gelmiştir. Siber güvenlik alanında, OSINT, saldırganların zayıf noktaları keşfetmesine ve hedeflere saldırmadan önce istihbarat toplamasına olanak tanır. Ayrıca, marka itibarı yönetimi, rekabet analizi ve hatta kişisel gizlilik koruması gibi birçok farklı alanda da kullanılır.</p>
+<h2 id="baslik-3" tabindex="-1">OSINT Araçları ve Teknikleri</h2>
+<p>OSINT araçları ve teknikleri sürekli olarak gelişmektedir. Araştırmacılar, hedef bilgileri toplamak için çeşitli yöntemler kullanır. Bu yöntemler, web taraması, veri madenciliği, sosyal medya analizi, açık kaynak kod analizi ve daha fazlasını içerebilir. Ayrıca, OSINT araçları otomatik veri toplama, analiz ve raporlama süreçlerini kolaylaştırır. Örnek olarak, Shodan, Maltego, Recon-ng gibi araçlar, OSINT çalışmalarında yaygın olarak kullanılır.</p>
+<h2 id="baslik-4" tabindex="-1">Etik ve Yasal Konular</h2>
+<p>OSINT çalışmaları yaparken, etik ve yasal konuların önemli olduğunu unutmamak gerekir. Bilgi toplama sürecinde gizliliğe saygı göstermek ve yasalara uymak önemlidir. İzin almadan veya izinsiz erişim sağlamadan kişisel verileri toplamak yasa dışı olabilir ve etik dışıdır. Ayrıca, toplanan bilgilerin nasıl kullanılacağı da önemlidir; zararlı niyetli veya hedeflenen kişilerin mahremiyetini ihlal edici bir şekilde kullanılmamalıdır.</p>
+<h2 id="baslik-5" tabindex="-1">OSINT Döngüsü</h2>
+<p>OSINT döngüsü, Açık Kaynak İstihbaratı (OSINT) sürecini temsil eden bir döngüsel modeldir. Bu model, sürecin döngüsel doğasını ve her aşamanın birbirini takip eden bir şekilde gerçekleştiğini vurgular. OSINT döngüsü genellikle beş ana aşamadan oluşur: Yöneltme, Toplama, Analiz, Değerlendirme ve Yayılma.</p>
+<ol>
+<li>
+<p><strong>Yöneltme (Direction):</strong> OSINT döngüsünün ilk adımı, hedef belirleme ve operasyonun amacının belirlenmesidir. Bu aşamada, istihbarat toplama operasyonunun hedefleri, kapsamı ve öncelikleri netleştirilir. Operasyonun hedefleri genellikle belirli bir kuruluş, kişi, olay veya konuyla ilgilidir.</p>
+</li>
+<li>
+<p><strong>Toplama (Collection):</strong> Yöneltme aşamasında belirlenen hedeflere yönelik bilgi toplama sürecidir. Bu aşamada, çeşitli açık kaynaklardan bilgiler toplanır. İnternet üzerindeki web siteleri, sosyal medya platformları, haber kaynakları, kamu veritabanları ve diğer çevrimiçi kaynaklar, bilgi toplama için potansiyel kaynaklardır.</p>
+</li>
+<li>
+<p><strong>Analiz (Analysis):</strong> Toplanan bilgilerin detaylı bir şekilde incelenerek analiz edildiği aşamadır. Bu aşamada, toplanan bilgilerin doğruluğu, güvenilirliği ve önemi değerlendirilir. Bilgi analizi süreci, toplanan verilerin organize edilmesi, ilişkilendirilmesi ve anlamlı sonuçlara dönüştürülmesini içerir.</p>
+</li>
+<li>
+<p><strong>Değerlendirme (Evaluation):</strong> Analiz süreci tamamlandıktan sonra, elde edilen bulguların değerlendirilmesi ve yorumlanması aşamasıdır. Bu aşamada, analiz edilen bilgilerin anlamı, önemi ve etkisi değerlendirilir. Değerlendirme süreci, operasyonun hedeflerine ulaşılıp ulaşılmadığının ve elde edilen istihbaratın kalitesinin değerlendirilmesini içerir.</p>
+</li>
+<li>
+<p><strong>Yayılma (Dissemination):</strong> Son aşama, elde edilen bulguların ve raporların paylaşılması ve kullanıcılarla paylaşılmasını içerir. Bu aşamada, operasyonun sonuçları ve bulguları uygun formatlarda hazırlanan raporlar aracılığıyla paylaşılır. Raporlar genellikle operasyonun amacına ve hedef kitlesine uygun bir şekilde hazırlanır.</p>
+</li>
+</ol>
+<p>OSINT döngüsü, istihbarat toplama operasyonlarının etkili bir şekilde yürütülmesi için kullanılan bir modeldir. Bu döngüsel doğa, sürecin sürekli olarak tekrarlanabilir ve geliştirilebilir olduğunu vurgular. Her aşama, operasyonun başarısı için önemlidir ve uzmanlık gerektirir. Ayrıca, etik ve yasal prensiplere uyum da her aşamada dikkate alınmalıdır.</p>
+<h2 id="baslik-6" tabindex="-1">Temel Kavramlar</h2>
+<ol>
+<li>
+<p><strong>Open Source (Açık Kaynak):</strong> Open Source (Açık Kaynak), kamuya açık veya erişilebilir olan her türlü bilgiyi ifade eder. İnternet üzerindeki web siteleri, sosyal medya platformları, kamu veritabanları ve diğer çevrimiçi kaynaklar gibi her türlü erişilebilir bilgi, OSINT için potansiyel kaynak olabilir.</p>
+</li>
+<li>
+<p><strong>Doğrulama:</strong> OSINT çalışmalarında toplanan bilgilerin doğruluğunu teyit etmek önemlidir. Birden fazla kaynaktan gelen bilgilerin çapraz kontrol edilmesi, doğruluğu artırabilir. Sahte veya yanıltıcı bilgilerin sıklıkla yayıldığı internet ortamında doğrulama süreci hayati öneme sahiptir.</p>
+</li>
+<li>
+<p><strong>Veri Madenciliği:</strong> Veri madenciliği, büyük veri kümelerini analiz ederek anlamlı bilgiler elde etme sürecidir. OSINT bağlamında, veri madenciliği teknikleri kullanılarak internet üzerindeki veri kümeleri taranır ve önemli bilgiler keşfedilebilir.</p>
+</li>
+<li>
+<p><strong>HUMINT:</strong> İnsan İstihbaratı (Human Intelligence), OSINT'in yanı sıra istihbarat toplama sürecinin bir parçasıdır. HUMINT, insan kaynaklarından elde edilen istihbaratı ifade eder. OSINT çalışmalarında, insan kaynaklarıyla etkileşim kurarak değerli bilgiler elde etmek mümkündür.</p>
+</li>
+<li>
+<p><strong>Metadata Analizi:</strong> Dosya veya belgelerin içerisinde bulunan gizli veya önemli bilgilerin keşfedilmesi amacıyla yapılan analiz süreci. Metaveri, başka verilerin üzerindeki verilerdir ve OSINT çalışmalarında önemli bir rol oynar.</p>
+</li>
+</ol></div>
+</article>
+
+<article class="lesson-article"><header class="lesson-heading"><div class="course-kicker">Bölüm 2 / 7</div><h1>Google Dork ile Bilgi Toplama</h1></header><div class="training-markdown"><p>Google Dorking, belirli anahtar kelimeler, operatörler ve özel karakterler kullanarak Google'da gelişmiş aramalar yapma yöntemidir. Bu yöntemle, normalde bulunması zor veya gizli olan bilgilere erişim sağlanabilir.</p>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="Ders görseli: büyüt"><img decoding="async" class="loading-image is-shown" alt="Ders görseli" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/f5530885-2ad0-4a18-b3ae-0bda9a3a31a1/google-dork-9c8827644.webp"></button></span></p>
+<h2 id="baslik-1" tabindex="-1">Google Hacking Database (GHDB)</h2>
+<p>Google Hacking Database (GHDB), siber güvenlik uzmanları ve etik hackerlar için önemli bir kaynaktır. Johnny Long tarafından 2000'lerin başında oluşturulan GHDB, Google dork'larını ve diğer arama motoru sorgularını kullanarak sistemlerdeki güvenlik açıklarını bulmayı hedefler. Veritabanında, açık dizinler, hatalı yapılandırmalar, gizli dosyalar ve daha birçok potansiyel güvenlik açığı içeren arama sorguları yer alır. GHDB, siber güvenlik testlerinde ve güvenlik denetimlerinde yaygın olarak kullanılır.</p>
+<p>Google Hacking Database (GHDB) hakkında daha fazla bilgiye ve dork'ların tam listesine Exploit Database'in web sitesinden ulaşılabilmektedir. Detaylı bilgi ve dork'lar için GHDB'nin resmi sayfasını ziyaret edilebilir: <code>exploit-db.com/google-hacking-database</code></p>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="Google Hacking Database (GHDB): büyüt"><img decoding="async" class="loading-image is-shown" alt="Google Hacking Database (GHDB)" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/f5530885-2ad0-4a18-b3ae-0bda9a3a31a1/dork-database-1e8c6dcf9.webp"></button></span></p>
+<h2 id="baslik-2" tabindex="-1">En Çok Kullanılan Google Dork'lar</h2>
+<div class="markdown-table" tabindex="0" role="region" aria-label="Ders tablosu"><table><thead><tr><th>#</th><th>Dork</th><th>Açıklama</th><th>Kullanım Örneği</th></tr></thead><tbody><tr><td>1</td><td><code>site:</code></td><td>Belirli bir sitede arama yapar.</td><td><code>site:example.com</code></td></tr><tr><td>2</td><td><code>filetype:</code></td><td>Belirli bir dosya türünde arama yapar.</td><td><code>filetype:pdf</code></td></tr><tr><td>3</td><td><code>intitle:</code></td><td>Başlığında belirli kelimeler bulunan sayfaları arar.</td><td><code>intitle:"login"</code></td></tr><tr><td>4</td><td><code>inurl:</code></td><td>URL'sinde belirli kelimeler bulunan sayfaları arar.</td><td><code>inurl:admin</code></td></tr><tr><td>5</td><td><code>cache:</code></td><td>Google'ın önbelleğinde saklanan sayfaları gösterir.</td><td><code>cache:example.com</code></td></tr><tr><td>6</td><td><code>link:</code></td><td>Belirli bir sayfaya bağlantı veren sayfaları bulur.</td><td><code>link:example.com</code></td></tr><tr><td>7</td><td><code>related:</code></td><td>Belirli bir siteye benzer siteleri bulur.</td><td><code>related:example.com</code></td></tr><tr><td>8</td><td><code>intext:</code></td><td>Sayfa içeriğinde belirli kelimeleri arar.</td><td><code>intext:"password"</code></td></tr><tr><td>9</td><td><code>allintitle:</code></td><td>Başlığında tüm belirtilen kelimeleri içeren sayfaları arar.</td><td><code>allintitle:login admin</code></td></tr><tr><td>10</td><td><code>allinurl:</code></td><td>URL'sinde tüm belirtilen kelimeleri içeren sayfaları arar.</td><td><code>allinurl:admin login</code></td></tr><tr><td>11</td><td><code>allintext:</code></td><td>Sayfa içeriğinde tüm belirtilen kelimeleri arar.</td><td><code>allintext:username password</code></td></tr><tr><td>12</td><td><code>define:</code></td><td>Belirli bir kelimenin tanımını arar.</td><td><code>define:OSINT</code></td></tr><tr><td>13</td><td><code>"keyword"</code></td><td>Belirli bir kelime öbeğini tam olarak arar.</td><td><code>"admin login"</code></td></tr><tr><td>14</td><td><code>-keyword</code></td><td>Belirli bir kelimeyi içermeyen sayfaları arar.</td><td><code>password -example</code></td></tr><tr><td>15</td><td><code>OR</code></td><td>Belirtilen iki kelimeden birini içeren sayfaları arar.</td><td><code>login OR signup</code></td></tr><tr><td>16</td><td><code>*</code></td><td>Belirtilen kelimenin yerine herhangi bir kelimeyi koyar.</td><td><code>intitle:"admin *"</code></td></tr><tr><td>17</td><td><code>..</code></td><td>Belirli bir aralıkta sayıları arar.</td><td><code>filetype:pdf 2020..2022</code></td></tr><tr><td>18</td><td><code>info:</code></td><td>Belirli bir site hakkında bilgi gösterir.</td><td><code>info:example.com</code></td></tr><tr><td>19</td><td><code>maps:</code></td><td>Belirli bir yerin haritasını gösterir.</td><td><code>maps:New York</code></td></tr><tr><td>20</td><td><code>stocks:</code></td><td>Belirli bir şirketin hisse senedi bilgilerini gösterir.</td><td><code>stocks:GOOG</code></td></tr></tbody></table></div>
+<h2 id="baslik-3" tabindex="-1">Google Dork Kullanım Örnekleri</h2>
+<p>Aşağıda, Google dork'ların ne işe yaradığını ve nasıl kullanıldığını gösteren örnekler bulunmaktadır. Google dork'lar, arama motoru sorgularını özelleştirerek bilgi toplama ve sızma testlerinde kritik bilgiler elde etmek için kullanılır.</p>
+<h3 id="baslik-4" tabindex="-1">1. Belirli Bir Sitede Arama</h3>
+<p>Bir sitede belirli bilgileri arar. Örneğin, bir sitenin iletişim bilgilerini bulmak için:</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code>site:example.com "contact information"</code></pre></div>
+<h3 id="baslik-5" tabindex="-1">2. Belirli Bir Dosya Türünde Arama</h3>
+<p>Belirli dosya türlerini arar. Örneğin, PDF formatında gizli belgeleri bulmak için:</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code>filetype:pdf "confidential"</code></pre></div>
+<h3 id="baslik-6" tabindex="-1">3. Açık Dizinleri ve İçerdikleri Dosyaları Bulma</h3>
+<p>Açık dizinlerdeki dosyaları bulur. Örneğin:</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code>intitle:"index of /"</code></pre></div>
+<h3 id="baslik-7" tabindex="-1">4. Yönetim Panellerini Bulma</h3>
+<p>URL'de "admin" kelimesi geçen sayfaları arar. Bu, yönetim panellerini bulmak için kullanılır:</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code>inurl:admin</code></pre></div>
+<h3 id="baslik-8" tabindex="-1">5. Google Önbelleğinde Saklanan Sayfaları Gösterir</h3>
+<p>Bir sitenin önbelleğe alınmış eski versiyonlarını gösterir. Örneğin:</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code>cache:example.com</code></pre></div>
+<h3 id="baslik-9" tabindex="-1">6. Belirli Bir Sayfaya Bağlantı Veren Sayfaları Bulma</h3>
+<p>Belirli bir sayfaya hangi sitelerin bağlantı verdiğini bulur:</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code>link:example.com</code></pre></div>
+<h3 id="baslik-10" tabindex="-1">7. Benzer Siteleri Bulma</h3>
+<p>Belirli bir siteye benzer siteleri keşfetmek için kullanılır:</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code>related:example.com</code></pre></div>
+<h3 id="baslik-11" tabindex="-1">8. Sayfa İçeriğinde Belirli Kelimeleri Arama</h3>
+<p>Sayfa içeriğinde belirli kelimeleri arar. Örneğin, şifre gibi kritik bilgileri bulmak için:</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code>intext:"password"</code></pre></div>
+<h3 id="baslik-12" tabindex="-1">9. Başlığında Belirtilen Kelimeleri İçeren Sayfaları Arama</h3>
+<p>Başlığında belirli kelimeleri içeren sayfaları arar. Örneğin, giriş ve yönetici sayfalarını bulmak için:</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code>allintitle:login admin</code></pre></div>
+<h3 id="baslik-13" tabindex="-1">10. URL'sinde Belirtilen Kelimeleri İçeren Sayfaları Arama</h3>
+<p>URL'sinde belirli kelimeleri içeren sayfaları arar. Yönetici ve giriş sayfalarını bulmak için:</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code>allinurl:admin login</code></pre></div>
+<h3 id="baslik-14" tabindex="-1">11. Sayfa İçeriğinde Belirtilen Kelimeleri Arama</h3>
+<p>Sayfa içeriğinde belirli kelimeleri arar. Örneğin, kullanıcı adı ve şifre içeren sayfaları bulmak için:</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code>allintext:username password</code></pre></div>
+<h3 id="baslik-15" tabindex="-1">12. Belirli Bir Kelimenin Tanımını Arama</h3>
+<p>Belirli bir kelimenin tanımını arar. Örneğin, phishing teriminin tanımını öğrenmek için:</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code>define:phishing</code></pre></div>
+<h3 id="baslik-16" tabindex="-1">13. Belirli Bir Kelime Öbeğini Tam Olarak Arama</h3>
+<p>Belirli bir kelime öbeğini tam olarak arar. Örneğin, gizli belgeleri tam olarak bulmak için:</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code class="hljs"><span class="hljs-string">"confidential document"</span></code></pre></div>
+<h3 id="baslik-17" tabindex="-1">14. Belirli Bir Kelimeyi İçermeyen Sayfaları Arama</h3>
+<p>Belirli bir kelimeyi içermeyen sayfaları arar. Örneğin, "password" içeren ama "example" içermeyen sayfaları bulmak için:</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code>password <span class="tok-flag">-example</span></code></pre></div>
+<h3 id="baslik-18" tabindex="-1">15. Belirtilen İki Kelimeden Birini İçeren Sayfaları Arama</h3>
+<p>İki kelimeden birini içeren sayfaları arar. Örneğin, "admin" veya "user" kelimelerinden birini içeren sayfaları bulmak için:</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code>admin OR user</code></pre></div>
+<h3 id="baslik-19" tabindex="-1">16. Belirtilen Kelimenin Yerine Herhangi Bir Kelimeyi Koyma</h3>
+<p>Belirtilen kelimenin yerine herhangi bir kelimeyi koyar. Örneğin, "admin" ile başlayan ve herhangi bir kelimeyle devam eden başlıkları bulmak için:</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code>intitle:"admin *"</code></pre></div>
+<h3 id="baslik-20" tabindex="-1">17. Belirli Bir Aralıkta Sayıları Arama</h3>
+<p>Belirli bir aralıktaki sayıları içeren sonuçları arar. Örneğin, belirli yıllar arasındaki PDF dosyalarını bulmak için:</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code>filetype:pdf <span class="tok-num">2020</span>..<span class="tok-num">2023</span></code></pre></div>
+<h3 id="baslik-21" tabindex="-1">18. Belirli Bir Site Hakkında Bilgi Gösterir</h3>
+<p>Belirli bir site hakkında genel bilgi almak için kullanılır:</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code>info:google.com</code></pre></div>
+<h3 id="baslik-22" tabindex="-1">19. Açık Dizinleri ve İçeriklerini Bulma</h3>
+<p>Açık dizinleri ve içeriklerini bulur. Örneğin:</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code>intitle:"Index of" -inurl:(jsp|pl|php|html|aspx|htm|cf|shtml)</code></pre></div>
+<h3 id="baslik-23" tabindex="-1">20. Açık Web Kameralarını Bulma</h3>
+<p>Canlı yayın yapan web kameralarını bulur:</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code>inurl:"viewerframe?mode=motion"</code></pre></div>
+<h3 id="baslik-24" tabindex="-1">21. E-posta Listelerini Bulma</h3>
+<p>E-posta adresi listelerini bulur:</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code>filetype:txt @gmail.com OR @yahoo.com</code></pre></div>
+<h3 id="baslik-25" tabindex="-1">22. Güvenlik Açıkları Olan Web Sunucularını Bulma</h3>
+<p>Güvenlik açıkları olan eski Windows 2000 sunucularını bulur:</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code>intitle:"Welcome to Windows <span class="tok-num">2000</span> Internet Services"</code></pre></div>
+<h3 id="baslik-26" tabindex="-1">23. SQL Enjeksiyon Açıklıkları Olan Sayfaları Bulma</h3>
+<p>SQL enjeksiyon açıklıkları olan sayfaları bulur:</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code>inurl:index.php?id=</code></pre></div>
+<h3 id="baslik-27" tabindex="-1">24. Hassas Bilgileri ve Parola İçeren Dosyaları Bulma</h3>
+<p>Parola içeren dosyaları bulur:</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code>intitle:"Index of" password.txt</code></pre></div>
+<h3 id="baslik-28" tabindex="-1">25. Yönetici Giriş Sayfalarını Bulma</h3>
+<p>Yönetici giriş sayfalarını bulur:</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code>inurl:admin/login</code></pre></div>
+<h3 id="baslik-29" tabindex="-1">26. Açık phpMyAdmin Veritabanı Yönetim Panellerini Bulma</h3>
+<p>Açık phpMyAdmin veritabanı yönetim panellerini bulur:</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code>intext:"phpMyAdmin" "running on" inurl:"main.php"</code></pre></div>
+<h3 id="baslik-30" tabindex="-1">27. Açık FTP Sunucularını Bulma</h3>
+<p>Açık FTP sunucularını bulur:</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code>intitle:"index of" inurl:ftp</code></pre></div>
+<h3 id="baslik-31" tabindex="-1">28. Açık Yapılandırma Dosyalarını Bulma</h3>
+<p>Açık yapılandırma dosyalarını bulur:</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code>intitle:"index of" config.yml</code></pre></div>
+<h3 id="baslik-32" tabindex="-1">29. Açık Git Depolarını Bulma</h3>
+<p>Açık Git depolarını bulur:</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code>intitle:index of .git</code></pre></div>
+<h3 id="baslik-33" tabindex="-1">30. Güvenlik Açığı Olan Apache Tomcat Sunucularını Bulma</h3>
+<p>Güvenlik açığı olan Apache Tomcat sunucularını bulur:</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code>intitle:"Apache Tomcat" intext:"If you're seeing this, you've successfully installed Tomcat"</code></pre></div></div>
+</article>
+
+<article class="lesson-article"><header class="lesson-heading"><div class="course-kicker">Bölüm 3 / 7</div><h1>Sosyal Medya ve Görseller Üzerinden Bilgi Toplama</h1></header><div class="training-markdown"><p>Sosyal medya platformları ve görsel analiz araçları, OSINT (Açık Kaynak İstihbarat) süreçlerinde önemli rol oynar. Bu bölümde, sosyal medya platformlarından ve görsellerden nasıl bilgi toplanacağını incelenecektir.</p>
+<h2 id="baslik-1" tabindex="-1">Sosyal Medya Analizi</h2>
+<h3 id="baslik-2" tabindex="-1">Kullanıcı Adı ile Bilgi Toplama</h3>
+<p>Bir kullanıcı adının kullanıldığı uygulamalar çeşitli araçlar ile tespit edilebilmektedir. Burada örnek olarak <code>instantusername.com</code> adresi kullanılacaktır. Web sitenin amacı bir kullanıcı adının uygulamalardaki kullanılıp kullanılmama durumu hakkında bilgi vermek. Bir kişiyi araştırırken ya da CTF yarışmalarında kullanılan popüler araçlardan biridir.</p>
+<p>Örnek sorgu: <code>https://instantusername.com/?q=hacker</code></p>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="Kullanıcı Adı ile Bilgi Toplama: büyüt"><img decoding="async" class="loading-image is-shown" alt="Kullanıcı Adı ile Bilgi Toplama" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/c1c0e269-5bcb-478e-8ec6-0dd3ae74ef3f/username-search-63590d868.webp"></button></span></p>
+<h3 id="baslik-3" tabindex="-1">Sherlock Aracı ile Bilgi Toplama</h3>
+<p><strong>Sherlock</strong>, bir kullanıcının çeşitli sosyal medya ve diğer platformlardaki kullanıcı adlarını bulmak için kullanılan popüler bir OSINT aracıdır. Kullanıcı adlarını tespit ederek, hedef kişinin çevrimiçi varlığı hakkında geniş bir perspektif sağlanabilir.</p>
+<p>GitHub Adresi: <code>github.com/sherlock-project/sherlock</code></p>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="Sherlock Aracı ile Bilgi Toplama: büyüt"><img decoding="async" class="loading-image is-shown" alt="Sherlock Aracı ile Bilgi Toplama" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/c1c0e269-5bcb-478e-8ec6-0dd3ae74ef3f/sherlock-5d4ec1470.webp"></button></span></p>
+<h3 id="baslik-4" tabindex="-1">Kişiler Hakkında Bilgi Toplama</h3>
+<p><strong>RocketReach (<code>rocketreach.co</code>)</strong>, kişilerin profesyonel ve iletişim bilgilerini bulmak için kullanılan bir araçtır. Genellikle e-posta adresleri, telefon numaraları ve sosyal medya profilleri gibi bilgileri sağlar.</p>
+<ul>
+<li>
+<p>Bir şirketin veya bireyin iletişim bilgilerini RocketReach kullanarak bulmak, bu kişilere ulaşmayı kolaylaştırır.</p>
+</li>
+<li>
+<p>LinkedIn profilleri üzerinden, çalışanların e-posta adresleri ve diğer iletişim bilgilerini tespit edilebilir.</p>
+</li>
+</ul>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="Kişiler Hakkında Bilgi Toplama: büyüt"><img decoding="async" class="loading-image is-shown" alt="Kişiler Hakkında Bilgi Toplama" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/c1c0e269-5bcb-478e-8ec6-0dd3ae74ef3f/rocketreach-615f35b08.webp"></button></span></p>
+<h2 id="baslik-5" tabindex="-1">Görsel Analizi</h2>
+<p>Görseller, OSINT çalışmaları için önemli bir bilgi kaynağıdır. Görsel analizinde kullanılabilecek araç ve yöntemleri aşağıda bulunmaktadır:</p>
+<h3 id="baslik-6" tabindex="-1">Reverse Image Search (Tersine Görsel Arama)</h3>
+<p><strong>Google Images (<code>images.google.com</code>):</strong> Bir görselin kaynağını bulmak, aynı görselin farklı versiyonlarını ve nerelerde kullanıldığını tespit etmek için kullanılabilir.</p>
+<ul>
+<li>
+<p>İnternette bulunan bir görsel Google Reverse Image Search ile aratılarak, görselin daha önce hangi sitelerde kullanıldığı ve ne zaman yüklendiği öğrenilebilir.</p>
+</li>
+<li>
+<p>Bir profil fotoğrafının internette başka hangi platformlarda kullanıldığı tespit edilerek, kullanıcı hakkında daha fazla bilgi edinilebilir.</p>
+</li>
+</ul>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="Reverse Image Search (Tersine Görsel Arama): büyüt"><img decoding="async" class="loading-image is-loading" alt="Reverse Image Search (Tersine Görsel Arama)" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/c1c0e269-5bcb-478e-8ec6-0dd3ae74ef3f/google-images-1-a8064f1cb.webp"></button></span></p>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="Reverse Image Search (Tersine Görsel Arama): büyüt"><img decoding="async" class="loading-image is-loading" alt="Reverse Image Search (Tersine Görsel Arama)" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/c1c0e269-5bcb-478e-8ec6-0dd3ae74ef3f/google-images-2-9cf191f7a.webp"></button></span></p>
+<p><strong>TinEye (<code>tineye.com</code>):</strong> Görselin internet üzerindeki geçmişini takip etmek ve benzer görselleri bulmak için kullanılabilecek bir araçtır.</p>
+<ul>
+<li>
+<p>Bir görsel TinEye'a yüklenerek, görselin hangi web sitelerinde bulunduğu ve farklı versiyonlarının olup olmadığı incelenebilir.</p>
+</li>
+<li>
+<p>Bir reklam veya haber görselinin orijinal kaynağı bulunarak, doğruluğu ve güvenilirliği teyit edilebilir.</p>
+</li>
+</ul>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="Reverse Image Search (Tersine Görsel Arama): büyüt"><img decoding="async" class="loading-image is-loading" alt="Reverse Image Search (Tersine Görsel Arama)" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/c1c0e269-5bcb-478e-8ec6-0dd3ae74ef3f/tineye-4506f3bbc.webp"></button></span></p>
+<p><strong>Benzer İnsan Yüzlerini Bulma (<code>pimeyes.com</code>):</strong> Yüz tanıma teknolojisini kullanarak internet üzerindeki görsellerdeki yüzleri tanımlamak ve aynı yüzün bulunduğu diğer görselleri bulmak için kullanılan bir araçtır.</p>
+<ul>
+<li>
+<p>Bir kişinin fotoğrafı PimEyes'a yüklenerek, aynı kişinin bulunduğu diğer görseller internet üzerinde tespit edilebilir.</p>
+</li>
+<li>
+<p>Bir profil fotoğrafının farklı web sitelerinde veya sosyal medya hesaplarında kullanılıp kullanılmadığı belirlenebilir.</p>
+</li>
+</ul>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="Reverse Image Search (Tersine Görsel Arama): büyüt"><img decoding="async" class="loading-image is-loading" alt="Reverse Image Search (Tersine Görsel Arama)" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/c1c0e269-5bcb-478e-8ec6-0dd3ae74ef3f/pimeyes-1-104afae2b.webp"></button></span></p>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="Reverse Image Search (Tersine Görsel Arama): büyüt"><img decoding="async" class="loading-image is-loading" alt="Reverse Image Search (Tersine Görsel Arama)" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/c1c0e269-5bcb-478e-8ec6-0dd3ae74ef3f/pimeyes-2-f7171d8c6.webp"></button></span></p>
+<h3 id="baslik-7" tabindex="-1">Metadata Analizi</h3>
+<p><strong>Exiftool:</strong> Görsellerin ve videoların metadata bilgilerini çıkarmak ve analiz etmek için kullanılan güçlü bir araçtır.</p>
+<ul>
+<li>Bir fotoğrafın Exif bilgileri incelenerek, fotoğrafın çekildiği cihaz, çekim tarihi ve konumu (GPS Position) gibi detaylar öğrenilebilir.</li>
+<li>Bir videonun metadata bilgileri incelenerek, videonun oluşturulduğu yazılım, çekim detayları ve düzenleme bilgileri tespit edilebilir.</li>
+</ul>
+<ol>
+<li>Exiftool kurulumu:</li>
+</ol>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code>sudo apt-get install exiftool</code></pre></div>
+<ol start="2">
+<li>Bir görselin metadata bilgilerini çıkarma:</li>
+</ol>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code>┌─[root@hackerbox]─[~]
+└──╼ # exiftool IMG_8153.JPG
+ExifTool Version Number         : <span class="tok-num">12.42</span>
+File Name                       : IMG_8153.JPG
+File Size                       : <span class="tok-num">4.2</span> MB
+File Modification Date/Time     : <span class="tok-num">2024</span>:<span class="tok-num">05</span>:<span class="tok-num">18</span> <span class="tok-num">14</span>:<span class="tok-num">43</span>:<span class="tok-num">23</span>+<span class="tok-num">03</span>:<span class="tok-num">00</span>
+File Access Date/Time           : <span class="tok-num">2024</span>:<span class="tok-num">05</span>:<span class="tok-num">18</span> <span class="tok-num">14</span>:<span class="tok-num">43</span>:<span class="tok-num">29</span>+<span class="tok-num">03</span>:<span class="tok-num">00</span>
+File Inode Change Date/Time     : <span class="tok-num">2024</span>:<span class="tok-num">05</span>:<span class="tok-num">18</span> <span class="tok-num">14</span>:<span class="tok-num">43</span>:<span class="tok-num">28</span>+<span class="tok-num">03</span>:<span class="tok-num">00</span>
+File Permissions                : -rw-------
+File Type                       : JPEG
+File Type Extension             : jpg
+MIME Type                       : image/jpeg
+Make                            : Apple
+Camera Model Name               : iPhone <span class="tok-num">14</span> Pro
+Orientation                     : Rotate <span class="tok-num">90</span> CW
+Software                        : <span class="tok-num">16.3</span>.<span class="tok-num">1</span>
+Modify Date                     : <span class="tok-num">2023</span>:<span class="tok-num">04</span>:<span class="tok-num">12</span> <span class="tok-num">17</span>:<span class="tok-num">15</span>:<span class="tok-num">58</span>
+Host Computer                   : iPhone <span class="tok-num">14</span> Pro
+ISO                             : <span class="tok-num">80</span>
+Date/Time Original              : <span class="tok-num">2023</span>:<span class="tok-num">04</span>:<span class="tok-num">12</span> <span class="tok-num">17</span>:<span class="tok-num">15</span>:<span class="tok-num">58</span>
+Create Date                     : <span class="tok-num">2023</span>:<span class="tok-num">04</span>:<span class="tok-num">12</span> <span class="tok-num">17</span>:<span class="tok-num">15</span>:<span class="tok-num">58</span>
+Offset Time                     : +<span class="tok-num">02</span>:<span class="tok-num">00</span>
+Focal Length In 35mm Format     : <span class="tok-num">24</span> mm
+Scene Capture Type              : Standard
+Lens Info                       : <span class="tok-num">2.220000029</span>-9mm f/<span class="tok-num">1.779999971</span>-<span class="tok-num">2.8</span>
+Lens Make                       : Apple
+Lens Model                      : iPhone <span class="tok-num">14</span> Pro back triple camera <span class="tok-num">6</span>.86mm f/<span class="tok-num">1.78</span>
+Profile CMM Type                : Apple Computer Inc.
+Profile Version                 : <span class="tok-num">4.0</span>.<span class="tok-num">0</span>
+Profile Class                   : Display Device Profile
+Color Space Data                : RGB
+Image Size                      : 4032x3024
+Create Date                     : <span class="tok-num">2023</span>:<span class="tok-num">04</span>:<span class="tok-num">12</span> <span class="tok-num">17</span>:<span class="tok-num">15</span>:<span class="tok-num">58.950</span>+<span class="tok-num">02</span>:<span class="tok-num">00</span>
+Date/Time Original              : <span class="tok-num">2023</span>:<span class="tok-num">04</span>:<span class="tok-num">12</span> <span class="tok-num">17</span>:<span class="tok-num">15</span>:<span class="tok-num">58.950</span>+<span class="tok-num">02</span>:<span class="tok-num">00</span>
+Modify Date                     : <span class="tok-num">2023</span>:<span class="tok-num">04</span>:<span class="tok-num">12</span> <span class="tok-num">17</span>:<span class="tok-num">15</span>:<span class="tok-num">58</span>+<span class="tok-num">02</span>:<span class="tok-num">00</span>
+Thumbnail Image                 : (Binary data <span class="tok-num">13465</span> bytes, use -b option to extract)
+GPS Altitude                    : <span class="tok-num">47.2</span> m Above Sea Level
+GPS Latitude                    : <span class="tok-num">50</span> deg <span class="tok-num">50</span>' <span class="tok-num">30.71</span>" N
+GPS Longitude                   : <span class="tok-num">4</span> deg <span class="tok-num">21</span>' <span class="tok-num">14.96</span>" E
+MP Image <span class="tok-num">2</span>                      : (Binary data <span class="tok-num">211126</span> bytes, use -b option to extract)
+Circle Of Confusion             : <span class="tok-num">0.009</span> mm
+Field Of View                   : <span class="tok-num">73.7</span> deg
+Focal Length                    : <span class="tok-num">6.9</span> mm (<span class="tok-num">35</span> mm equivalent: <span class="tok-num">24.0</span> mm)
+GPS Position                    : <span class="tok-num">50</span> deg <span class="tok-num">50</span>' <span class="tok-num">30.71</span>" N, <span class="tok-num">4</span> deg <span class="tok-num">21</span>' <span class="tok-num">14.96</span>" E
+Hyperfocal Distance             : <span class="tok-num">3.08</span> m
+Lens ID                         : iPhone <span class="tok-num">14</span> Pro back triple camera <span class="tok-num">6</span>.86mm f/<span class="tok-num">1.78</span></code></pre></div></div>
+</article>
+    
+<article class="lesson-article"><header class="lesson-heading"><div class="course-kicker">Bölüm 4 / 7</div><h1>Web Uygulamaları ve DNS Üzerinden Bilgi Toplama</h1></header><div class="training-markdown"><p>Web uygulamaları ve DNS (Domain Name System) üzerinden bilgi toplama, siber güvenlik ve sızma testlerinde kritik öneme sahip bir tekniktir. Bu süreç, hedef sistemler hakkında ayrıntılı bilgi edinmek ve potansiyel zafiyetleri belirlemek için kullanılır. Web uygulamaları üzerinde yapılan bilgi toplama çalışmaları, uygulama yapısı, kullanılan teknolojiler ve açık portlar hakkında bilgi sağlar. DNS üzerinden yapılan bilgi toplama ise, alan adları, IP adresleri, alt alan adları ve MX (Mail Exchange) kayıtları gibi bilgileri içerir. Bu bilgiler, saldırı yüzeyini genişletmek ve daha etkili bir saldırı planı oluşturmak için kullanılır.</p>
+<p>Web uygulamaları ve DNS bilgileri, pasif ve aktif bilgi toplama yöntemleri ile elde edilebilir. Pasif bilgi toplama, hedef sistemle doğrudan etkileşime girmeden bilgi toplama işlemini ifade ederken, aktif bilgi toplama doğrudan hedefe yönelik sorgular yaparak bilgi edinmeyi içerir.</p>
+<p><strong>Web (World Wide Web):</strong> Web, internet üzerinde erişilebilen bir bilgi sistemidir. Kullanıcıların web tarayıcıları aracılığıyla metin, resim, video ve diğer multimedya içeriklerine ulaşmasını sağlar. Web, HTML (HyperText Markup Language) dili kullanılarak oluşturulan sayfalardan oluşur ve HTTP (HyperText Transfer Protocol) veya HTTPS (HTTP Secure) protokolleri ile sunucular ve istemciler arasında iletişim kurar.</p>
+<p><strong>DNS (Domain Name System):</strong> DNS, internet üzerindeki cihazların ve hizmetlerin isimlerini IP adreslerine çeviren hiyerarşik ve dağıtık bir veritabanı sistemidir. DNS, kullanıcıların web tarayıcılarına "<a href="http://www.example.com" target="_blank" rel="noopener noreferrer">www.example.com</a>" gibi kolay hatırlanabilir alan adları girmelerini sağlar ve bu alan adlarını ilgili IP adreslerine çevirir, böylece doğru sunucuya bağlanmayı sağlar.</p>
+<h2 id="baslik-1" tabindex="-1">Whois</h2>
+<p>Whois, bir web sitesi veya bir IP adresi hakkında önemli bilgileri toplamanıza olanak tanıyan bir sorgulama ve yanıt protokolüdür. Bu eğitimde, Whois sorgulamaları yaparak bir web sitesi hakkında nasıl bilgi toplanabileceğini anlatacağız. Whois sorgulamaları, domain sahibi, iletişim bilgileri, domainin kayıt tarihi ve bitiş tarihi, servis sağlayıcı gibi pek çok önemli bilgiyi ortaya çıkarabilir.</p>
+<p>Whois sorgulaması için web tabanlı çevrimiçi araçlar olabileceği gibi, komut satırı araçları da olabilir. Popüler web tabanlı whois sorgulama siteleri arasında <a href="https://lookup.icann.org/en" target="_blank" rel="noopener noreferrer">ICANN Whois</a>, <a href="https://www.whois.com/whois/" target="_blank" rel="noopener noreferrer">whois.com</a> ve <a href="https://whois.domaintools.com/" target="_blank" rel="noopener noreferrer">DomainTools</a> bulunmaktadır.</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code>┌─[root@hackerbox]─[~]
+└──╼ # whois google.com
+
+% IANA WHOIS server
+% for more information on IANA, visit <span class="tok-url">http://www.iana.org</span>
+% This query returned <span class="tok-num">1</span> object
+
+refer:        whois.verisign-grs.com
+
+domain:       COM
+
+organisation: VeriSign Global Registry Services
+address:      <span class="tok-num">12061</span> Bluemont Way
+address:      Reston VA <span class="tok-num">20190</span>
+address:      United States of America (the)
+
+contact:      administrative
+name:         Registry Customer Service
+organisation: VeriSign Global Registry Services
+address:      <span class="tok-num">12061</span> Bluemont Way
+address:      Reston VA <span class="tok-num">20190</span>
+address:      United States of America (the)
+phone:        +<span class="tok-num">1</span> <span class="tok-num">703</span> <span class="tok-num">925</span>-<span class="tok-num">6999</span>
+fax-no:       +<span class="tok-num">1</span> <span class="tok-num">703</span> <span class="tok-num">948</span> <span class="tok-num">3978</span>
+e-mail:       info@verisign-grs.com
+
+contact:      technical
+name:         Registry Customer Service
+organisation: VeriSign Global Registry Services
+address:      <span class="tok-num">12061</span> Bluemont Way
+address:      Reston VA <span class="tok-num">20190</span>
+address:      United States of America (the)
+phone:        +<span class="tok-num">1</span> <span class="tok-num">703</span> <span class="tok-num">925</span>-<span class="tok-num">6999</span>
+fax-no:       +<span class="tok-num">1</span> <span class="tok-num">703</span> <span class="tok-num">948</span> <span class="tok-num">3978</span>
+e-mail:       info@verisign-grs.com
+
+nserver:      A.GTLD-SERVERS.NET <span class="tok-num">192.5.6.30</span> <span class="tok-num">2001</span>:<span class="tok-num">503</span>:a83e:<span class="tok-num">0</span>:<span class="tok-num">0</span>:<span class="tok-num">0</span>:<span class="tok-num">2</span>:<span class="tok-num">30</span>
+nserver:      B.GTLD-SERVERS.NET <span class="tok-num">192.33.14.30</span> <span class="tok-num">2001</span>:<span class="tok-num">503</span>:231d:<span class="tok-num">0</span>:<span class="tok-num">0</span>:<span class="tok-num">0</span>:<span class="tok-num">2</span>:<span class="tok-num">30</span>
+nserver:      C.GTLD-SERVERS.NET <span class="tok-num">192.26.92.30</span> <span class="tok-num">2001</span>:<span class="tok-num">503</span>:83eb:<span class="tok-num">0</span>:<span class="tok-num">0</span>:<span class="tok-num">0</span>:<span class="tok-num">0</span>:<span class="tok-num">30</span>
+nserver:      D.GTLD-SERVERS.NET <span class="tok-num">192.31.80.30</span> <span class="tok-num">2001</span>:<span class="tok-num">500</span>:856e:<span class="tok-num">0</span>:<span class="tok-num">0</span>:<span class="tok-num">0</span>:<span class="tok-num">0</span>:<span class="tok-num">30</span>
+nserver:      E.GTLD-SERVERS.NET <span class="tok-num">192.12.94.30</span> <span class="tok-num">2001</span>:<span class="tok-num">502</span>:1ca1:<span class="tok-num">0</span>:<span class="tok-num">0</span>:<span class="tok-num">0</span>:<span class="tok-num">0</span>:<span class="tok-num">30</span>
+nserver:      F.GTLD-SERVERS.NET <span class="tok-num">192.35.51.30</span> <span class="tok-num">2001</span>:<span class="tok-num">503</span>:d414:<span class="tok-num">0</span>:<span class="tok-num">0</span>:<span class="tok-num">0</span>:<span class="tok-num">0</span>:<span class="tok-num">30</span>
+nserver:      G.GTLD-SERVERS.NET <span class="tok-num">192.42.93.30</span> <span class="tok-num">2001</span>:<span class="tok-num">503</span>:eea3:<span class="tok-num">0</span>:<span class="tok-num">0</span>:<span class="tok-num">0</span>:<span class="tok-num">0</span>:<span class="tok-num">30</span>
+nserver:      H.GTLD-SERVERS.NET <span class="tok-num">192.54.112.30</span> <span class="tok-num">2001</span>:<span class="tok-num">502</span>:8cc:<span class="tok-num">0</span>:<span class="tok-num">0</span>:<span class="tok-num">0</span>:<span class="tok-num">0</span>:<span class="tok-num">30</span>
+nserver:      I.GTLD-SERVERS.NET <span class="tok-num">192.43.172.30</span> <span class="tok-num">2001</span>:<span class="tok-num">503</span>:39c1:<span class="tok-num">0</span>:<span class="tok-num">0</span>:<span class="tok-num">0</span>:<span class="tok-num">0</span>:<span class="tok-num">30</span>
+nserver:      J.GTLD-SERVERS.NET <span class="tok-num">192.48.79.30</span> <span class="tok-num">2001</span>:<span class="tok-num">502</span>:<span class="tok-num">7094</span>:<span class="tok-num">0</span>:<span class="tok-num">0</span>:<span class="tok-num">0</span>:<span class="tok-num">0</span>:<span class="tok-num">30</span>
+nserver:      K.GTLD-SERVERS.NET <span class="tok-num">192.52.178.30</span> <span class="tok-num">2001</span>:<span class="tok-num">503</span>:d2d:<span class="tok-num">0</span>:<span class="tok-num">0</span>:<span class="tok-num">0</span>:<span class="tok-num">0</span>:<span class="tok-num">30</span>
+nserver:      L.GTLD-SERVERS.NET <span class="tok-num">192.41.162.30</span> <span class="tok-num">2001</span>:<span class="tok-num">500</span>:d937:<span class="tok-num">0</span>:<span class="tok-num">0</span>:<span class="tok-num">0</span>:<span class="tok-num">0</span>:<span class="tok-num">30</span>
+nserver:      M.GTLD-SERVERS.NET <span class="tok-num">192.55.83.30</span> <span class="tok-num">2001</span>:<span class="tok-num">501</span>:b1f9:<span class="tok-num">0</span>:<span class="tok-num">0</span>:<span class="tok-num">0</span>:<span class="tok-num">0</span>:<span class="tok-num">30</span>
+ds-rdata:     <span class="tok-num">19718</span> <span class="tok-num">13</span> <span class="tok-num">2</span> 8acbb0cd28f41250a80a491389424d341522d946b0da0c0291f2d3d771d7805a
+
+whois:        whois.verisign-grs.com
+
+status:       ACTIVE
+remarks:      Registration information: <span class="tok-url">http://www.verisigninc.com</span>
+
+created:      <span class="tok-num">1985</span>-<span class="tok-num">01</span>-<span class="tok-num">01</span>
+changed:      <span class="tok-num">2023</span>-<span class="tok-num">12</span>-<span class="tok-num">07</span>
+source:       IANA
+</code></pre></div>
+<h2 id="baslik-2" tabindex="-1">İnternet Arşivi - Wayback Machine</h2>
+<p>İnternet Arşivi, yani Wayback Machine, internetin dijital bir zaman kapsülüdür. 1996 yılından bu yana web sayfalarının arşivlenmiş kopyalarını saklar ve kullanıcılara geçmişteki hallerine erişim imkanı sunar.</p>
+<p>Wayback Machine, internet sayfalarının zaman içindeki değişikliklerini takip eden bir arşivleme servisidir. Kullanıcılar, bu servis aracılığıyla milyarlarca web sayfasının geçmişteki versiyonlarını görüntüleyebilir.</p>
+<p>Bağlantı: <a href="https://web.archive.org/" target="_blank" rel="noopener noreferrer">https://web.archive.org/</a></p>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="İnternet Arşivi - Wayback Machine: büyüt"><img decoding="async" class="loading-image is-loading" alt="İnternet Arşivi - Wayback Machine" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/6803a84f-ff74-4b07-b21a-e6c4b253e657/archive-1-8664d60d8.webp"></button></span></p>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="İnternet Arşivi - Wayback Machine: büyüt"><img decoding="async" class="loading-image is-loading" alt="İnternet Arşivi - Wayback Machine" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/6803a84f-ff74-4b07-b21a-e6c4b253e657/archive-2-6ddc9cc70.webp"></button></span></p>
+<h2 id="baslik-3" tabindex="-1">Websitesinde Kullanılan Teknolojiler</h2>
+<p><strong>Tarayıcı Eklentileri:</strong> <a href="https://www.wappalyzer.com/" target="_blank" rel="noopener noreferrer">Wappalyzer</a>, <a href="https://www.whatruns.com/" target="_blank" rel="noopener noreferrer">WhatRuns</a> gibi tarayıcı eklentileri de web sitelerinde kullanılan teknolojileri tespit etme konusunda oldukça kullanışlıdır. Bu eklentiler, ziyaret edilen web sitelerindeki teknolojiler hakkında anında bilgi sağlar.</p>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="Websitesinde Kullanılan Teknolojiler: büyüt"><img decoding="async" class="loading-image is-loading" alt="Websitesinde Kullanılan Teknolojiler" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/6803a84f-ff74-4b07-b21a-e6c4b253e657/wappalyzer-f0068b2f5.webp"></button></span></p>
+<p><strong>Komut Satırı Araçları:</strong> Curl gibi komut satırı araçları kullanılarak web sunucularından HTTP başlıkları sorgulanabilir. Bu başlıklar içerisinde sunucu yazılımı, CMS sistemi ve bazen programlama dili hakkında ipuçları bulunabilir.</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code>┌─[root@hackerbox]─[~]
+└──╼ # curl --head <span class="tok-url">https://wordpress.org</span>
+HTTP/<span class="tok-num">2</span> <span class="tok-num">200</span> 
+server: nginx
+date: Sat, <span class="tok-num">18</span> May <span class="tok-num">2024</span> <span class="tok-num">12</span>:<span class="tok-num">47</span>:<span class="tok-num">05</span> GMT
+content-type: text/html; charset=UTF-<span class="tok-num">8</span>
+vary: Accept-Encoding
+strict-transport-security: max-age=<span class="tok-num">3600</span>
+x-olaf: ⛄
+link: &lt;<span class="tok-url">https://wordpress.org/wp-json/</span>&gt;; rel="<span class="tok-url">https://api.w.org/</span>"
+link: &lt;<span class="tok-url">https://wordpress.org/wp-json/wp/v2/pages/457</span>&gt;; rel="alternate"; type="application/json"
+link: &lt;<span class="tok-url">https://w.org/</span>&gt;; rel=shortlink
+x-frame-options: SAMEORIGIN
+alt-svc: h3=":<span class="tok-num">443</span>"; ma=<span class="tok-num">86400</span>
+x-nc: HIT ord <span class="tok-num">1</span></code></pre></div>
+<p>Yapılan head isteği sonucunda <code>wordpress.org</code> sitesinin <code>nginx</code> web sunucusunda çalıştığı keşfedildi.</p>
+<h2 id="baslik-4" tabindex="-1">robots.txt</h2>
+<p>İnternet üzerindeki websiteleri tarayan botlar, arama motorları ve diğer otomatik işlemler, site içeriğine nasıl erişecekleri ve hangi bölümlerden kaçınacakları konusunda yönlendirmelere ihtiyaç duyarlar. Bu yönlendirmeler genellikle robots.txt dosyası aracılığıyla sağlanır. Bu dosya, sitenin kök dizininde yer alır ve botların siteyi nasıl tarayacağını belirleyen kurallar içerir.</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code>┌─[root@hackerbox]─[~]
+└──╼ # curl --get <span class="tok-url">https://www.youtube.com/robots.txt</span>
+<span class="tok-prompt"># </span>robots.txt file for YouTube
+<span class="tok-prompt"># </span>Created in the distant future (the year <span class="tok-num">2000</span>) after
+<span class="tok-prompt"># </span>the robotic uprising of the mid <span class="tok-num">90</span>'s which wiped out all humans.
+
+User-agent: Mediapartners-Google*
+Disallow:
+
+User-agent: *
+Disallow: /comment
+Disallow: /feeds/videos.xml
+Disallow: /get_video
+Disallow: /get_video_info
+Disallow: /get_midroll_info
+Disallow: /live_chat
+Disallow: /login
+Disallow: /qr
+Disallow: /results
+Disallow: /signup
+Disallow: /t/terms
+Disallow: /timedtext_video
+Disallow: /verify_age
+Disallow: /watch_ajax
+Disallow: /watch_fragments_ajax
+Disallow: /watch_popup
+Disallow: /watch_queue_ajax
+
+Sitemap: <span class="tok-url">https://www.youtube.com/sitemaps/sitemap.xml</span>
+Sitemap: <span class="tok-url">https://www.youtube.com/product/sitemap.xml</span></code></pre></div>
+<h2 id="baslik-5" tabindex="-1">DNS Enumeration</h2>
+<p>DNS Enumeration, belirli bir hedef sistemin yüzey alanını daha iyi anlamak için yapılan bir keşif (Reconnaissance) tekniğidir. Bu teknik, hedef sistemin yapılandırmasına bağlı olarak DNS kayıt türleri, host isimleri, IP adresleri ve daha fazlası gibi çeşitli önemli bilgileri elde etmeyi amaçlar.</p>
+<h3 id="baslik-6" tabindex="-1">DNSdumpster</h3>
+<p>DNSdumpster.com, siber güvenlik uzmanları ve ağ yöneticileri arasında popüler bir çevrimiçi araçtır. Bu web tabanlı araç, belirli bir domain ile ilgili kapsamlı DNS bilgileri ve domain haritalama yetenekleri sunar. Amaç, bir domain'in DNS yapılandırmasını derinlemesine analiz etmek ve bu bilgileri güvenlik incelemeleri, ağ yönetimi için kullanmaktır.</p>
+<p>Bağlantı: <a href="https://dnsdumpster.com/" target="_blank" rel="noopener noreferrer">https://dnsdumpster.com/</a></p>
+<h3 id="baslik-7" tabindex="-1">host</h3>
+<p><code>host</code> aracı, DNS sorguları yapmak için kullanılan basit ve güçlü bir komut satırı aracıdır. Domain isimlerini IP adreslerine çevirebilir, mail sunucularını (MX kayıtları) sorgulayabilir ve domainlerin NS (Name Server) kayıtlarını bulabilir. Linux ve Unix benzeri işletim sistemlerinde yaygın olarak bulunur.</p>
+<h4 id="baslik-8" tabindex="-1">IP Adresini Sorgulama</h4>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code>┌─[root@hackerbox]─[~]
+└──╼ # host youtube.com
+youtube.com has address <span class="tok-num">142.250.187.110</span>
+youtube.com has IPv6 address 2a00:<span class="tok-num">1450</span>:<span class="tok-num">4017</span>:<span class="tok-num">810</span>::200e
+youtube.com mail is handled by <span class="tok-num">0</span> smtp.google.com.</code></pre></div>
+<h3 id="baslik-9" tabindex="-1">dig</h3>
+<p><code>dig</code> (Domain Information Groper), DNS sorgulamak için kullanılan daha gelişmiş bir araçtır. Gelişmiş sorgu seçenekleri ve çıktı formatlama özellikleri sunar. Sistem yöneticileri ve ağ profesyonelleri tarafından tercih edilir.</p>
+<h4 id="baslik-10" tabindex="-1">Basit DNS Sorgusu</h4>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code>┌─[root@hackerbox]─[~]
+└──╼ # dig youtube.com
+
+; &lt;&lt;&gt;&gt; DiG <span class="tok-num">9.10</span>.<span class="tok-num">6</span> &lt;&lt;&gt;&gt; youtube.com
+;; global options: +cmd
+;; Got answer:
+;; -&gt;&gt;HEADER&lt;&lt;- opcode: QUERY, status: NOERROR, id: <span class="tok-num">42632</span>
+;; flags: qr rd ra; QUERY: <span class="tok-num">1</span>, ANSWER: <span class="tok-num">1</span>, AUTHORITY: <span class="tok-num">0</span>, ADDITIONAL: <span class="tok-num">1</span>
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: <span class="tok-num">0</span>, flags:; udp: <span class="tok-num">512</span>
+;; QUESTION SECTION:
+;youtube.com.			IN	A
+
+;; ANSWER SECTION:
+youtube.com.		<span class="tok-num">300</span>	IN	A	<span class="tok-num">172.217.17.110</span>
+
+;; Query time: <span class="tok-num">66</span> msec
+;; SERVER: <span class="tok-num">8.8.8.8</span>#<span class="tok-num">53</span>(<span class="tok-num">8.8.8.8</span>)
+;; WHEN: Sat May <span class="tok-num">18</span> <span class="tok-num">15</span>:<span class="tok-num">54</span>:<span class="tok-num">50</span> +<span class="tok-num">03</span> <span class="tok-num">2024</span>
+;; MSG SIZE  rcvd: <span class="tok-num">56</span>
+</code></pre></div></div>
+</article>
+
+<article class="lesson-article"><header class="lesson-heading"><div class="course-kicker">Bölüm 5 / 7</div><h1>Internet Search Engines</h1></header><div class="training-markdown"><p>İnternet arama motorları, siber güvenlik uzmanları ve sızma testi (penetration testing) uzmanları için değerli araçlardır. Bu motorlar, internete bağlı cihazların, sistemlerin ve hizmetlerin durumunu analiz etmeye ve izlemeye yardımcı olur. Bu sayede, güvenlik açıklarını tespit etmek, tehditleri analiz etmek ve ağ güvenliğini güçlendirmek mümkün hale gelir. İnternet arama motorları, geniş veri tabanlarına sahiptir ve çeşitli sorgulama teknikleriyle bu verileri kullanarak bilgi toplar.</p>
+<h2 id="baslik-1" tabindex="-1">Shodan</h2>
+<p>Shodan, "internetin arama motoru" olarak bilinen ve siber güvenlik uzmanları için kritik bir araç olan bir başka arama motorudur. Shodan, internete bağlı cihazları ve hizmetleri tarayarak, bu cihazların güvenlik durumunu ve açıklarını tespit etmeye yardımcı olur. Özellikle IoT (Internet of Things) cihazları, endüstriyel kontrol sistemleri ve ağ donanımları gibi internete bağlı tüm cihazları hedefler. Shodan'ın web sitesine <a href="https://www.shodan.io" target="_blank" rel="noopener noreferrer">shodan.io</a> adresinden ulaşılabilir.</p>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="Shodan: büyüt"><img decoding="async" class="loading-image is-shown" alt="Shodan" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/a00c9728-63f6-4d5e-8c68-9eb447f72a20/shodan-1-8a6947b6b.webp"></button></span></p>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="Shodan: büyüt"><img decoding="async" class="loading-image is-shown" alt="Shodan" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/a00c9728-63f6-4d5e-8c68-9eb447f72a20/shodan-2-2ca665be9.webp"></button></span></p>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="Shodan: büyüt"><img decoding="async" class="loading-image is-shown" alt="Shodan" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/a00c9728-63f6-4d5e-8c68-9eb447f72a20/shodan-3-482474790.webp"></button></span></p>
+<h3 id="baslik-2" tabindex="-1">Shodan Kullanım Örnekleri</h3>
+<p><a href="https://www.shodan.io/search/filters" target="_blank" rel="noopener noreferrer">shodan.io/search/filters</a> adresinde tüm Shodan filtreleri rehber olarak sunulmaktadır. İhtiyaç duyulduğunda buradan kullanılması faydalı olacaktır.</p>
+<ol>
+<li>
+<p><strong>Cihazları ve Servisleri Arama</strong></p>
+<ul>
+<li>Shodan, belirli bir anahtar kelime veya IP adresi kullanarak cihazları ve servisleri bulmaya olanak tanır.</li>
+</ul>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code> apache</code></pre></div>
+</li>
+<li>
+<p><strong>Belirli Bir Ülke Koduna Göre Arama</strong></p>
+<ul>
+<li>Belirli bir ülke koduna sahip cihazlar aranabilir.</li>
+</ul>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code> country:DE</code></pre></div>
+</li>
+<li>
+<p><strong>Belirli Bir Şehre Göre Arama</strong></p>
+<ul>
+<li>Belirli bir şehirdeki cihazları ve servisler aranabilir.</li>
+</ul>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code> city:San Francisco</code></pre></div>
+</li>
+<li>
+<p><strong>OS ve Servis Versiyonlarını Belirleme</strong></p>
+<ul>
+<li>Shodan, cihazların işletim sistemi ve servis versiyonlarını belirleyerek, zafiyetlerin tespit edilmesine yardımcı olur.</li>
+</ul>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code> os:Windows</code></pre></div>
+</li>
+<li>
+<p><strong>Belirli Bir Port Numarasına Göre Arama</strong></p>
+<ul>
+<li>Belirli bir port numarasına sahip cihazlar aranabilir.</li>
+</ul>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code> port:<span class="tok-num">22</span></code></pre></div>
+</li>
+<li>
+<p><strong>Servis Tipine Göre Arama</strong></p>
+<ul>
+<li>Belirli bir servis tipine göre cihazlar aranabilir.</li>
+</ul>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code> service:ssh</code></pre></div>
+</li>
+<li>
+<p><strong>Belirli Bir Ürüne Göre Arama</strong></p>
+<ul>
+<li>Belirli bir ürünün kullanıldığı sunucular tespit edilebilir.</li>
+</ul>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code> product:"Rockwell Automation"</code></pre></div>
+</li>
+<li>
+<p><strong>Belirli Bir Organizasyona Ait Cihazları Arama</strong></p>
+<ul>
+<li>Belirli bir organizasyona ait cihazlar tespit edilebilir.</li>
+</ul>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code> org:Google</code></pre></div>
+</li>
+<li>
+<p><strong>HTTP Başlıklarına Göre Arama</strong></p>
+<ul>
+<li>Başlığında belirli bir kelime geçen web sayfalarını bulur.</li>
+</ul>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code> http.title:"Login"</code></pre></div>
+</li>
+<li>
+<p><strong>Belirli Bir Zafiyete Göre Arama</strong></p>
+<ul>
+<li>Belirli bir zafiyete sahip cihazlar tespit edilebilir.</li>
+</ul>
+</li>
+</ol>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code> vuln:heartbleed</code></pre></div>
+<h2 id="baslik-3" tabindex="-1">Censys</h2>
+<p>Censys, internetin ve bağlı cihazların durumunu analiz etmek ve izlemek için kullanılan güçlü bir arama motorudur. Censys, internet üzerinde aktif olarak hizmet veren cihazların ve sistemlerin ayrıntılı bir envanterini sağlar. Bu sayede, güvenlik açıklarını tespit etmek, tehditleri analiz etmek ve ağ güvenliğini güçlendirmek mümkün hale gelir. Censys'in web sitesine <a href="https://search.censys.io" target="_blank" rel="noopener noreferrer">search.censys.io</a> adresinden ulaşılabilir.</p>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="Censys: büyüt"><img decoding="async" class="loading-image is-loading" alt="Censys" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/a00c9728-63f6-4d5e-8c68-9eb447f72a20/censys-1-e65c8f6ba.webp"></button></span></p>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="Censys: büyüt"><img decoding="async" class="loading-image is-loading" alt="Censys" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/a00c9728-63f6-4d5e-8c68-9eb447f72a20/censys-2-4383bcd1d.webp"></button></span></p>
+<h3 id="baslik-4" tabindex="-1">Censys Kullanım Örnekleri</h3>
+<ol>
+<li>
+<p><strong>Açık Portları Bulma</strong></p>
+<ul>
+<li>Bir IP adresi veya IP aralığı girerek açık portları ve bu portlara hizmet veren servisleri tespit edilebilir.</li>
+</ul>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code> ip:<span class="tok-num">192.168.1.1</span></code></pre></div>
+</li>
+<li>
+<p><strong>SSL/TLS Sertifikalarını İnceleme</strong></p>
+<ul>
+<li>Belirli bir domainin SSL/TLS sertifikalarını inceleyerek, sertifika detaylarına ulaşılabilir. Bu, güvenlik açıklarının tespiti ve sertifika yönetimi için önemlidir.</li>
+</ul>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code> domain:google.com and tags:<span class="tok-num">443</span>/https</code></pre></div>
+</li>
+<li>
+<p><strong>Hizmet Versiyonlarını Belirleme</strong></p>
+<ul>
+<li>Censys, belirli IP adreslerindeki servislerin versiyon bilgilerini sağlayarak, potansiyel güvenlik açıklarını tespit edilmesine yardımcı olur.</li>
+</ul>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code> ip:<span class="tok-num">192.168.1.1</span> and tags:version</code></pre></div>
+</li>
+<li>
+<p><strong>Belirli Bir Ülkedeki Cihazları Arama</strong></p>
+<ul>
+<li>Belirli bir ülkedeki cihazları ve açık portları tespit edilebilir.</li>
+</ul>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code> location.country_code:US</code></pre></div>
+</li>
+<li>
+<p><strong>Belirli Bir Organizasyona Ait Cihazları Bulma</strong></p>
+<ul>
+<li>Belirli bir organizasyona ait IP aralıklarını ve bu aralıklardaki cihazlar bulunabilir.</li>
+</ul>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code> autonomous_system.asn:AS12345</code></pre></div>
+</li>
+<li>
+<p><strong>Güvenlik Açıklarına Göre Arama</strong></p>
+<ul>
+<li>Belirli bir güvenlik açığına sahip cihazlar tespit edilebilir.</li>
+</ul>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code> <span class="tok-num">443</span>.https.tls.cipher_suite: "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256"</code></pre></div>
+</li>
+<li>
+<p><strong>Belirli Bir Servis Kullanarak Arama</strong></p>
+<ul>
+<li>Belirli bir servis (örneğin, FTP) kullanarak cihazlar bulunabilir.</li>
+</ul>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code> services.service_name: "ftp"</code></pre></div>
+</li>
+<li>
+<p><strong>Cihazların İşletim Sistemine Göre Arama</strong></p>
+<ul>
+<li>Belirli bir işletim sistemine sahip cihazlar bulunabilir.</li>
+</ul>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code> services.software.product: "Windows"</code></pre></div>
+</li>
+<li>
+<p><strong>Güncelleme Durumuna Göre Arama</strong></p>
+<ul>
+<li>Belirli bir yazılımın güncellenmemiş versiyonlar tespit edilebilir.</li>
+</ul>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code> services.software.version: "OpenSSH_7.2p2"</code></pre></div>
+</li>
+<li>
+<p><strong>Web Uygulamalarının Versiyonunu Belirleme</strong></p>
+<ul>
+<li>Belirli bir web uygulamasının versiyonu tespit edilebilir.</li>
+</ul>
+</li>
+</ol>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code> services.software.product: "nginx" and services.software.version: "<span class="tok-num">1.14</span>.<span class="tok-num">0</span>"</code></pre></div></div>
+</article>
+
+<article class="lesson-article"><header class="lesson-heading"><div class="course-kicker">Bölüm 6 / 7</div><h1>Sızıntı Veri, Dark Web, Deep Web Araçları</h1></header><div class="training-markdown"><p>Siber güvenlik uzmanları, sızma testi (penetration testing) uzmanları ve araştırmacılar için sızıntı verileri, dark web ve deep web araçları önemli bir yere sahiptir. Bu araçlar, veri ihlallerini araştırmak, hassas bilgilerin sızdırılıp sızdırılmadığını kontrol etmek, tehdit istihbaratı toplamak ve farklı bilgi kaynaklarında araştırma yapmak için kullanılır.</p>
+<p>Deep web, standart arama motorları tarafından indekslenmeyen web içeriklerini kapsar. Dark web ise Tor gibi özel ağlar üzerinden erişilebilen servisleri içerir ve deep web'in bir alt kümesi olarak değerlendirilir.</p>
+<h2 id="baslik-1" tabindex="-1">Sızıntı Veri Araçları</h2>
+<p>Bu araçlar, veri ihlallerinde açığa çıkan kullanıcı bilgilerini ve hassas verileri araştırmak, e-posta adreslerini tespit etmek ve doğrulamak için kullanılır.</p>
+<p><strong>Have I Been Pwned:</strong> Kullanıcıların e-posta adreslerinin bilinen veri ihlallerinde yer alıp almadığını kontrol etmelerini sağlar. Büyük veri ihlallerinden etkilenmiş hesapların tespit edilmesine yardımcı olur.<br>
+<strong>Bağlantı:</strong> <a href="https://haveibeenpwned.com/" target="_blank" rel="noopener noreferrer">haveibeenpwned.com</a></p>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="Sızıntı Veri Araçları: büyüt"><img decoding="async" class="loading-image is-shown" alt="Sızıntı Veri Araçları" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/5f81010e-0bfb-4f9e-a225-e240f70d0e70/haveibeenpwned-5566ddf7c.webp"></button></span></p>
+<p><strong>Hunter.io:</strong> E-posta adreslerini bulmak ve doğrulamak için kullanılan bir araçtır. Özellikle şirketlerle ilişkili kurumsal e-posta adreslerinin tespit edilmesinde kullanılır.<br>
+<strong>Bağlantı:</strong> <a href="https://hunter.io/" target="_blank" rel="noopener noreferrer">hunter.io</a></p>
+<p><strong>Email Verifier:</strong> E-posta adreslerinin biçimsel geçerliliğini, alan adı yapılandırmasını ve posta alabilirliğini kontrol etmek için kullanılır. OSINT çalışmalarında elde edilen e-posta adreslerinin doğrulanmasına yardımcı olur.<br>
+<strong>Bağlantı:</strong> <a href="https://email-checker.net/" target="_blank" rel="noopener noreferrer">email-checker.net</a></p>
+<h2 id="baslik-2" tabindex="-1">Dark Web Araçları</h2>
+<p><strong>Tor:</strong> İnternet trafiğini birden fazla aktarıcı üzerinden yönlendirerek kullanıcıların gizliliğini ve anonimlik düzeyini artırmayı amaçlayan bir ağdır. Tor Browser ise bu ağa bağlanmak ve '.onion' uzantılı servislere erişmek için kullanılan bir tarayıcıdır.<br>
+<strong>Bağlantı:</strong> <a href="https://www.torproject.org/" target="_blank" rel="noopener noreferrer">torproject.org</a></p>
+<p><strong>Onion Sites:</strong> Tor ağı üzerinden erişilebilen ve '.onion' uzantısına sahip web siteleri ve servislerdir. Anonim iletişim, güvenli bilgi paylaşımı, gazetecilik ve gizlilik odaklı hizmetler gibi çeşitli amaçlarla kullanılabilir.<br>
+<strong>Bağlantı:</strong> Tor Browser ile erişilebilir.</p>
+<p><strong>Ahmia:</strong> Tor ağında bulunan '.onion' sitelerini indeksleyen ve aramaya olanak sağlayan açık kaynaklı bir arama motorudur. Kullanıcıların normal web tarayıcıları üzerinden de onion servislerini aramalarına yardımcı olur.<br>
+<strong>Bağlantı:</strong> <a href="https://ahmia.fi/" target="_blank" rel="noopener noreferrer">ahmia.fi</a></p>
+<p><strong>Not Evil:</strong> Tor ağındaki '.onion' servislerinde içerik aramak için kullanılan bir dark web arama motorudur. Erişilebilirliği ve arama indeksinin güncelliği zaman içerisinde değişebilir.<br>
+<strong>Bağlantı:</strong> Tor Browser üzerinden erişilebilirliği değişkenlik gösterebilir.</p>
+<h2 id="baslik-3" tabindex="-1">Deep Web Araçları</h2>
+<p><strong>DuckDuckGo:</strong> Kullanıcı gizliliğine odaklanan ve kullanıcı takibini sınırlamayı amaçlayan bir arama motorudur. Tor Browser üzerinden de kullanılabilir. Ancak standart arama motorlarının indeksleyemediği özel deep web içeriklerini doğrudan aramak için tasarlanmamıştır.<br>
+<strong>Bağlantı:</strong> <a href="https://duckduckgo.com/" target="_blank" rel="noopener noreferrer">duckduckgo.com</a></p>
+<p><strong>Deep Web Technologies:</strong> Kurumsal, akademik ve özel veri kaynaklarında federatif arama yapılmasını sağlayan teknolojiler geliştiren bir şirkettir. Farklı veri kaynaklarının tek bir arama arayüzü üzerinden sorgulanmasına ve sonuçların birleştirilmesine yönelik çözümler sunar.<br>
+<strong>Bağlantı:</strong> <a href="https://www.deepwebtech.com/" target="_blank" rel="noopener noreferrer">deepwebtech.com</a></p>
+<h2 id="baslik-4" tabindex="-1">Kullanım Senaryoları ve Uygulamalar</h2>
+<ol>
+<li>
+<p><strong>Güvenlik Zafiyeti Tespiti:</strong></p>
+<ul>
+<li>Sızdırılmış verileri inceleyerek açığa çıkmış kimlik bilgileri ve diğer güvenlik riskleri tespit edilebilir, gerekli önlemler alınabilir.</li>
+</ul>
+</li>
+<li>
+<p><strong>Anonimlik ve Gizlilik:</strong></p>
+<ul>
+<li>Tor gibi gizlilik odaklı teknolojiler, kullanıcıların kimliklerinin ve iletişimlerinin korunmasına yardımcı olur. Bu teknolojiler hem savunma hem de araştırma amaçlı kullanılabilir.</li>
+</ul>
+</li>
+<li>
+<p><strong>Derinlemesine Araştırma:</strong></p>
+<ul>
+<li>Özel veri tabanları, akademik kaynaklar ve erişim kısıtlaması bulunan bilgi sistemleri üzerinde araştırma yapılarak standart arama motorlarında bulunmayan bilgilere ulaşılabilir. Bu kaynaklara erişim, gerekli yetki ve izinlere bağlıdır.</li>
+</ul>
+</li>
+<li>
+<p><strong>Tehdit İstihbaratı:</strong></p>
+<ul>
+<li>Dark web üzerindeki erişilebilir kaynaklar, sızıntı verileri ve diğer tehdit istihbaratı kaynakları incelenerek siber tehdit aktörlerinin faaliyetleri ve olası güvenlik riskleri takip edilebilir.</li>
+</ul>
+</li>
+</ol>
+<p>Bu araçlar, siber güvenlik uzmanlarının daha kapsamlı araştırmalar yapmasına ve farklı kaynaklardan güvenlik açısından önemli bilgiler elde etmesine yardımcı olur. Sızdırılmış verilerin, dark web servislerinin ve özel veri kaynaklarının incelenmesi, tehdit istihbaratı toplama ve güvenlik risklerinin değerlendirilmesi süreçlerinde önemli rol oynar.</p></div>
+</article>
+
+<article class="lesson-article"><header class="lesson-heading"><div class="course-kicker">Bölüm 7 / 7</div><h1>OSINT Framework</h1></header><div class="training-markdown"><p>OSINT (Open Source Intelligence) Framework, açık kaynaklardan bilgi toplama sürecini kolaylaştıran kapsamlı bir araç setidir. Bu framework, siber güvenlik uzmanları, araştırmacılar, gazeteciler ve bilgi güvenliği profesyonelleri için kullanışlıdır. OSINT Framework, internet üzerindeki farklı kaynaklardan veri toplama ve analiz etme işini sistematik hale getirir.</p>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="Ders görseli: büyüt"><img decoding="async" class="loading-image is-shown" alt="Ders görseli" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/996237eb-2834-4b8c-91f7-eea595816ceb/osint-framework-690c585fa.webp"></button></span></p>
+<h2 id="baslik-1" tabindex="-1">Temel Özellikleri</h2>
+<ol>
+<li>
+<p><strong>Kapsamlı Kaynak Listesi:</strong></p>
+<ul>
+<li>OSINT Framework, yüzlerce farklı web sitesini ve aracı içeren geniş bir kaynak yelpazesi sunar. Bu kaynaklar, e-posta arama, sosyal medya analizleri, dark web araştırmaları ve daha fazlasını içerir.</li>
+</ul>
+</li>
+<li>
+<p><strong>Kategorilere Ayrılmış Araçlar:</strong></p>
+<ul>
+<li>Framework, araçları ve kaynakları kategorilere ayırarak kullanıcının ihtiyaç duyduğu bilgiye hızlıca ulaşmasını sağlar. Kategoriler arasında domain arama, IP adresi takibi, kişi ve sosyal medya aramaları gibi başlıklar bulunur.</li>
+</ul>
+</li>
+<li>
+<p><strong>Kullanıcı Dostu Arayüz:</strong></p>
+<ul>
+<li>Framework'ün web tabanlı arayüzü, kullanıcıların kolayca gezinmesini ve gerekli araçlara hızla erişmesini sağlar. Her araç veya kaynağa bir bağlantı ve kısa açıklama eklenmiştir.</li>
+</ul>
+</li>
+<li>
+<p><strong>Sürekli Güncellenen İçerik:</strong></p>
+<ul>
+<li>OSINT Framework, sürekli güncellenen bir yapıya sahiptir ve yeni kaynaklar eklendikçe framework de güncellenir. Bu, kullanıcılara en güncel ve etkili bilgi toplama araçlarını sunar.</li>
+</ul>
+</li>
+</ol>
+<h2 id="baslik-2" tabindex="-1">Kullanım Alanları</h2>
+<ul>
+<li><strong>Siber Güvenlik:</strong>
+<ul>
+<li>Potansiyel tehditleri tespit etmek, güvenlik açıklarını belirlemek ve hedefli saldırıları araştırmak için kullanılır.</li>
+</ul>
+</li>
+<li><strong>Sızma Testi:</strong>
+<ul>
+<li>Bir hedef hakkında bilgi toplamak ve potansiyel zayıflıkları keşfetmek için kullanılır.</li>
+</ul>
+</li>
+<li><strong>Araştırmacılar ve Gazeteciler:</strong>
+<ul>
+<li>Belirli bir kişi, organizasyon veya konu hakkında derinlemesine araştırma yapmak için kullanılır.</li>
+</ul>
+</li>
+<li><strong>Adli Bilişim:</strong>
+<ul>
+<li>Dijital deliller toplamak ve olayların dijital izlerini takip etmek için kullanılır.</li>
+</ul>
+</li>
+</ul>
+<h2 id="baslik-3" tabindex="-1">Örnek Kaynaklar ve Araçlar</h2>
+<ul>
+<li><strong>E-posta Arama:</strong>
+<ul>
+<li>Hunter.io, Have I Been Pwned</li>
+</ul>
+</li>
+<li><strong>Sosyal Medya Araştırmaları:</strong>
+<ul>
+<li>Social-Searcher, Twitter Advanced Search</li>
+</ul>
+</li>
+<li><strong>Domain ve IP Takibi:</strong>
+<ul>
+<li>Whois, IPinfo</li>
+</ul>
+</li>
+<li><strong>Dark Web ve Deep Web Araçları:</strong>
+<ul>
+<li>Tor, Ahmia</li>
+</ul>
+</li>
+</ul>
+<p>OSINT Framework, kullanıcıların geniş bir bilgi havuzundan etkili bir şekilde veri toplamasına ve analiz etmesine olanak tanır. Bu sayede, daha bilinçli kararlar alabilir ve daha kapsamlı araştırmalar yapabilirler.</p></div>
+</article>
+  
+  
+  
+  <script src="../assets/app.js"></script>
+</body>
+</html>

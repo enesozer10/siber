@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kriptoloji Temelleri</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <nav id="menu"></nav>
+ 
+<article class="lesson-article"><header class="lesson-heading"><div class="course-kicker">Bölüm 1 / 8</div><h1>Giriş</h1></header><div class="training-markdown"><p>Kriptoloji, bilginin gizliliğini, bütünlüğünü ve doğruluğunu korumak için matematiksel tekniklerin kullanıldığı bir bilim dalıdır. Kriptoloji iki ana alana ayrılır: <code>kriptografi</code> ve <code>kriptoanaliz</code>. Kriptografi, bilgiyi şifreleme ve şifre çözme tekniklerini incelerken, kriptoanaliz ise şifrelenmiş bilgiyi çözme yöntemlerini araştırır.</p>
+<h2 id="baslik-1" tabindex="-1">Kriptolojinin Tarihçesi</h2>
+<p>Kriptoloji, insanlık tarihinin başlangıcından beri kullanılan bir tekniktir. Eski Mısır'da hiyeroglifler, Romalılar döneminde Sezar şifreleme gibi basit şifreleme yöntemleri kullanılmıştır. Modern kriptolojinin temelleri ise 20. yüzyılda atılmıştır. Özellikle İkinci Dünya Savaşı sırasında Enigma makinesi ve Alan Turing'in çalışmaları, kriptolojinin gelişiminde önemli rol oynamıştır. Günümüzde kriptoloji, dijital dünyanın güvenliğini sağlamak için vazgeçilmez bir teknoloji haline gelmiştir.</p>
+<h2 id="baslik-2" tabindex="-1">Kriptolojinin Önemi ve Kullanım Alanları</h2>
+<p>Kriptoloji, günümüzde bilgi güvenliğinin temelini oluşturur. Aşağıdaki alanlarda kritik öneme sahiptir:</p>
+<ul>
+<li><strong>İletişim Güvenliği:</strong> İnternet üzerinden yapılan tüm iletişimlerin gizliliği ve bütünlüğü kriptografi ile sağlanır.</li>
+<li><strong>Veri Depolama Güvenliği:</strong> Hassas bilgilerin güvenli bir şekilde saklanması için şifreleme teknikleri kullanılır.</li>
+<li><strong>Kimlik Doğrulama:</strong> Dijital imzalar ve sertifikalar, kullanıcıların kimliklerini doğrulamak için kriptografik yöntemlere dayanır.</li>
+<li><strong>Finansal İşlemler:</strong> Online bankacılık ve e-ticaret işlemlerinin güvenliği kriptolojiye dayanır.</li>
+<li><strong>Devlet ve Askeri Uygulamalar:</strong> Gizli ve hassas bilgilerin korunması için devlet ve askeri kurumlar kriptografi kullanır.</li>
+</ul>
+<h2 id="baslik-3" tabindex="-1">Temel Kriptografik Terimler</h2>
+<h3 id="baslik-4" tabindex="-1">Şifreleme ve Şifre Çözme</h3>
+<ul>
+<li><strong>Şifreleme (Encryption):</strong> Bilgiyi okunamaz hale getirme işlemidir. Bilgi, bir algoritma ve anahtar kullanılarak şifrelenir.</li>
+<li><strong>Şifre Çözme (Decryption):</strong> Şifrelenmiş bilgiyi orijinal haline geri getirme işlemidir. Bu işlem de genellikle bir algoritma ve anahtar kullanılarak gerçekleştirilir.</li>
+</ul>
+<h3 id="baslik-5" tabindex="-1">Anahtar ve Anahtar Yönetimi</h3>
+<ul>
+<li><strong>Anahtar (Key):</strong> Şifreleme ve şifre çözme işlemlerinde kullanılan gizli bilgi. Anahtar, şifreleme algoritmalarının çalışması için gereklidir.</li>
+<li><strong>Anahtar Yönetimi (Key Management):</strong> Anahtarların oluşturulması, dağıtılması, saklanması ve yok edilmesi süreçlerini kapsar. Güvenli bir anahtar yönetimi, kriptografinin güvenliğini sağlamak için kritik öneme sahiptir.</li>
+</ul>
+<h3 id="baslik-6" tabindex="-1">Açık Anahtar ve Gizli Anahtar</h3>
+<ul>
+<li><strong>Açık Anahtar (Public Key):</strong> Herkesin erişimine açık olan anahtardır. Genellikle asimetrik şifreleme algoritmalarında kullanılır.</li>
+<li><strong>Gizli Anahtar (Private Key):</strong> Sadece sahibi tarafından bilinen ve korunan anahtardır. Açık anahtarla birlikte kullanılarak güvenli iletişim sağlanır.</li>
+</ul>
+<h3 id="baslik-7" tabindex="-1">Kriptografik Algoritmalar ve Protokoller</h3>
+<ul>
+<li><strong>Kriptografik Algoritmalar:</strong> Şifreleme ve şifre çözme işlemlerini gerçekleştiren matematiksel yöntemlerdir. Örneğin, AES, RSA, DES gibi algoritmalar.</li>
+<li><strong>Kriptografik Protokoller:</strong> Kriptografik algoritmaların güvenli bir şekilde kullanılması için belirlenmiş kurallar dizisidir. Örneğin, SSL/TLS, SSH, IPsec gibi protokoller.</li>
+</ul></div>
+</article>
+
+<article class="lesson-article"><header class="lesson-heading"><div class="course-kicker">Bölüm 2 / 8</div><h1>Kriptografi ve Kriptoanaliz</h1></header><div class="training-markdown"><h2 id="baslik-1" tabindex="-1">Kriptografi Nedir?</h2>
+<p>Kriptografi, bilgiyi güvenli bir şekilde iletmek ve saklamak için matematiksel yöntemler ve algoritmalar kullanma bilimidir. Kriptografinin temel amaçları şunlardır:</p>
+<ul>
+<li><strong>Gizlilik (Confidentiality):</strong> Bilginin yalnızca yetkili kişiler tarafından okunabilir olmasını sağlamak.</li>
+<li><strong>Bütünlük (Integrity):</strong> Bilginin yetkisiz değişikliklere karşı korunmasını sağlamak.</li>
+<li><strong>Kimlik Doğrulama (Authentication):</strong> Bilginin kaynağının doğrulanmasını sağlamak.</li>
+<li><strong>İnkâr Edilemezlik (Non-repudiation):</strong> Bilgiyi gönderenin, gönderdiğini inkâr edememesini sağlamak.</li>
+</ul>
+<h3 id="baslik-2" tabindex="-1">Kriptografi Türleri</h3>
+<p><strong>1. Simetrik Kriptografi:</strong> Şifreleme ve şifre çözme işlemleri için aynı anahtar kullanılır.</p>
+<p><strong>2. Asimetrik Kriptografi:</strong> Şifreleme ve şifre çözme işlemleri için farklı, ancak matematiksel olarak ilişkili anahtarlar kullanılır (açık anahtar ve gizli anahtar).</p>
+<h2 id="baslik-3" tabindex="-1">Kriptoanaliz Nedir?</h2>
+<p>Kriptoanaliz, kriptografik sistemlerin zayıflıklarını bulmak ve bu sistemleri kırmak için kullanılan yöntemlerdir. Kriptoanaliz, şifrelenmiş bilgiyi yetkisiz olarak çözmeyi amaçlar. Kriptoanaliz teknikleri, kriptografik sistemlerin güvenliğini değerlendirmek için kullanılır ve güvenlik açıklarını tespit etmeye yardımcı olur.</p>
+<h3 id="baslik-4" tabindex="-1">Kriptoanaliz Türleri</h3>
+<p><strong>1. Kırma Saldırıları (Breaking Attacks):</strong> Şifrelenmiş metni veya anahtarı elde etmek için yapılan saldırılar.
+<strong>2. Analiz Saldırıları (Analysis Attacks):</strong> Şifreleme algoritmasının veya protokolün zayıflıklarını inceleyerek yapılan saldırılar.</p>
+<h2 id="baslik-5" tabindex="-1">Kriptografi ve Kriptoanaliz Arasındaki Farklar</h2>
+<p><strong>Amaç:</strong> Kriptografi, bilgiyi korumayı amaçlarken; kriptoanaliz, korunan bilgiyi elde etmeyi amaçlar.</p>
+<p><strong>Kullanıcı:</strong> Kriptografi, bilgiyi korumak isteyenler tarafından kullanılırken; kriptoanaliz, korunan bilgiyi çözmek isteyenler tarafından kullanılır.</p>
+<p><strong>Yöntem:</strong> Kriptografi, matematiksel algoritmalar ve protokoller kullanırken; kriptoanaliz, bu algoritma ve protokollerin zayıflıklarını kullanır.</p>
+<h2 id="baslik-6" tabindex="-1">Kriptografinin Temel Prensipleri</h2>
+<p><strong>1. Kerckhoffs'un Prensibi:</strong> Bir kriptosistemin güvenliği, algoritmanın gizliliğine değil, anahtarın gizliliğine dayanmalıdır.</p>
+<p><strong>2. Shannon'ın Belirsizlik Teorisi:</strong> Şifrelenmiş metin, anlamlı istatistiksel yapılar içermemeli ve rastgele olmalıdır.</p>
+<h2 id="baslik-7" tabindex="-1">Kriptoanaliz Teknikleri</h2>
+<p><strong>1. Kaba Kuvvet Saldırıları (Brute Force Attacks):</strong> Tüm olası anahtarları deneyerek doğru anahtarı bulmayı amaçlayan saldırılardır.</p>
+<p><strong>2. Sözlük Saldırıları (Dictionary Attacks):</strong> Yaygın kullanılan kelime ve parolaları deneyerek şifre çözmeyi amaçlar.</p>
+<p><strong>3. Yan Kanal Saldırıları (Side-Channel Attacks):</strong> Şifreleme cihazının çalışma süresi, enerji tüketimi gibi yan bilgileri kullanarak şifre çözmeyi amaçlar.</p>
+<p><strong>4. İstatistiksel Saldırılar (Statistical Attacks):</strong> Şifrelenmiş metindeki istatistiksel özellikleri kullanarak şifre çözmeyi amaçlar.</p>
+<h2 id="baslik-8" tabindex="-1">Kriptografi ve Kriptoanalizin Önemi</h2>
+<ul>
+<li>
+<p><strong>Güvenlik:</strong> Kriptografi, veri güvenliğini sağlamak için vazgeçilmezdir.</p>
+</li>
+<li>
+<p><strong>Güvenilirlik:</strong> Kriptoanaliz, kriptografik sistemlerin güvenilirliğini test etmeye yardımcı olur.</p>
+</li>
+<li>
+<p><strong>Geliştirme:</strong> Kriptografi ve kriptoanaliz, sürekli olarak gelişen ve birbirini tamamlayan alanlardır. Yeni kriptografik teknikler ve algoritmalar, kriptoanaliz yöntemlerinin ortaya çıkardığı zayıflıklara karşı geliştirilir.</p>
+</li>
+</ul></div>
+</article>
+
+<article class="lesson-article"><header class="lesson-heading"><div class="course-kicker">Bölüm 3 / 8</div><h1>Simetrik Şifreleme</h1></header><div class="training-markdown"><p>Simetrik şifreleme, şifreleme ve şifre çözme işlemleri için aynı anahtarın kullanıldığı bir şifreleme yöntemidir. Bu yöntemde, gönderen ve alıcı, gizli bir anahtarı paylaşır ve bu anahtar kullanılarak veri şifrelenir veya çözümlenir. Simetrik şifreleme, hızlı ve etkilidir, ancak anahtar dağıtımı ve yönetimi konusunda zorluklar yaşanabilir.</p>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="Ders görseli: büyüt"><img decoding="async" class="loading-image is-shown" alt="Ders görseli" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/44f9fa37-a404-4249-a329-7ca1d76344b6/image-a76705e52.webp"></button></span></p>
+<h2 id="baslik-1" tabindex="-1">Simetrik Şifreleme Algoritmaları</h2>
+<p>Simetrik şifreleme algoritmaları iki ana kategoriye ayrılır: blok şifreler ve akış şifreler.</p>
+<h2 id="baslik-2" tabindex="-1">Blok Şifreler (Block Cipher)</h2>
+<p>Blok şifreler, veriyi sabit boyutlu bloklar halinde işleyerek şifreleme ve şifre çözme işlemlerini gerçekleştirir. Her blok, belirli bir algoritma ve anahtar kullanılarak şifrelenir.</p>
+<h3 id="baslik-3" tabindex="-1">1. DES (Data Encryption Standard)</h3>
+<ul>
+<li>1970'lerde IBM tarafından geliştirilmiş ve 1977'de ABD hükümeti tarafından standart olarak kabul edilmiştir.</li>
+<li>56 bitlik anahtar uzunluğuna sahiptir.</li>
+<li>Güvenlik açısından yetersiz olduğu için artık yaygın olarak kullanılmamaktadır.</li>
+</ul>
+<h3 id="baslik-4" tabindex="-1">2. 3DES (Triple DES)</h3>
+<ul>
+<li>DES'in güvenlik zayıflıklarını gidermek için geliştirilmiştir.</li>
+<li>Üç kez DES algoritması kullanılarak şifreleme yapılır (şifrele-şifre çöz-şifrele).</li>
+<li>168 bitlik anahtar uzunluğuna sahiptir.</li>
+</ul>
+<h3 id="baslik-5" tabindex="-1">3. AES (Advanced Encryption Standard)</h3>
+<ul>
+<li>2001 yılında NIST (National Institute of Standards and Technology) tarafından standart olarak kabul edilmiştir.</li>
+<li>128, 192 ve 256 bitlik anahtar uzunlukları bulunmaktadır.</li>
+<li>Güvenli ve hızlı olduğu için yaygın olarak kullanılmaktadır.</li>
+</ul>
+<h2 id="baslik-6" tabindex="-1">Akış Şifreler (Stream Cipher)</h2>
+<p>Akış şifreler, veriyi bit veya bayt akışı halinde işleyerek şifreleme ve şifre çözme işlemlerini gerçekleştirir. Bu yöntem, özellikle veri akışlarının şifrelenmesi için uygundur.</p>
+<h3 id="baslik-7" tabindex="-1">1. RC4 (Rivest Cipher 4)</h3>
+<ul>
+<li>1987 yılında Ron Rivest tarafından geliştirilmiştir.</li>
+<li>Değişken anahtar uzunluğuna sahiptir.</li>
+<li>Hızlı ve basit bir algoritma olmasına rağmen bazı güvenlik zayıflıkları bulunmaktadır.</li>
+</ul>
+<h3 id="baslik-8" tabindex="-1">2. Salsa20 ve ChaCha20</h3>
+<ul>
+<li>Güvenli ve hızlı akış şifreleme algoritmalarıdır.</li>
+<li>Özellikle mobil ve IoT cihazlar gibi düşük güç tüketimi gerektiren ortamlarda tercih edilir.</li>
+</ul>
+<h2 id="baslik-9" tabindex="-1">Simetrik Şifrelemenin Avantajları ve Dezavantajları</h2>
+<h3 id="baslik-10" tabindex="-1">Avantajlar</h3>
+<ul>
+<li><strong>Hız:</strong> Simetrik şifreleme algoritmaları, asimetrik şifreleme algoritmalarına göre çok daha hızlıdır.</li>
+<li><strong>Verimlilik:</strong> Daha az işlem gücü ve kaynak gerektirir.</li>
+<li><strong>Basitlik:</strong> Algoritmalar ve uygulamaları genellikle daha basittir.</li>
+</ul>
+<h3 id="baslik-11" tabindex="-1">Dezavantajlar</h3>
+<ul>
+<li><strong>Anahtar Dağıtımı:</strong> Anahtarın güvenli bir şekilde paylaşılması ve dağıtılması zor olabilir.</li>
+<li><strong>Anahtar Yönetimi:</strong> Çok sayıda anahtarın yönetilmesi karmaşık olabilir, özellikle büyük ağlarda.</li>
+<li><strong>Güvenlik:</strong> Anahtar ele geçirilirse tüm şifrelenmiş veriler tehlikeye girebilir.</li>
+</ul>
+<h2 id="baslik-12" tabindex="-1">Blok Şifreleme Modları</h2>
+<p>Blok şifreler, farklı modlarda çalıştırılarak güvenlik ve performans artırılabilir.</p>
+<h3 id="baslik-13" tabindex="-1">1. ECB (Electronic Codebook) Modu</h3>
+<ul>
+<li>Her blok bağımsız olarak şifrelenir.</li>
+<li>Aynı düz metin blokları, aynı şifreli metin bloklarına dönüşür.</li>
+<li>Tekrarlama ve desen ortaya çıkarma riskleri nedeniyle güvenli değildir.</li>
+</ul>
+<h3 id="baslik-14" tabindex="-1">2. CBC (Cipher Block Chaining) Modu</h3>
+<ul>
+<li>Her blok, bir önceki blokla XOR işlemi yapılarak şifrelenir.</li>
+<li>İlk blok için bir başlangıç vektörü (IV) kullanılır.</li>
+<li>Desenleri ortadan kaldırarak daha güvenli hale gelir.</li>
+</ul>
+<h3 id="baslik-15" tabindex="-1">3. CFB (Cipher Feedback) Modu</h3>
+<ul>
+<li>Şifreleme algoritması, bir akış şifresi gibi çalışır.</li>
+<li>Düz metin blokları, şifre metni ile XOR işlemi yapılarak şifrelenir.</li>
+</ul>
+<h3 id="baslik-16" tabindex="-1">4. OFB (Output Feedback) Modu</h3>
+<ul>
+<li>Şifreleme algoritması, bir akış şifresi gibi çalışır.</li>
+<li>Şifreli metin blokları, düz metin blokları ile XOR işlemi yapılarak şifrelenir.</li>
+</ul>
+<h3 id="baslik-17" tabindex="-1">5. CTR (Counter) Modu</h3>
+<ul>
+<li>Her blok için bir sayaç değeri kullanılarak şifreleme yapılır.</li>
+<li>Bloklar paralel olarak işlenebilir, bu da performansı artırır.</li>
+</ul>
+<h2 id="baslik-18" tabindex="-1">Uygulama Alanları</h2>
+<p>Simetrik şifreleme, çeşitli alanlarda güvenli veri iletimi ve saklanması için kullanılır.</p>
+<ul>
+<li><strong>Veri Saklama:</strong> Dosya ve disk şifreleme</li>
+<li><strong>İletişim:</strong> VPN, SSL/TLS protokolleri</li>
+<li><strong>Kimlik Doğrulama:</strong> Anahtar yönetim sistemleri</li>
+</ul></div>
+</article>
+
+<article class="lesson-article"><header class="lesson-heading"><div class="course-kicker">Bölüm 4 / 8</div><h1>Asimetrik Şifreleme</h1></header><div class="training-markdown"><p>Asimetrik şifreleme, iki farklı anahtar kullanarak veri şifreleme ve şifre çözme işlemlerinin yapıldığı bir şifreleme yöntemidir. Bu anahtarlar açık anahtar (public key) ve gizli anahtar (private key) olarak adlandırılır. Açık anahtar, herkesin erişimine açıkken, gizli anahtar yalnızca sahibi tarafından bilinir ve korunur. Asimetrik şifreleme, simetrik şifrelemeye göre daha güvenlidir ancak daha yavaştır.</p>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="Ders görseli: büyüt"><img decoding="async" class="loading-image is-shown" alt="Ders görseli" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/461ed9b5-fe53-43a0-a900-e38eda265be4/image-1-833b0f46d.webp"></button></span></p>
+<h2 id="baslik-1" tabindex="-1">Asimetrik Şifreleme Algoritmaları</h2>
+<h3 id="baslik-2" tabindex="-1">1. RSA (Rivest-Shamir-Adleman)</h3>
+<ul>
+<li>1977 yılında Ron Rivest, Adi Shamir ve Leonard Adleman tarafından geliştirilmiştir.</li>
+<li>Hem şifreleme hem de dijital imza işlemleri için kullanılır.</li>
+<li>1024, 2048, 4096 bit gibi çeşitli anahtar uzunluklarına sahiptir.</li>
+<li>Güvenliği, büyük asal sayıların çarpanlarına ayrılmasının zorluğuna dayanır.</li>
+</ul>
+<h3 id="baslik-3" tabindex="-1">2. ECC (Elliptic Curve Cryptography)</h3>
+<ul>
+<li>Eliptik eğri teorisine dayanan bir şifreleme yöntemidir.</li>
+<li>RSA'ya göre daha kısa anahtar uzunlukları ile benzer güvenlik sağlar (örneğin, 256 bit ECC anahtarı, 2048 bit RSA anahtarı ile eşdeğer güvenlik sağlar).</li>
+<li>Daha az hesaplama gücü gerektirir, bu yüzden mobil ve IoT cihazlarında tercih edilir.</li>
+</ul>
+<h3 id="baslik-4" tabindex="-1">3. ElGamal</h3>
+<ul>
+<li>1985 yılında Taher Elgamal tarafından geliştirilmiştir.</li>
+<li>Hem şifreleme hem de dijital imza için kullanılabilir.</li>
+<li>Güvenliği, ayrık logaritma probleminin zorluğuna dayanır.</li>
+</ul>
+<h3 id="baslik-5" tabindex="-1">4. DSA (Digital Signature Algorithm)</h3>
+<ul>
+<li>1991 yılında NIST tarafından dijital imzalar için standart olarak belirlenmiştir.</li>
+<li>Yalnızca dijital imza oluşturma ve doğrulama işlemleri için kullanılır.</li>
+<li>Güvenliği, ayrık logaritma probleminin zorluğuna dayanır.</li>
+</ul>
+<h2 id="baslik-6" tabindex="-1">Asimetrik Şifrelemenin Avantajları ve Dezavantajları</h2>
+<h3 id="baslik-7" tabindex="-1">Avantajlar</h3>
+<ul>
+<li><strong>Anahtar Dağıtımı:</strong> Simetrik şifrelemede yaşanan anahtar dağıtım sorunları asimetrik şifreleme ile çözülür. Açık anahtar herkesle paylaşılabilir, gizli anahtar ise yalnızca sahibinde kalır.</li>
+<li><strong>Güvenlik:</strong> İki anahtar kullanılması, sistemin güvenliğini artırır.</li>
+<li><strong>Kimlik Doğrulama:</strong> Asimetrik şifreleme, dijital imzalar ve sertifikalar aracılığıyla kimlik doğrulama sağlar.</li>
+</ul>
+<h3 id="baslik-8" tabindex="-1">Dezavantajlar</h3>
+<ul>
+<li><strong>Performans:</strong> Asimetrik şifreleme algoritmaları, simetrik şifreleme algoritmalarına göre daha yavaştır.</li>
+<li><strong>Hesaplama Gücü:</strong> Daha fazla işlem gücü ve kaynak gerektirir.</li>
+</ul>
+<h2 id="baslik-9" tabindex="-1">Açık Anahtar Altyapısı (Public Key Infrastructure - PKI)</h2>
+<p>Açık anahtar altyapısı, dijital sertifikalar ve sertifika otoriteleri (CA) kullanarak açık anahtarların güvenli bir şekilde dağıtılmasını ve yönetilmesini sağlar. PKI'nın temel bileşenleri şunlardır:</p>
+<h3 id="baslik-10" tabindex="-1">1. Sertifika Otoriteleri (CA)</h3>
+<ul>
+<li>Açık anahtarları dijital sertifikalar ile doğrulayan ve güvence altına alan kuruluşlardır.</li>
+<li>Sertifikaların geçerliliğini sağlamak için sertifika imzalama ve iptal etme işlemleri gerçekleştirir.</li>
+</ul>
+<h3 id="baslik-11" tabindex="-1">2. Kayıt Otoriteleri (RA)</h3>
+<ul>
+<li>Sertifika otoriteleri adına kimlik doğrulama ve kayıt işlemlerini yürüten kuruluşlardır.</li>
+</ul>
+<h3 id="baslik-12" tabindex="-1">3. Dijital Sertifikalar</h3>
+<ul>
+<li>Bir kullanıcının veya cihazın açık anahtarını ve kimlik bilgilerini içeren dijital belgeler.</li>
+<li>Sertifika otoritesi tarafından imzalanarak doğrulanır.</li>
+</ul>
+<h3 id="baslik-13" tabindex="-1">4. Sertifika Depoları</h3>
+<ul>
+<li>Dijital sertifikaların saklandığı ve yönetildiği veri tabanları.</li>
+</ul>
+<h2 id="baslik-14" tabindex="-1">Dijital İmzalar</h2>
+<p>Dijital imzalar, bir belgenin veya mesajın kimliğini doğrulamak ve bütünlüğünü sağlamak için kullanılır. Dijital imzalar, genellikle asimetrik şifreleme algoritmaları kullanılarak oluşturulur.</p>
+<h3 id="baslik-15" tabindex="-1">1. Dijital İmza Oluşturma</h3>
+<ul>
+<li>Belgenin özet değeri (hash) alınır.</li>
+<li>Hash değeri, göndericinin gizli anahtarı ile şifrelenir ve bu şifreli hash dijital imzayı oluşturur.</li>
+</ul>
+<h3 id="baslik-16" tabindex="-1">2. Dijital İmza Doğrulama</h3>
+<ul>
+<li>Alıcı, belgenin hash değerini yeniden hesaplar.</li>
+<li>Göndericinin açık anahtarını kullanarak dijital imzayı çözer ve elde edilen özet değeri ile karşılaştırır.</li>
+<li>İki özet değeri eşleşiyorsa, belgenin bütünlüğü ve kimliği doğrulanmış olur.</li>
+</ul>
+<h2 id="baslik-17" tabindex="-1">Asimetrik Şifreleme Uygulama Alanları</h2>
+<h3 id="baslik-18" tabindex="-1">1. SSL/TLS</h3>
+<ul>
+<li>Web tarayıcıları ve sunucular arasındaki güvenli iletişimi sağlamak için kullanılır.</li>
+<li>Web sitelerinin kimlik doğrulaması ve veri bütünlüğü sağlar.</li>
+</ul>
+<h3 id="baslik-19" tabindex="-1">2. E-posta Güvenliği</h3>
+<ul>
+<li>PGP (Pretty Good Privacy) ve S/MIME (Secure/Multipurpose Internet Mail Extensions) protokolleri ile e-postaların şifrelenmesi ve dijital olarak imzalanması sağlanır.</li>
+</ul>
+<h3 id="baslik-20" tabindex="-1">3. VPN (Virtual Private Network)</h3>
+<ul>
+<li>Uzak ağlar arasında güvenli bir iletişim sağlamak için kullanılır.</li>
+</ul>
+<h3 id="baslik-21" tabindex="-1">4. Dijital Sertifikalar ve Kimlik Doğrulama</h3>
+<ul>
+<li>Elektronik ticaret, banka işlemleri ve diğer dijital hizmetlerde kullanıcı kimlik doğrulaması sağlanır.</li>
+</ul>
+<h3 id="baslik-22" tabindex="-1">5. Dosya ve Veri Şifreleme</h3>
+<ul>
+<li>Hassas verilerin güvenli bir şekilde saklanması ve iletilmesi sağlanır.</li>
+</ul></div>
+</article>
+
+<article class="lesson-article"><header class="lesson-heading"><div class="course-kicker">Bölüm 5 / 8</div><h1>Hash Fonksiyonlar ve Hash Algoritmaları</h1></header><div class="training-markdown"><p>Hash fonksiyonu, herhangi bir uzunluktaki veriyi alıp, sabit uzunlukta bir özet değeri (hash değeri) üreten matematiksel bir fonksiyondur. Hash fonksiyonları, verinin bütünlüğünü kontrol etmek, veri doğrulama, dijital imza oluşturma ve parola saklama gibi çeşitli amaçlarla kullanılır. Hash fonksiyonlarının temel özellikleri şunlardır:</p>
+<ul>
+<li><strong>Deterministik:</strong> Aynı girdiye her zaman aynı çıktıyı üretir.</li>
+<li><strong>Verimli:</strong> Girdinin boyutuna bakılmaksızın hızlı bir şekilde hash değeri üretir.</li>
+<li><strong>Ön Görülmez:</strong> Küçük bir girdi değişikliği bile tamamen farklı bir hash değeri üretir.</li>
+<li><strong>Çarpışma Direnci:</strong> Farklı girdilerin aynı hash değerini üretme olasılığı çok düşüktür.</li>
+</ul>
+<h2 id="baslik-1" tabindex="-1">Hash Fonksiyonlarının Kullanım Alanları</h2>
+<ul>
+<li><strong>Veri Bütünlüğü Kontrolü:</strong> Dosya ve veri bütünlüğünü kontrol etmek için kullanılır. Örneğin, dosya indirildiğinde orijinal dosya ile indirilen dosyanın aynı olup olmadığını kontrol etmek için hash değerleri karşılaştırılır.</li>
+<li><strong>Dijital İmzalar:</strong> Hash fonksiyonları, dijital imza oluşturma ve doğrulama süreçlerinde kullanılır.</li>
+<li><strong>Parola Saklama:</strong> Parolaların güvenli bir şekilde saklanması için hash fonksiyonları kullanılır. Parola, hash fonksiyonu ile dönüştürülerek saklanır.</li>
+<li><strong>Veritabanı İndeksleme:</strong> Veritabanlarında veri indeksleme ve hızlı arama yapmak için kullanılır.</li>
+</ul>
+<h2 id="baslik-2" tabindex="-1">Hash Algoritmaları</h2>
+<p>Hash algoritmaları, girdinin hash değerini üretmek için kullanılan belirli matematiksel yöntemlerdir. En yaygın hash algoritmaları şunlardır:</p>
+<h3 id="baslik-3" tabindex="-1">1. MD5 (Message Digest Algorithm 5)</h3>
+<ul>
+<li>1991 yılında Ronald Rivest tarafından geliştirilmiştir.</li>
+<li>128 bitlik (16 bayt) hash değeri üretir.</li>
+<li>Yaygın olarak kullanılmış olsa da, günümüzde güvenlik açıkları nedeniyle önerilmemektedir.</li>
+<li>Çarpışma direnci zayıftır; farklı girdiler aynı hash değerini üretebilir.</li>
+</ul>
+<h3 id="baslik-4" tabindex="-1">2. SHA-1 (Secure Hash Algorithm 1)</h3>
+<ul>
+<li>1993 yılında NSA tarafından geliştirilmiştir.</li>
+<li>160 bitlik (20 bayt) hash değeri üretir.</li>
+<li>SHA-1 de güvenlik açıkları nedeniyle önerilmemektedir.</li>
+<li>Çarpışma direnci zayıflamıştır; 2017 yılında Google tarafından çarpışma bulundu.</li>
+</ul>
+<h3 id="baslik-5" tabindex="-1">3. SHA-2 (Secure Hash Algorithm 2)</h3>
+<ul>
+<li>2001 yılında NSA tarafından geliştirilmiştir.</li>
+<li>SHA-2 ailesi, farklı uzunluklarda (224, 256, 384, 512 bit) hash değerleri üreten algoritmalar - içerir (SHA-224, SHA-256, SHA-384, SHA-512).</li>
+<li>Güvenli ve yaygın olarak kullanılır.</li>
+</ul>
+<h3 id="baslik-6" tabindex="-1">4. SHA-3 (Secure Hash Algorithm 3)</h3>
+<ul>
+<li>2015 yılında NIST tarafından geliştirilmiştir.</li>
+<li>SHA-3 ailesi de SHA-2 ailesi gibi farklı uzunluklarda hash değerleri üretir.</li>
+<li>SHA-3, tamamen farklı bir matematiksel yapı (Keccak algoritması) kullanır.</li>
+</ul>
+<h3 id="baslik-7" tabindex="-1">5. RIPEMD-160 (RACE Integrity Primitives Evaluation Message Digest)</h3>
+<ul>
+<li>1996 yılında Leuven Katolik Üniversitesi'nde geliştirilmiştir.</li>
+<li>160 bitlik hash değeri üretir.</li>
+<li>Alternatif bir hash algoritması olarak kullanılır.</li>
+</ul>
+<h2 id="baslik-8" tabindex="-1">Hash Fonksiyonlarının Özellikleri</h2>
+<ul>
+<li><strong>Özet Değerinin Tek Yönlü Olması (One-Way Property):</strong> Hash değerinden orijinal veriye geri dönmek mümkün olmamalıdır.</li>
+<li><strong>Çarpışma Direnci (Collision Resistance):</strong> Farklı girdilerin aynı hash değerini üretme olasılığı çok düşük olmalıdır.</li>
+<li><strong>Zincirleme Etkisi (Avalanche Effect):</strong> Girdideki küçük bir değişiklik, hash değerinde büyük bir değişiklik oluşturmalıdır.</li>
+<li><strong>Hız ve Verimlilik:</strong> Hash fonksiyonları, hızlı ve verimli bir şekilde çalışmalıdır.</li>
+</ul>
+<h2 id="baslik-9" tabindex="-1">Güvenli Hash Fonksiyonları</h2>
+<p>Güvenli bir hash fonksiyonu, yukarıda belirtilen özellikleri sağlamalı ve kriptografik saldırılara karşı dayanıklı olmalıdır. Güvenli hash fonksiyonları, kriptografik uygulamalarda veri bütünlüğü ve kimlik doğrulama sağlamak için kullanılır.</p>
+<h2 id="baslik-10" tabindex="-1">Hash Fonksiyonları ve Saldırı Teknikleri</h2>
+<ul>
+<li>
+<p><strong>Çarpışma Saldırıları (Collision Attacks):</strong> Aynı hash değerini üreten farklı girdiler bulmayı amaçlar. Güvenli hash fonksiyonları, çarpışma bulmanın zor olduğu şekilde tasarlanmalıdır.</p>
+</li>
+<li>
+<p><strong>Doğrudan Metin Saldırıları (Preimage Attacks):</strong> Belirli bir hash değerine sahip girdiyi bulmayı amaçlar.</p>
+</li>
+<li>
+<p><strong>Rainbow Table Attacks:</strong> Önceden hesaplanmış hash değerleri kullanarak parolaları çözmeyi amaçlar.</p>
+</li>
+</ul>
+<h2 id="baslik-11" tabindex="-1">Hash Fonksiyonlarının Uygulama Alanları</h2>
+<ul>
+<li><strong>Parola Güvenliği:</strong> Kullanıcı parolalarını güvenli bir şekilde saklamak için kullanılır.</li>
+<li><strong>Dijital İmzalar ve Sertifikalar:</strong> Dijital imza oluşturma ve doğrulama süreçlerinde kullanılır.</li>
+<li><strong>Veri Bütünlüğü:</strong> Dosya ve veri transferlerinde veri bütünlüğünü kontrol etmek için kullanılır.</li>
+<li><strong>Kriptografik Protokoller:</strong> SSL/TLS, IPsec gibi güvenli iletişim protokollerinde kullanılır.</li>
+</ul></div>
+</article>
+
+<article class="lesson-article"><header class="lesson-heading"><div class="course-kicker">Bölüm 6 / 8</div><h1>Dijital İmzalar</h1></header><div class="training-markdown"><p>Dijital imza, bir belgenin veya mesajın kimliğini doğrulamak ve içeriğin bütünlüğünü korumak için kullanılan kriptografik bir tekniktir. Dijital imzalar, elektronik belgelerin ve iletişimin güvenliğini sağlamak amacıyla asimetrik şifreleme algoritmalarını kullanır.</p>
+<h2 id="baslik-1" tabindex="-1">Dijital İmzaların Amaçları</h2>
+<ul>
+<li><strong>Kimlik Doğrulama (Authentication):</strong> İmzalayan kişinin kimliğini doğrulamak için kullanılır.</li>
+<li><strong>Bütünlük (Integrity):</strong> Belgenin imzalandıktan sonra değiştirilmediğini garanti eder.</li>
+<li><strong>İnkâr Edilemezlik (Non-repudiation):</strong> İmzalayan kişinin, imzaladığı belgeyi daha sonra inkâr etmesini önler.</li>
+</ul>
+<h2 id="baslik-2" tabindex="-1">Dijital İmzaların Çalışma Prensibi</h2>
+<p>Dijital imza oluşturma ve doğrulama süreci genellikle şu adımlardan oluşur:</p>
+<h3 id="baslik-3" tabindex="-1">Dijital İmza Oluşturma</h3>
+<ul>
+<li><strong>Özet Değerinin Hesaplanması:</strong> İmzalanacak belgenin hash değeri, güvenli bir hash fonksiyonu kullanılarak hesaplanır.</li>
+<li><strong>Hash Değerinin Şifrelenmesi:</strong> Elde edilen hash değeri, imzalayan kişinin gizli anahtarı ile şifrelenir. Bu şifreli hash değeri dijital imzayı oluşturur.</li>
+<li><strong>Dijital İmzanın Eklenmesi:</strong> Dijital imza, belgenin sonuna eklenir veya belge ile birlikte gönderilir.</li>
+</ul>
+<h3 id="baslik-4" tabindex="-1">Dijital İmza Doğrulama</h3>
+<ul>
+<li><strong>Özet Değerinin Hesaplanması:</strong> Alıcı, belgenin hash değerini, aynı hash fonksiyonu kullanarak yeniden hesaplar.</li>
+<li><strong>Dijital İmzanın Çözülmesi:</strong> Alıcı, dijital imzayı imzalayan kişinin açık anahtarını kullanarak çözer ve elde edilen hash değeri ile belgenin hash değerini karşılaştırır.</li>
+<li><strong>Karşılaştırma:</strong> İki hash değeri eşleşiyorsa, belge değiştirilmemiş ve imzalayan kişinin kimliği doğrulanmış olur.</li>
+</ul>
+<h2 id="baslik-5" tabindex="-1">Dijital İmza Algoritmaları</h2>
+<p>Dijital imzalar, çeşitli asimetrik şifreleme algoritmaları kullanılarak oluşturulur. En yaygın dijital imza algoritmaları şunlardır:</p>
+<h3 id="baslik-6" tabindex="-1">1. RSA (Rivest-Shamir-Adleman)</h3>
+<ul>
+<li>Hem şifreleme hem de dijital imza işlemleri için kullanılır.</li>
+<li>İmza oluşturma ve doğrulama süreçlerinde güvenilir bir algoritmadır.</li>
+</ul>
+<h3 id="baslik-7" tabindex="-1">2. DSA (Digital Signature Algorithm)</h3>
+<ul>
+<li>1991 yılında NIST tarafından dijital imzalar için standart olarak belirlenmiştir.</li>
+<li>Yalnızca dijital imza oluşturma ve doğrulama için kullanılır.</li>
+<li>RSA'ya göre daha hızlı imza oluşturma ancak daha yavaş doğrulama sürecine sahiptir.</li>
+</ul>
+<h3 id="baslik-8" tabindex="-1">3. ECDSA (Elliptic Curve Digital Signature Algorithm)</h3>
+<ul>
+<li>Eliptik eğri kriptografisi temel alınarak geliştirilmiştir.</li>
+<li>Kısa anahtar uzunlukları ile yüksek güvenlik sağlar.</li>
+<li>Mobil ve IoT cihazları gibi düşük güç tüketimi gerektiren ortamlarda yaygın olarak kullanılır.</li>
+</ul>
+<h2 id="baslik-9" tabindex="-1">Dijital Sertifikalar ve PKI (Public Key Infrastructure)</h2>
+<p>Dijital imzaların güvenli ve doğrulanabilir bir şekilde kullanılabilmesi için dijital sertifikalar ve PKI (Public Key Infrastructure) kullanılır.</p>
+<h3 id="baslik-10" tabindex="-1">1. Dijital Sertifikalar</h3>
+<ul>
+<li>Bir kullanıcının veya cihazın açık anahtarını ve kimlik bilgilerini içeren dijital belgeler.</li>
+<li>Sertifika otoritesi (CA) tarafından imzalanarak doğrulanır ve güvence altına alınır.</li>
+<li>X.509 standardına göre düzenlenir.</li>
+</ul>
+<h3 id="baslik-11" tabindex="-1">2. Sertifika Otoriteleri (CA)</h3>
+<ul>
+<li>Dijital sertifikaları imzalayan ve doğrulayan güvenilir kuruluşlardır.</li>
+<li>Sertifikaların geçerliliğini sağlamak için sertifika imzalama ve iptal etme işlemleri gerçekleştirirler.</li>
+</ul>
+<h3 id="baslik-12" tabindex="-1">3. Sertifika İptal Listeleri (CRL)</h3>
+<ul>
+<li>İptal edilen dijital sertifikaların listesidir.</li>
+<li>Sertifika otoriteleri tarafından düzenlenir ve periyodik olarak güncellenir.</li>
+</ul>
+<h2 id="baslik-13" tabindex="-1">Dijital İmzaların Kullanım Alanları</h2>
+<ul>
+<li><strong>E-Posta Güvenliği:</strong> E-posta mesajlarının kimliğini doğrulamak ve bütünlüğünü sağlamak için kullanılır (PGP, S/MIME).</li>
+<li><strong>Elektronik Sözleşmeler:</strong> Elektronik belgelerin ve sözleşmelerin yasal olarak bağlayıcı olmasını sağlar.</li>
+<li><strong>Yazılım ve Dosya Doğrulama:</strong> Yazılım güncellemeleri ve dosyaların bütünlüğünü ve doğruluğunu sağlamak için kullanılır.</li>
+<li><strong>Finansal İşlemler:</strong> Elektronik bankacılık ve finansal işlemlerde güvenliği ve kimlik doğrulamayı sağlar.</li>
+<li><strong>E-Devlet ve E-Ticaret:</strong> E-Devlet hizmetleri ve elektronik ticaret işlemlerinde kimlik doğrulama ve veri bütünlüğünü sağlar.</li>
+</ul>
+<h2 id="baslik-14" tabindex="-1">Dijital İmzaların Güvenliği</h2>
+<p>Dijital imzaların güvenliği, kullanılan asimetrik şifreleme algoritmasının ve hash fonksiyonunun güvenliğine dayanır. Güvenli bir dijital imza sistemi, aşağıdaki özelliklere sahip olmalıdır:</p>
+<ul>
+<li><strong>Güçlü Kriptografik Algoritmalar:</strong> RSA, DSA, ECDSA gibi güvenilir asimetrik şifreleme algoritmaları kullanılmalıdır.</li>
+<li><strong>Güvenli Hash Fonksiyonları:</strong> SHA-256, SHA-3 gibi güvenli hash fonksiyonları kullanılmalıdır.</li>
+<li><strong>Anahtar Yönetimi:</strong> Gizli anahtarlar güvenli bir şekilde saklanmalı ve yönetilmelidir.</li>
+<li><strong>Sertifika Yönetimi:</strong> Dijital sertifikalar ve sertifika iptal listeleri (CRL) düzenli olarak güncellenmeli ve yönetilmelidir.</li>
+</ul></div>
+</article>
+
+<article class="lesson-article"><header class="lesson-heading"><div class="course-kicker">Bölüm 7 / 8</div><h1>Kriptografik Protokoller</h1></header><div class="training-markdown"><p>Kriptografik protokol, iki veya daha fazla taraf arasında güvenli iletişimi sağlamak, kimlik doğrulamak, veri bütünlüğünü korumak ve gizliliği sağlamak amacıyla belirlenmiş kurallar ve algoritmalar dizisidir. Bu protokoller, kriptografik algoritmaların ve tekniklerin doğru ve güvenli bir şekilde uygulanmasını sağlar.</p>
+<h2 id="baslik-1" tabindex="-1">Önemli Kriptografik Protokoller</h2>
+<h3 id="baslik-2" tabindex="-1">1. SSL/TLS (Secure Sockets Layer / Transport Layer Security)</h3>
+<ul>
+<li><strong>Amaç:</strong> İnternet üzerindeki iletişimlerin güvenliğini sağlamak.</li>
+<li><strong>Kullanım Alanları:</strong> Web tarayıcıları ve sunucular arasındaki güvenli iletişim (HTTPS).</li>
+<li><strong>Çalışma Prensibi:</strong>
+<ul>
+<li><strong>El Sıkışma (Handshake):</strong> Taraflar arasında oturum anahtarı oluşturulur ve kimlik doğrulaması yapılır.</li>
+<li><strong>Şifreli İletişim:</strong> Oturum anahtarı kullanılarak veri şifrelenir ve iletilir.</li>
+</ul>
+</li>
+<li><strong>Anahtar Bileşenler:</strong> Asimetrik şifreleme, simetrik şifreleme, dijital sertifikalar ve hash fonksiyonları.</li>
+</ul>
+<h3 id="baslik-3" tabindex="-1">2. IPsec (Internet Protocol Security)</h3>
+<ul>
+<li><strong>Amaç:</strong> IP paketlerinin güvenliğini sağlamak.</li>
+<li><strong>Kullanım Alanları:</strong> VPN'ler, güvenli ağlar arası iletişim.</li>
+<li><strong>Çalışma Prensibi:</strong>
+<ul>
+<li><strong>Encapsulating Security Payload (ESP):</strong> Veri gizliliği, bütünlüğü ve kimlik doğrulaması sağlar.</li>
+<li><strong>Authentication Header (AH):</strong> Veri bütünlüğü ve kimlik doğrulaması sağlar.</li>
+<li><strong>IKE (Internet Key Exchange):</strong> Anahtar değişimini ve güvenlik ilişkilendirmelerini yönetir.</li>
+</ul>
+</li>
+<li><strong>Anahtar Bileşenler:</strong> Simetrik şifreleme, asimetrik şifreleme, dijital sertifikalar ve hash fonksiyonları.</li>
+</ul>
+<h3 id="baslik-4" tabindex="-1">3. SSH (Secure Shell)</h3>
+<ul>
+<li><strong>Amaç:</strong> Güvenli uzak erişim ve yönetim sağlamak.</li>
+<li><strong>Kullanım Alanları:</strong> Sunuculara, yönlendiricilere ve diğer ağ cihazlarına güvenli erişim.</li>
+<li><strong>Çalışma Prensibi:</strong>
+<ul>
+<li><strong>El Sıkışma:</strong> Taraflar arasında güvenli bir oturum başlatılır ve anahtar değişimi yapılır.</li>
+<li><strong>Kimlik Doğrulama:</strong> Kullanıcı kimlik doğrulaması gerçekleştirilir (parola, anahtar tabanlı).</li>
+<li><strong>Şifreli İletişim:</strong> Oturum anahtarı kullanılarak veri şifrelenir ve iletilir.</li>
+</ul>
+</li>
+<li><strong>Anahtar Bileşenler:</strong> Asimetrik şifreleme, simetrik şifreleme, hash fonksiyonları.</li>
+</ul>
+<h3 id="baslik-5" tabindex="-1">4. PGP (Pretty Good Privacy)</h3>
+<ul>
+<li><strong>Amaç:</strong> E-posta iletişiminin güvenliğini sağlamak.</li>
+<li><strong>Kullanım Alanları:</strong> E-posta mesajlarının şifrelenmesi ve dijital imzalanması.</li>
+<li><strong>Çalışma Prensibi:</strong>
+<ul>
+<li><strong>Anahtar Yönetimi:</strong> Kullanıcılar arasında açık anahtarların paylaşımı.</li>
+<li><strong>Şifreleme:</strong> Mesajın simetrik şifreleme ile şifrelenmesi ve oturum anahtarının alıcının açık anahtarı ile şifrelenmesi.</li>
+<li><strong>Dijital İmza:</strong> Mesajın hash değerinin göndericinin gizli anahtarı ile imzalanması.</li>
+</ul>
+</li>
+<li><strong>Anahtar Bileşenler:</strong> Simetrik şifreleme, asimetrik şifreleme, dijital imzalar ve hash fonksiyonları.</li>
+</ul>
+<h3 id="baslik-6" tabindex="-1">5. Kerberos</h3>
+<ul>
+<li><strong>Amaç:</strong> Ağ üzerinde güvenli kimlik doğrulaması sağlamak.</li>
+<li><strong>Kullanım Alanları:</strong> Kurumsal ağlarda kullanıcı ve hizmet kimlik doğrulaması.</li>
+<li><strong>Çalışma Prensibi:</strong>
+<ul>
+<li><strong>Bilet Veren Sunucu (Ticket Granting Server):</strong> Kullanıcıya oturum anahtarı ve bilet sağlar.</li>
+<li><strong>Hizmet Bileti:</strong> Kullanıcı, hizmetlere erişim sağlamak için hizmet biletini kullanır.</li>
+</ul>
+</li>
+<li><strong>Anahtar Bileşenler:</strong> Simetrik şifreleme, oturum anahtarları.</li>
+</ul>
+<h3 id="baslik-7" tabindex="-1">6. OAuth</h3>
+<ul>
+<li><strong>Amaç:</strong> Üçüncü taraf uygulamalara erişim sağlamak için yetkilendirme.</li>
+<li><strong>Kullanım Alanları:</strong> Web uygulamaları, mobil uygulamalar.</li>
+<li><strong>Çalışma Prensibi:</strong>
+<ul>
+<li><strong>Yetkilendirme Kodu:</strong> Kullanıcıdan alınan yetkilendirme kodu ile erişim belirteci (access token) alınır.</li>
+<li><strong>Erişim Belirteci:</strong> Üçüncü taraf uygulamalar, belirli kaynaklara erişmek için erişim belirtecini kullanır.</li>
+</ul>
+</li>
+<li><strong>Anahtar Bileşenler:</strong> HTTPS, token tabanlı yetkilendirme.</li>
+</ul>
+<h2 id="baslik-8" tabindex="-1">Kriptografik Protokollerin Güvenliği</h2>
+<p>Kriptografik protokollerin güvenliği, aşağıdaki faktörlere bağlıdır:</p>
+<ul>
+<li><strong>Güçlü Kriptografik Algoritmalar:</strong> Güvenli ve güncel şifreleme algoritmaları kullanılmalıdır (AES, RSA, SHA-256).</li>
+<li><strong>Anahtar Yönetimi:</strong> Anahtarların güvenli bir şekilde oluşturulması, saklanması ve değiştirilmesi sağlanmalıdır.</li>
+<li><strong>Güncellemeler ve Yamalar:</strong> Protokol yazılımları düzenli olarak güncellenmeli ve güvenlik açıkları giderilmelidir.</li>
+<li><strong>Doğru Uygulama:</strong> Protokoller, standartlara uygun şekilde ve doğru olarak uygulanmalıdır.</li>
+</ul>
+<h2 id="baslik-9" tabindex="-1">Kriptografik Protokollerin Uygulama Alanları</h2>
+<ul>
+<li><strong>Web Güvenliği:</strong> HTTPS, SSL/TLS ile web tarayıcıları ve sunucular arasındaki iletişim güvence altına alınır.</li>
+<li><strong>Ağ Güvenliği:</strong> IPsec ve SSH ile ağlar arası ve uzak erişim güvenliği sağlanır.</li>
+<li><strong>E-posta Güvenliği:</strong> PGP ile e-posta mesajları şifrelenir ve imzalanır.</li>
+<li><strong>Kimlik Doğrulama ve Yetkilendirme:</strong> Kerberos ve OAuth ile kullanıcı ve hizmet kimlik doğrulaması ve yetkilendirme yapılır.</li>
+<li><strong>Veri Güvenliği:</strong> Kriptografik protokoller, veri saklama ve iletme süreçlerinde veri bütünlüğü ve gizliliği sağlar.</li>
+</ul></div>
+</article>
+ 
+<article class="lesson-article"><header class="lesson-heading"><div class="course-kicker">Bölüm 8 / 8</div><h1>Kriptoanaliz Teknikleri</h1></header><div class="training-markdown"><p>Kriptoanaliz, şifrelenmiş bilgiyi veya şifreleme sistemlerini çözme ve bu sistemlerin zayıflıklarını bulma bilimidir. Kriptoanalizin amacı, şifreleme yöntemlerinin güvenliğini test etmek ve olası güvenlik açıklarını ortaya çıkarmaktır. Bu süreçte kullanılan çeşitli teknikler ve yöntemler, kriptosistemlerin ne kadar güvenli olduğunu değerlendirmeye yardımcı olur.</p>
+<h2 id="baslik-1" tabindex="-1">Kriptoanaliz Türleri</h2>
+<p>Kriptoanaliz, hedef alınan bilgi ve kullanılan tekniklere göre çeşitli türlere ayrılır:</p>
+<h3 id="baslik-2" tabindex="-1">1. Kaba Kuvvet Saldırıları (Brute Force Attacks)</h3>
+<ul>
+<li><strong>Tanım:</strong> Tüm olası anahtar kombinasyonlarını deneme yoluyla doğru anahtarı bulmayı amaçlar.</li>
+<li><strong>Özellikler:</strong> Anahtar uzunluğuna bağlı olarak oldukça zaman alıcı ve kaynak gerektiren bir yöntemdir.</li>
+<li><strong>Savunma:</strong> Uzun ve güçlü anahtarlar kullanarak saldırıyı zorlaştırmak.</li>
+</ul>
+<h3 id="baslik-3" tabindex="-1">2. Sözlük Saldırıları (Dictionary Attacks)</h3>
+<ul>
+<li><strong>Tanım:</strong> Yaygın olarak kullanılan kelime ve parolaları deneyerek şifre çözmeyi amaçlar.</li>
+<li><strong>Özellikler:</strong> Önceden oluşturulmuş bir sözlük dosyası kullanılır. Parola kırma sürecini hızlandırır.</li>
+<li><strong>Savunma:</strong> Karmaşık ve tahmin edilmesi zor parolalar kullanmak.</li>
+</ul>
+<h3 id="baslik-4" tabindex="-1">3. Yan Kanal Saldırıları (Side-Channel Attacks)</h3>
+<ul>
+<li><strong>Tanım:</strong> Kriptosistemin fiziksel özelliklerinden (elektrik tüketimi, zamanlama bilgisi, elektromanyetik sızıntı gibi) yararlanarak şifre çözmeyi amaçlar.</li>
+<li><strong>Özellikler:</strong> Kriptosistemin çevresel bilgilerini analiz eder. Örneğin, elektrik tüketimindeki değişiklikler, anahtar bilgileri hakkında ipucu verebilir.</li>
+<li><strong>Savunma:</strong> Yan kanal saldırılarına karşı koruma sağlamak için donanım ve yazılım güvenlik önlemleri almak.</li>
+</ul>
+<h3 id="baslik-5" tabindex="-1">4. Doğrudan Metin Saldırıları (Known Plaintext Attacks)</h3>
+<ul>
+<li><strong>Tanım:</strong> Şifrelenmiş metin ile şifrelenmiş hali bilinen düz metinlerin analiz edilerek şifre çözmeyi amaçlar.</li>
+<li><strong>Özellikler:</strong> Şifreleme algoritmasının zayıflıklarını kullanarak, şifreli metinden düz metne ulaşmayı hedefler.</li>
+<li><strong>Savunma:</strong> Güçlü ve güvenli şifreleme algoritmaları kullanmak.</li>
+</ul>
+<h3 id="baslik-6" tabindex="-1">5. Frekans Analizi (Frequency Analysis)</h3>
+<ul>
+<li><strong>Tanım:</strong> Şifreli metindeki karakter veya blokların frekanslarını analiz ederek düz metni tahmin etmeyi amaçlar.</li>
+<li><strong>Özellikler:</strong> Sezar şifresi ve Vigenère şifresi gibi basit şifreleme yöntemlerine karşı etkili olmuştur.</li>
+<li><strong>Savunma:</strong> Modern kriptografik algoritmaların kullanılması ve frekans analizine karşı dirençli olan yöntemlerin tercih edilmesi.</li>
+</ul>
+<h3 id="baslik-7" tabindex="-1">6. Diferansiyel Kriptoanaliz (Differential Cryptanalysis)</h3>
+<ul>
+<li><strong>Tanım:</strong> Şifreleme algoritmasının farklı girişlerine karşılık gelen çıktıları analiz ederek şifre çözmeyi amaçlar.</li>
+<li><strong>Özellikler:</strong> Şifreleme algoritmasının iç yapısını ve zayıflıklarını hedef alır. Özellikle blok şifrelerde etkilidir.</li>
+<li><strong>Savunma:</strong> Diferansiyel kriptoanalize karşı dayanıklı olacak şekilde tasarlanmış şifreleme algoritmaları kullanmak.</li>
+</ul>
+<h3 id="baslik-8" tabindex="-1">7. Linear Kriptoanaliz (Linear Cryptanalysis)</h3>
+<ul>
+<li><strong>Tanım:</strong> Şifreleme algoritmasının lineer kombinasyonlarını analiz ederek şifre çözmeyi amaçlar.</li>
+<li><strong>Özellikler:</strong> Diferansiyel kriptoanalize benzer şekilde, şifreleme algoritmasının iç yapısını ve zayıflıklarını hedef alır.</li>
+<li><strong>Savunma:</strong> Linear kriptoanalize karşı dayanıklı olacak şekilde tasarlanmış şifreleme algoritmaları kullanmak.</li>
+</ul>
+<h3 id="baslik-9" tabindex="-1">8. MitM (Man-in-the-Middle) Saldırıları</h3>
+<ul>
+<li><strong>Tanım:</strong> İki taraf arasındaki iletişimi gizlice dinleyerek veya değiştirerek şifre çözmeyi amaçlar.</li>
+<li><strong>Özellikler:</strong> İletişim kanalı üzerinde kontrol sahibi olmayı gerektirir.</li>
+<li><strong>Savunma:</strong> Güvenli anahtar değişim protokolleri ve uçtan uca şifreleme kullanmak.</li>
+</ul>
+<h2 id="baslik-10" tabindex="-1">Kriptoanaliz Tekniklerinin Kullanım Alanları</h2>
+<p>Kriptoanaliz teknikleri, hem güvenlik değerlendirmesi hem de saldırı amaçlarıyla kullanılabilir. Güvenlik değerlendirmesinde, sistemlerin zayıflıklarını belirleyerek bunları güçlendirmek için kullanılır. Saldırı amaçlı kriptoanaliz ise genellikle kötü niyetli faaliyetler için kullanılır. Kriptoanaliz teknikleri, şu alanlarda önemli rol oynar:</p>
+<ul>
+<li><strong>Güvenlik Değerlendirmesi:</strong> Şifreleme sistemlerinin güvenlik açıklarını belirlemek ve düzeltmek.</li>
+<li><strong>Adli Bilişim:</strong> Dijital delillerin şifrelerinin çözülmesi ve analizi.</li>
+<li><strong>Askeri ve İstihbarat:</strong> Düşman iletişimlerinin çözülmesi ve analiz edilmesi.</li>
+<li><strong>Siber Saldırılar:</strong> Siber saldırılar gibi faaliyetler için şifreleme sistemlerinin kırılması.</li>
+</ul></div>
+</article>
+ 
+ <script src="../assets/app.js"></script>
+</body>
+</html>

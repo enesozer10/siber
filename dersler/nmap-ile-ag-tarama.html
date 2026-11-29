@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nmap ile Ağ Tarama</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <nav id="menu"></nav>
+
+<article class="lesson-article"><header class="lesson-heading"><div class="course-kicker">Bölüm 1 / 14</div><h1>Giriş</h1></header><div class="training-markdown"><p>Modern ağ ortamları, sayısız cihaz ve servisin birbiriyle karmaşık bir şekilde etkileşimde olduğu canlı ekosistemlerdir. Bu ortamların güvenliğini sağlamak ve yönetmek, ağ profesyonelleri için büyük bir zorluk teşkil eder.</p>
+<p>Sızma testi, günümüzün karmaşık ağ ortamlarında güvenliği sağlamanın en etkili yollarından biridir. Bu eğitimde, sızma testi uzmanlarının ağ güvenliğini değerlendirmede en güçlü araçlarından biri olan Nmap'in güçlü ağ tarama yeteneklerini kullanmayı öğreneceğiz.</p>
+<h2 id="baslik-1" tabindex="-1">Ağ Tarama</h2>
+<p>Ağ tarama, bir ağdaki cihazların, servislerin ve bu servislerin çalıştığı portların belirlenmesi işlemidir. Bu işlem, ağın mevcut durumunun bir fotoğrafını çeker ve ağın güvenliğinin değerlendirilmesine yardımcı olur.</p>
+<h2 id="baslik-2" tabindex="-1">Ağ Taramanın Amaçları</h2>
+<p>Ağ taramanın birçok amacı vardır, bunlar arasında güvenlik açıklarının belirlenmesi, ağ topolojisinin haritalanması ve servislerin izlenmesi yer alır.</p>
+<h2 id="baslik-3" tabindex="-1">Ağ Tarama Çeşitleri</h2>
+<ul>
+<li>
+<p><strong>Host Tarama:</strong> Belirli bir ağın IP seviyesinde taranmasıdır. Hangi cihazların aktif olduğunu belirlemeyi amaçlar.</p>
+</li>
+<li>
+<p><strong>Port Tarama:</strong> Belirli bir IP veya host üzerinde çalışan servislerin tespit edilmesidir.</p>
+</li>
+<li>
+<p><strong>Ağ Haritalama:</strong> Ağda bulunan aktif cihazların ve bunların konfigürasyonlarının (örneğin, firewall kuralları) belirlenmesidir.</p>
+</li>
+<li>
+<p><strong>İşletim Sistemi Belirleme:</strong> Ağdaki cihazların işletim sistemlerinin tespit edilmesi.</p>
+</li>
+<li>
+<p><strong>Zafiyet Tarama:</strong> Ağdaki cihazların güvenlik açıkları açısından incelenmesi.</p>
+</li>
+</ul>
+<h2 id="baslik-4" tabindex="-1">Temel Ağ Bilgisi</h2>
+<h3 id="baslik-5" tabindex="-1">TCP Nedir</h3>
+<p>Transmission Control Protocol (TCP), internet üzerinden veri iletimi sağlayan temel protokollerden biridir. Güvenilir, sıralı ve hata kontrolü sağlayan bir iletişim modelidir. TCP, veri paketlerinin hedeflerine doğru sırada ve eksiksiz ulaşmasını garanti eder.</p>
+<h3 id="baslik-6" tabindex="-1">TCP İletişim Bayrakları</h3>
+<p>TCP iletişiminde, bağlantı kurma, veri transferi ve bağlantı sonlandırma işlemleri için çeşitli bayraklar (flags) kullanılır. En yaygın TCP bayrakları şunlardır:</p>
+<ul>
+<li><strong>SYN (Synchronize):</strong> TCP bağlantısı başlatmak için kullanılır.</li>
+<li><strong>ACK (Acknowledgment):</strong> Bir paketin alındığını onaylamak için kullanılır.</li>
+<li><strong>FIN (Finish):</strong> TCP bağlantısını sonlandırma isteğini gönderir.</li>
+<li><strong>RST (Reset):</strong> Bağlantıyı hemen sonlandırır, genellikle bir hata durumunda kullanılır.</li>
+<li><strong>PSH (Push):</strong> Verinin derhal gönderilmesini sağlar.</li>
+<li><strong>URG (Urgent):</strong> Acil veri olduğunu belirtir.</li>
+</ul>
+<h3 id="baslik-7" tabindex="-1">IP Nedir</h3>
+<p>Internet Protocol (IP), ağ cihazlarının birbirleriyle iletişim kurmasını sağlayan bir protokoldür. Her cihazın, ağ üzerinde benzersiz bir IP adresi vardır ve bu adres, cihazın ağ üzerindeki konumunu belirler.</p>
+<h3 id="baslik-8" tabindex="-1">Port Nedir</h3>
+<p>Bir ağ servisinin dinlediği mantıksal bir noktadır. IP adresi, bir cihazın ağdaki adresini belirlerken, port numarası o cihaz üzerindeki belirli bir servise erişimi sağlar. Örneğin, HTTP trafiği genellikle port 80 üzerinden, HTTPS trafiği ise port 443 üzerinden gerçekleşir.</p>
+<h3 id="baslik-9" tabindex="-1">TCP/IP Protokol Ailesi</h3>
+<p>TCP/IP, internetin temelini oluşturan protokol setidir. Bu aile, veri iletiminin nasıl gerçekleştirileceğini tanımlayan bir dizi kurallar ve standartlardan oluşur. TCP/IP, uygulama, taşıma, internet ve ağ erişim katmanları olmak üzere dört temel katmandan oluşur.</p>
+<h3 id="baslik-10" tabindex="-1">TCP/IP Katmanları</h3>
+<p><strong>1. Uygulama Katmanı (Application Layer):</strong> Kullanıcıların ağ üzerindeki servislerle etkileşimde bulunduğu katmandır (örn. HTTP, FTP).</p>
+<p><strong>2. Taşıma Katmanı (Transport Layer):</strong> Veri aktarımının yönetildiği katmandır (örn. TCP, UDP).</p>
+<p><strong>3. İnternet Katmanı (Internet Layer):</strong> Paketlerin gönderildiği ve yönlendirildiği katmandır (örn. IP).</p>
+<p><strong>4. Ağ Erişim Katmanı (Network Access Layer):</strong> Fiziksel ağ donanımı üzerinden veri iletiminin gerçekleştiği katmandır.</p>
+<p>Her katman, önceki katmandan aldığı veriyi işler ve sonraki katmana aktarır. Bu şekilde, veriler kaynaktan hedefe iletilir.</p>
+<p>Burada bahsettiğimiz temel ağ bilgileri, eğitimin ilerleyen bölümlerinde yapacağımız ağ tarama işlemlerini daha iyi anlamanıza yardımcı olacaktır.</p></div>
+</article>
+
+<article class="lesson-article"><header class="lesson-heading"><div class="course-kicker">Bölüm 2 / 14</div><h1>Genel Bakış</h1></header><div class="training-markdown"><p>Nmap, ağ güvenliği ve sızma testi alanında en sık kullanılan araçlardan biridir. Bu bölümde, Nmap'in temel özelliklerini ve kullanım senaryolarını incelerken, bu güçlü aracın çeşitliliğini ve esnekliğini inceleyeceğiz.</p>
+<h2 id="baslik-1" tabindex="-1">Nmap'in Tarihçesi ve Geleceği</h2>
+<p>Nmap, 1997 yılında Linux'a özel basit bir port tarayıcı olarak yayımlandığında, siber güvenlik dünyasında yeni bir dönem başlattı. İlk günlerinden itibaren sürekli gelişen Nmap, işletim sistemi tespiti, sürüm tespiti, Nmap Scripting Engine (NSE), grafiksel kullanıcı arayüzü ve daha birçok önemli özelliğe kavuştu. Gelecek yıllarda da gelişimine hız kesmeden devam edecek olan Nmap, siber güvenlik uzmanlarının vazgeçilmez araçlarından biri olmaya devam edecek.</p>
+<p>Nmap'in gelişimi, yıllar içinde birçok önemli kilometre taşını içerir. İlk olarak Phrack dergisinin 51. sayısında yayımlanan Nmap, hızla popülerlik kazandı ve kısa sürede çeşitli işletim sistemlerine ve platformlara uyum sağlayacak şekilde geliştirildi. Microsoft Windows desteğinin eklenmesi, Nmap'in kullanımının daha da genişlemesine yol açtı. Günümüzde, Nmap sadece bir port tarayıcı olmanın ötesinde, ağ keşfi, zafiyet tarama ve sistem yönetimi için kapsamlı bir araç seti sunmaktadır.</p>
+<h2 id="baslik-2" tabindex="-1">Nmap ile Yapılan Taramaların Aşamaları</h2>
+<p>Nmap taraması yapılırken, tarama süreci bir dizi aşamadan geçer. Bu aşamalar, hedeflerin belirlenmesinden başlayarak, elde edilen bilgilerin raporlanmasına kadar uzanır.</p>
+<p><strong>1. Hedef Belirleme:</strong> Kullanıcı tarafından belirlenen hedefler üzerinde çalışmaya başlar.</p>
+<p><strong>2. Host Keşfi:</strong> Ağdaki aktif cihazları tespit etmek için çeşitli yöntemler kullanılır.</p>
+<p><strong>3. Port Taraması:</strong> Açık portlar ve bunlar üzerinde çalışan servisler tespit edilir.</p>
+<p><strong>4. Versiyon Tespiti:</strong> Açık portlarda çalışan servislerin sürümleri belirlenmeye çalışılır.</p>
+<p><strong>5. İşletim Sistemi Tespiti:</strong> Cihazların işletim sistemleri hakkında bilgi edinilir.</p>
+<p><strong>6. Traceroute:</strong> Paketlerin hedefe ulaşma yolları belirlenir.</p>
+<p><strong>7. NSE (Nmap Scripting Engine) Kullanımı:</strong> Özel NSE scriptleri ile hedefler üzerinde çeşitli testler yapılır.</p>
+<p><strong>8. Raporlama:</strong> Tarama sonuçları çeşitli formatlarda raporlanır.</p>
+<p>Nmap, ağ güvenliği profesyonellerine, sistem yöneticilerine ve sızma testi uzmanlarına derinlemesine ağ analizi yapma imkanı sunar. Gelişmiş özellikleri ve esnek kullanımı ile Nmap, ağ güvenliğinin vazgeçilmez araçlarından biri haline gelmiştir.</p>
+<h2 id="baslik-3" tabindex="-1">Temel Kullanımı</h2>
+<p><code>nmap [Scan Type(s)] [Options] {target specification}</code></p>
+<h3 id="baslik-4" tabindex="-1">Yardım Menüsü</h3>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code><span class="tok-prompt">root💀hackerbox:~# </span>nmap <span class="tok-flag">-h</span>
+Nmap <span class="tok-num">7</span>.94SVN ( <span class="tok-url">https://nmap.org</span> )
+Usage: nmap [Scan Type(s)] [Options] {target specification}
+TARGET SPECIFICATION:
+  Can pass hostnames, IP addresses, networks, etc.
+  Ex: scanme.nmap.org, microsoft.com/<span class="tok-num">24</span>, <span class="tok-num">192.168.0.1</span>; <span class="tok-num">10.0</span>.<span class="tok-num">0</span>-<span class="tok-num">255.1</span>-<span class="tok-num">254</span>
+  -iL &lt;inputfilename&gt;: Input from list of hosts/networks
+  -iR &lt;num hosts&gt;: Choose random targets
+  --exclude &lt;host1[,host2][,host3],...&gt;: Exclude hosts/networks
+  --excludefile &lt;exclude_file&gt;: Exclude list from file
+HOST DISCOVERY:
+  -sL: List Scan - simply list targets to scan
+  -sn: Ping Scan - disable port scan
+  -Pn: Treat all hosts as online -- skip host discovery
+  -PS/PA/PU/PY[portlist]: TCP SYN/ACK, UDP or SCTP discovery to given ports
+  -PE/PP/PM: ICMP echo, timestamp, and netmask request discovery probes
+  -PO[protocol list]: IP Protocol Ping
+  -n/-R: Never do DNS resolution/Always resolve [default: sometimes]
+  --dns-servers &lt;serv1[,serv2],...&gt;: Specify custom DNS servers
+  --system-dns: Use OS's DNS resolver
+  --traceroute: Trace hop path to each host
+SCAN TECHNIQUES:
+  -sS/sT/sA/sW/sM: TCP SYN/Connect()/ACK/Window/Maimon scans
+  -sU: UDP Scan
+  -sN/sF/sX: TCP Null, FIN, and Xmas scans
+  --scanflags &lt;flags&gt;: Customize TCP scan flags
+  -sI &lt;zombie host[:probeport]&gt;: Idle scan
+  -sY/sZ: SCTP INIT/COOKIE-ECHO scans
+  -sO: IP protocol scan
+  -b &lt;FTP relay host&gt;: FTP bounce scan
+PORT SPECIFICATION AND SCAN ORDER:
+  -p &lt;port ranges&gt;: Only scan specified ports
+    Ex: -p22; -p1-<span class="tok-num">65535</span>; -p U:<span class="tok-num">53</span>,<span class="tok-num">111</span>,<span class="tok-num">137</span>,T:<span class="tok-num">21</span>-<span class="tok-num">25</span>,<span class="tok-num">80</span>,<span class="tok-num">139</span>,<span class="tok-num">8080</span>,S:<span class="tok-num">9</span>
+  --exclude-ports &lt;port ranges&gt;: Exclude the specified ports from scanning
+  -F: Fast mode - Scan fewer ports than the default scan
+  -r: Scan ports sequentially - don't randomize
+  --top-ports &lt;number&gt;: Scan &lt;number&gt; most common ports
+  --port-ratio &lt;ratio&gt;: Scan ports more common than &lt;ratio&gt;
+SERVICE/VERSION DETECTION:
+  -sV: Probe open ports to determine service/version info
+  --version-intensity &lt;level&gt;: Set from <span class="tok-num">0</span> (light) to <span class="tok-num">9</span> (try all probes)
+  --version-light: Limit to most likely probes (intensity <span class="tok-num">2</span>)
+  --version-all: Try every single probe (intensity <span class="tok-num">9</span>)
+  --version-trace: Show detailed version scan activity (for debugging)
+SCRIPT SCAN:
+  -sC: equivalent to --script=default
+  --script=&lt;Lua scripts&gt;: &lt;Lua scripts&gt; is a comma separated list of
+           directories, script-files or script-categories
+  --script-args=&lt;n1=v1,[n2=v2,...]&gt;: provide arguments to scripts
+  --script-args-file=filename: provide NSE script args in a file
+  --script-trace: Show all data sent and received
+  --script-updatedb: Update the script database.
+  --script-help=&lt;Lua scripts&gt;: Show help about scripts.
+           &lt;Lua scripts&gt; is a comma-separated list of script-files or
+           script-categories.
+OS DETECTION:
+  -O: Enable OS detection
+  --osscan-limit: Limit OS detection to promising targets
+  --osscan-guess: Guess OS more aggressively
+TIMING AND PERFORMANCE:
+  Options which take &lt;time&gt; are in seconds, or append 'ms' (milliseconds),
+  's' (seconds), 'm' (minutes), or 'h' (hours) to the value (e.g. 30m).
+  -T&lt;<span class="tok-num">0</span>-<span class="tok-num">5</span>&gt;: Set timing template (higher is faster)
+  --min-hostgroup/max-hostgroup &lt;size&gt;: Parallel host scan group sizes
+  --min-parallelism/max-parallelism &lt;numprobes&gt;: Probe parallelization
+  --min-rtt-timeout/max-rtt-timeout/initial-rtt-timeout &lt;time&gt;: Specifies
+      probe round trip time.
+  --max-retries &lt;tries&gt;: Caps number of port scan probe retransmissions.
+  --host-timeout &lt;time&gt;: Give up on target after this long
+  --scan-delay/--max-scan-delay &lt;time&gt;: Adjust delay between probes
+  --min-rate &lt;number&gt;: Send packets no slower than &lt;number&gt; per second
+  --max-rate &lt;number&gt;: Send packets no faster than &lt;number&gt; per second
+FIREWALL/IDS EVASION AND SPOOFING:
+  -f; --mtu &lt;val&gt;: fragment packets (optionally w/given MTU)
+  -D &lt;decoy1,decoy2[,ME],...&gt;: Cloak a scan with decoys
+  -S &lt;IP_Address&gt;: Spoof source address
+  -e &lt;iface&gt;: Use specified interface
+  -g/--source-port &lt;portnum&gt;: Use given port number
+  --proxies &lt;url1,[url2],...&gt;: Relay connections through HTTP/SOCKS4 proxies
+  --data &lt;hex string&gt;: Append a custom payload to sent packets
+  --data-string &lt;string&gt;: Append a custom ASCII string to sent packets
+  --data-length &lt;num&gt;: Append random data to sent packets
+  --ip-options &lt;options&gt;: Send packets with specified ip options
+  --ttl &lt;val&gt;: Set IP time-to-live field
+  --spoof-mac &lt;mac address/prefix/vendor name&gt;: Spoof your MAC address
+  --badsum: Send packets with a bogus TCP/UDP/SCTP checksum
+OUTPUT:
+  -oN/-oX/-oS/-oG &lt;file&gt;: Output scan in normal, XML, s|&lt;rIpt kIddi3,
+     and Grepable format, respectively, to the given filename.
+  -oA &lt;basename&gt;: Output in the three major formats at once
+  -v: Increase verbosity level (use -vv or more for greater effect)
+  -d: Increase debugging level (use -dd or more for greater effect)
+  --reason: Display the reason a port is in a particular state
+  --open: Only show open (or possibly open) ports
+  --packet-trace: Show all packets sent and received
+  --iflist: Print host interfaces and routes (for debugging)
+  --append-output: Append to rather than clobber specified output files
+  --resume &lt;filename&gt;: Resume an aborted scan
+  --noninteractive: Disable runtime interactions via keyboard
+  --stylesheet &lt;path/URL&gt;: XSL stylesheet to transform XML output to HTML
+  --webxml: Reference stylesheet from Nmap.Org for more portable XML
+  --no-stylesheet: Prevent associating of XSL stylesheet w/XML output
+MISC:
+  -<span class="tok-num">6</span>: Enable IPv6 scanning
+  -A: Enable OS detection, version detection, script scanning, and traceroute
+  --datadir &lt;dirname&gt;: Specify custom Nmap data file location
+  --send-eth/--send-ip: Send using raw ethernet frames or IP packets
+  --privileged: Assume that the user is fully privileged
+  --unprivileged: Assume the user lacks raw socket privileges
+  -V: Print version number
+  -h: Print this help summary page.
+EXAMPLES:
+  nmap -v -A scanme.nmap.org
+  nmap -v -sn <span class="tok-num">192.168.0.0/16</span> <span class="tok-num">10.0.0.0/8</span>
+  nmap -v -iR <span class="tok-num">10000</span> -Pn -p <span class="tok-num">80</span>
+SEE THE MAN PAGE (<span class="tok-url">https://nmap.org/book/man.html</span>) FOR MORE OPTIONS AND EXAMPLES</code></pre></div></div>
+</article>
+
+<article class="lesson-article"><header class="lesson-heading"><div class="course-kicker">Bölüm 3 / 14</div><h1>Host Keşfi</h1></header><div class="training-markdown"><p>Ağ keşfindeki ilk adımlardan biri, genellikle geniş IP aralıklarını aktif veya ilgi çekici hostlara indirgemektir. Her tekil IP adresinin her portunu taramak yavaş ve genellikle gereksizdir. Elbette bir hostun ilgi çekici olup olmadığı, yapılan taramanın amacına bağlıdır. Ağ yöneticileri belirli bir hizmeti çalıştıran hostlarla ilgilenebilirken, sızma testi uzmanları IP adresine sahip her cihazla ilgilenebilir.</p>
+<p>Host keşfinin ihtiyaçları bu kadar çeşitli olduğu için, Nmap kullanılan teknikleri özelleştirmek için geniş bir seçenek yelpazesi sunar. Örneğin ping taraması, sadece ping aracıyla ilişkilendirilen basit ICMP echo istek paketlerini göndermeyi kapsamaz.</p>
+<p>Tarama yaparken, ping adımı tamamen atlanabilir, ya da TCP SYN/ACK, UDP ve ICMP paketleri kullanılarak ağ meşgul edilebilir. Taramanın amacı, bir IP adresinin gerçekten aktif olduğunu (bir host veya ağ cihazı tarafından kullanıldığını) gösteren yanıtları almak için cevap alabilmektir. Yapılan taramada genellikle, IP adreslerinin küçük bir kısmı aktif olarak tespit edilir. Özellikle <code>10.0.0.0/8</code> gibi özel adres alanları ile yaygın olan bir durumdur. Host keşfi, bu geniş IP adresleri arasından aktif olan makineleri bulabilir.</p>
+<h2 id="baslik-1" tabindex="-1">Host Keşfi Kontrolleri</h2>
+<p>Varsayılan olarak, nmap daha saldırgan bir tarama yapmadan önce (port taramaları, işletim sistemi tespiti, Nmap Scripting Engine veya sürüm tespiti gibi) bir ping taraması gerçekleştirir. Port taraması, sürüm tespiti gibi daha saldırgan taramalar ilk aşamada yapılan ping taramasında hostun aktif olduğu tespit edilirse gerçekleştirilir. Bu durum, her IP adresine karşı kapsamlı bir tarama yapmadan önce hostun aktif olduğunu tespit eder ve  önemli ölçüde zaman ve bant genişliği tasarrufu sağlar. Ancak bu yaklaşım her durum için ideal değildir. Nmap bu davranışı kontrol etmek için <code>-Pn</code>, <code>-sn</code> ve <code>-sL</code> gibi seçenekler sunar.</p>
+<h3 id="baslik-2" tabindex="-1">List Scan (-sL)</h3>
+<p>Liste taraması, hedef hostlara herhangi bir paket göndermeden, belirtilen ağ(lar)daki her host için basitçe bir liste oluşturan host keşfinin bir türüdür. Varsayılan olarak, Nmap yine de hostların adlarını öğrenmek için reverse-DNS çözümlemesi gerçekleştirir. Nmap ayrıca, sonunda toplam IP adresi sayısını da raporlar. Liste taraması, doğru IP adreslerine sahip olduğunuzdan emin olmak için iyi bir gerçeklik kontrolüdür. Eğer tanımadığınız alan adları görüntüleniyorsa, yanlış bir şirketin ağını tarıyor olma ihtimalinizi araştırmak faydalı olabilir.</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code><span class="tok-prompt">root💀hackerbox:~# </span>nmap <span class="tok-flag">-sL</span> stanford.edu/<span class="tok-num">24</span>
+Starting Nmap <span class="tok-num">7.94</span> ( <span class="tok-url">https://nmap.org</span> ) at <span class="tok-num">2024</span>-<span class="tok-num">03</span>-<span class="tok-num">29</span> <span class="tok-num">16</span>:<span class="tok-num">15</span> +<span class="tok-num">03</span>
+Nmap scan report for dc-webinfr-wwwprxy-net.stanford.edu (<span class="tok-num">171.67.215.0</span>)
+Nmap scan report for dcf1-srtr-vl895.SUNet (<span class="tok-num">171.67.215.1</span>)
+Nmap scan report for dc-auth-acctdb-net.stanford.edu (<span class="tok-num">171.67.215.32</span>)
+Nmap scan report for dcf1-srtr-vl812.SUNet (<span class="tok-num">171.67.215.33</span>)
+Nmap scan report for dc-cloud-net.stanford.edu (<span class="tok-num">171.67.215.64</span>)
+Nmap scan report for dcf1-srtr-vl490.SUNet (<span class="tok-num">171.67.215.65</span>)
+&lt;SNIP&gt;
+Nmap scan report for ewi-tshare.stanford.edu (<span class="tok-num">171.67.215.91</span>)
+Nmap scan report for ewi-tshare.stanford.edu (<span class="tok-num">171.67.215.92</span>)
+Nmap scan report for cg-check.stanford.edu (<span class="tok-num">171.67.215.93</span>)
+Nmap scan report for cg-check.stanford.edu (<span class="tok-num">171.67.215.94</span>)
+Nmap scan report for dc-tshare-net.stanford.edu (<span class="tok-num">171.67.215.96</span>)
+Nmap scan report for rcf-srtr-vl750.SUNet (<span class="tok-num">171.67.215.97</span>)
+Nmap scan report for farmshare-hn01.stanford.edu (<span class="tok-num">171.67.215.101</span>)
+Nmap scan report for farmshare-hn02.stanford.edu (<span class="tok-num">171.67.215.102</span>)
+&lt;SNIP&gt;
+Nmap scan report for farmshare-db01.stanford.edu (<span class="tok-num">171.67.215.111</span>)
+Nmap scan report for farmshare-db02.stanford.edu (<span class="tok-num">171.67.215.112</span>)
+&lt;SNIP&gt;
+Nmap scan report for dc-som-find-trust-net.stanford.edu (<span class="tok-num">171.67.215.128</span>)
+Nmap scan report for dcf2-srtr-vl2388.SUNet (<span class="tok-num">171.67.215.129</span>)
+Nmap scan report for gene.stanford.edu (<span class="tok-num">171.67.215.131</span>)
+Nmap scan report for maeby.stanford.edu (<span class="tok-num">171.67.215.133</span>)
+Nmap scan report for mulberry.stanford.edu (<span class="tok-num">171.67.215.134</span>)
+Nmap scan report for fig.stanford.edu (<span class="tok-num">171.67.215.135</span>)
+Nmap scan report for maeby2.stanford.edu (<span class="tok-num">171.67.215.136</span>)
+Nmap scan report for dc-small-net.stanford.edu (<span class="tok-num">171.67.215.144</span>)
+Nmap scan report for dc-as-ra-uat-ra-db-uat-net.stanford.edu (<span class="tok-num">171.67.215.160</span>)
+Nmap scan report for dcf3-srtr-vl250.SUNet (<span class="tok-num">171.67.215.161</span>)
+Nmap scan report for dc-small-net.stanford.edu (<span class="tok-num">171.67.215.176</span>)
+Nmap scan report for woa-small-net.stanford.edu (<span class="tok-num">171.67.215.184</span>)
+Nmap scan report for lab-srtr-vl2313.SUNet (<span class="tok-num">171.67.215.185</span>)
+&lt;SNIP&gt;
+Nmap scan report for woa-lb-woz-lb-ext-<span class="tok-num">2</span>-net.stanford.edu (<span class="tok-num">171.67.215.192</span>)
+Nmap scan report for woa-srtr-vl602.SUNet (<span class="tok-num">171.67.215.193</span>)
+Nmap scan report for doz-lb.SUNet (<span class="tok-num">171.67.215.194</span>)
+Nmap scan report for doza-lb.SUNet (<span class="tok-num">171.67.215.195</span>)
+Nmap scan report for dozb-lb.SUNet (<span class="tok-num">171.67.215.196</span>)
+Nmap scan report for ldap-dev-lb.stanford.edu (<span class="tok-num">171.67.215.197</span>)
+Nmap scan report for ldap-test-lb.stanford.edu (<span class="tok-num">171.67.215.198</span>)
+Nmap scan report for stanford.edu (<span class="tok-num">171.67.215.200</span>)
+rDNS record for <span class="tok-num">171.67.215.200</span>: web.stanford.edu
+Nmap scan report for ms-sts.stanford.edu (<span class="tok-num">171.67.215.201</span>)
+Nmap scan report for ad-nt.stanford.edu (<span class="tok-num">171.67.215.202</span>)
+Nmap scan report for ad-ms.stanford.edu (<span class="tok-num">171.67.215.203</span>)
+Nmap scan report for woz-new-lb.stanford.edu (<span class="tok-num">171.67.215.204</span>)
+Nmap scan report for west-woz-lb-ext2.SUNet (<span class="tok-num">171.67.215.205</span>)
+Nmap scan report for fors-woz-lb-ext2.SUNet (<span class="tok-num">171.67.215.206</span>)
+Nmap scan report for radius-proxy-dev-lb.stanford.edu (<span class="tok-num">171.67.215.207</span>)
+Nmap scan report for radius-proxy-lb.stanford.edu (<span class="tok-num">171.67.215.208</span>)
+Nmap scan report for lemon-uat-lb.stanford.edu (<span class="tok-num">171.67.215.209</span>)
+Nmap scan report for www-uat.stanford.edu (<span class="tok-num">171.67.215.211</span>)
+Nmap scan report for lemon-lb.stanford.edu (<span class="tok-num">171.67.215.212</span>)
+Nmap scan report for SIE-3FJTGK3.stanford.edu (<span class="tok-num">171.67.215.214</span>)
+&lt;SNIP&gt;
+Nmap scan report for Pol-PC04NNL3.stanford.edu (<span class="tok-num">171.67.215.243</span>)
+&lt;SNIP&gt;
+Nmap done: <span class="tok-num">256</span> IP addresses (<span class="tok-num">0</span> hosts up) scanned in <span class="tok-num">1.06</span> seconds</code></pre></div>
+<h3 id="baslik-3" tabindex="-1">Port Taramasını Devre Dışı Bırakma (-sn)</h3>
+<p>Bu seçenek, Nmap'e host keşfinden sonra bir port taraması yapmamasını söyler. Tek başına kullanıldığında, Nmap'e host keşfi yapmasını ve taramaya yanıt veren mevcut hostları yazdırmasını sağlar. Bu tarama sıklıkla "ping taraması" olarak da adlandırılır. Her ne kadar port taraması yapılmıyor olsa da, yine de Nmap Scripting Engine (--script) host betikleri ve traceroute sorgulama (--traceroute) yapılabilir. Ping tarama, liste taramasına benzer ancak bir miktar daha saldırgandır ve genellikle aynı amaçlar için kullanılabilir.</p>
+<p>Sistem yöneticileri bu seçeneği sıklıkla kullanır. Ağdaki mevcut makineleri kolayca saymak veya sunucu erişilebilirliğini izlemek için kullanılabilir.</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code><span class="tok-prompt">root💀hackerbox:~# </span>nmap <span class="tok-flag">-sn</span> stanford.edu/<span class="tok-num">24</span>
+Starting Nmap <span class="tok-num">7.94</span> ( <span class="tok-url">https://nmap.org</span> ) at <span class="tok-num">2024</span>-<span class="tok-num">03</span>-<span class="tok-num">29</span> <span class="tok-num">16</span>:<span class="tok-num">45</span> +<span class="tok-num">03</span>
+Stats: <span class="tok-num">0</span>:<span class="tok-num">00</span>:<span class="tok-num">02</span> elapsed; <span class="tok-num">0</span> hosts completed (<span class="tok-num">0</span> up), <span class="tok-num">256</span> undergoing Ping Scan
+Ping Scan Timing: About <span class="tok-num">5.37</span>% done; ETC: <span class="tok-num">16</span>:<span class="tok-num">46</span> (<span class="tok-num">0</span>:<span class="tok-num">00</span>:<span class="tok-num">53</span> remaining)
+Stats: <span class="tok-num">0</span>:<span class="tok-num">00</span>:<span class="tok-num">04</span> elapsed; <span class="tok-num">0</span> hosts completed (<span class="tok-num">0</span> up), <span class="tok-num">256</span> undergoing Ping Scan
+Ping Scan Timing: About <span class="tok-num">7.81</span>% done; ETC: <span class="tok-num">16</span>:<span class="tok-num">46</span> (<span class="tok-num">0</span>:<span class="tok-num">00</span>:<span class="tok-num">47</span> remaining)
+Stats: <span class="tok-num">0</span>:<span class="tok-num">00</span>:<span class="tok-num">44</span> elapsed; <span class="tok-num">0</span> hosts completed (<span class="tok-num">0</span> up), <span class="tok-num">256</span> undergoing Ping Scan
+Ping Scan Timing: About <span class="tok-num">82.03</span>% done; ETC: <span class="tok-num">16</span>:<span class="tok-num">46</span> (<span class="tok-num">0</span>:<span class="tok-num">00</span>:<span class="tok-num">10</span> remaining)
+Nmap scan report for stanford.edu (<span class="tok-num">171.67.215.200</span>)
+Host is up (<span class="tok-num">0</span>.23s latency).
+rDNS record for <span class="tok-num">171.67.215.200</span>: web.stanford.edu
+Nmap scan report for ms-sts.stanford.edu (<span class="tok-num">171.67.215.201</span>)
+Host is up (<span class="tok-num">0</span>.22s latency).
+Nmap scan report for lemon-uat-lb.stanford.edu (<span class="tok-num">171.67.215.209</span>)
+Host is up (<span class="tok-num">0</span>.22s latency).
+Nmap scan report for www-uat.stanford.edu (<span class="tok-num">171.67.215.211</span>)
+Host is up (<span class="tok-num">0</span>.22s latency).
+Nmap scan report for lemon-lb.stanford.edu (<span class="tok-num">171.67.215.212</span>)
+Host is up (<span class="tok-num">0</span>.22s latency).
+Nmap done: <span class="tok-num">256</span> IP addresses (<span class="tok-num">5</span> hosts up) scanned in <span class="tok-num">54.39</span> seconds</code></pre></div>
+<h3 id="baslik-4" tabindex="-1">Ping'i Devre Dışı Bırakma (-Pn)</h3>
+<p>Normalde, nmap ping tarama aşamasını aktif makineleri belirlemek için kullanır. Varsayılan olarak, Nmap yalnızca keşif sırasında aktif olduğu tespit edilen hostlara daha saldırgan tarama işlemleri, örneğin port taraması, versiyon tespiti veya işletim sistemi tespiti gerçekleştirir. Eğer ping tarama aşamasında host aktif gözükmüyorsa o zaman diğer taramalar gerçekleştirilmez. Ancak bu durum her zaman ihtiyacımızı karşılamayabilir. Çünkü taramak istediğimiz hedefler ping taramasına karşı korumalı olabilir ve biz ping taraması yaptığımızda hedefin aktif olduğunu tespit edemeyebiliriz ancak port taraması yaptığımızda istediğimiz sonuçlara ulaşabiliriz.</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code><span class="tok-prompt">root💀hackerbox:~# </span>nmap <span class="tok-flag">-Pn</span> scanme.nmap.org
+Nmap scan report for scanme.nmap.org (<span class="tok-num">45.33.32.156</span>)
+Host is up (<span class="tok-num">0</span>.24s latency).
+Not shown: <span class="tok-num">996</span> filtered tcp ports (no-response)
+PORT      STATE SERVICE
+<span class="tok-num">22</span>/tcp    open  ssh
+<span class="tok-num">80</span>/tcp    open  http
+<span class="tok-num">9929</span>/tcp  open  nping-echo
+<span class="tok-num">31337</span>/tcp open  Elite
+
+Nmap done: <span class="tok-num">1</span> IP address (<span class="tok-num">1</span> host up) scanned in <span class="tok-num">134.65</span> seconds</code></pre></div>
+<h3 id="baslik-5" tabindex="-1">Subnet Taraması</h3>
+<p>Subnet tarama, ağın belirli bir bölümündeki cihazları hızlı bir şekilde keşfetmek için önemli bir taramadır. Bu işlem, ağ yapılandırmasını analiz etmek ve sisteme bağlı cihazları belirlemek için kullanılır. Nmap ile subnet tarama, ağ yöneticilerine geniş IP aralıklarını kolayca tarayabilme yeteneği sunar.</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code>nmap <span class="tok-num">192.168.1.0/24</span></code></pre></div>
+<p>Bu komut, <code>192.168.1.0</code> ile başlayan ve <code>192.168.1.255</code>'e kadar olan tüm IP adreslerini içeren bir subneti tarar. <code>/24</code> notasyonu, subnet maskesinin <code>255.255.255.0</code> olduğunu ve dolayısıyla son oktetin (IP adresinin son bölümü) tarama için kullanılabilir olduğunu belirtir. Bu tarama yöntemi, özellikle aynı ağ segmentinde yer alan ve potansiyel olarak erişilebilir olan tüm cihazları keşfetmek istediğinizde kullanışlıdır.</p></div>
+</article>
+
+<article class="lesson-article"><header class="lesson-heading"><div class="course-kicker">Bölüm 4 / 14</div><h1>Port Tarama</h1></header><div class="training-markdown"><p>Port tarama, ağ güvenliği ve yönetiminde temel bir araçtır. Nmap, yıllar içinde çok sayıda işlevsellik kazansa da, temel olarak bir port tarayıcısı olarak başlamıştır.</p>
+<h2 id="baslik-1" tabindex="-1">Port Nedir?</h2>
+<p>Port, veri iletişimi için harici cihazlarla bağlantı kurmayı sağlayan bir arayüz veya noktadır. Bu, USB, HDMI veya Ethernet gibi fiziksel bağlantı noktaları veya yazılımlar tarafından kullanılan sanal portlar olabilir. Örneğin, web tarayıcılarımız varsayılan olarak HTTP sitelerin barındırıldığı makinelerin TCP port 80'ine bağlanır. HTTPS protokolü ile bağlanırsanız, tarayıcılar varsayılan olarak port 443'e bağlanır.</p>
+<h2 id="baslik-2" tabindex="-1">Sık Kullanılan Portlar</h2>
+<h3 id="baslik-3" tabindex="-1">Popüler TCP Portlar</h3>
+<div class="markdown-table" tabindex="0" role="region" aria-label="Ders tablosu"><table><thead><tr><th>Port Numarası</th><th>Servis</th><th>Açıklama</th></tr></thead><tbody><tr><td>80</td><td>HTTP</td><td>Web sunucuları için standart port.</td></tr><tr><td>23</td><td>Telnet</td><td>Şifrelenmemiş uzaktan yönetim protokolü. Güvenli olmayan ve kullanımı azalan bir hizmet.</td></tr><tr><td>443</td><td>HTTPS</td><td>SSL ile şifrelenmiş web sunucuları için standart port.</td></tr><tr><td>21</td><td>FTP</td><td>Dosya aktarım protokolü. Güvenli olmayan ve alternatiflerine göre daha az tercih edilen bir hizmet.</td></tr><tr><td>22</td><td>SSH</td><td>Şifreli uzaktan yönetim protokolü.</td></tr><tr><td>25</td><td>SMTP</td><td>E-posta iletim protokolü. Güvenli olmayan.</td></tr><tr><td>3389</td><td>ms-term-server</td><td>Microsoft Terminal Hizmetleri için kullanılır.</td></tr><tr><td>110</td><td>POP3</td><td>E-posta alma protokolü. Güvenli olmayan.</td></tr><tr><td>445</td><td>Microsoft-DS</td><td>Microsoft Windows ağlarındaki SMB iletişimi için kullanılır.</td></tr><tr><td>139</td><td>NetBIOS-SSN</td><td>Microsoft Windows ağ hizmetleri için kullanılır.</td></tr><tr><td>143</td><td>IMAP</td><td>E-posta alma protokolü. Güvenli olmayan.</td></tr><tr><td>53</td><td>Domain</td><td>Domain Name System (DNS).</td></tr><tr><td>135</td><td>MSRPC</td><td>Microsoft Windows ağ hizmetleri için kullanılır.</td></tr><tr><td>3306</td><td>MySQL</td><td>MySQL veritabanı sunucuları için.</td></tr><tr><td>8080</td><td>HTTP-Proxy</td><td>Alternatif web sunucuları ve HTTP proxy servisleri için kullanılır.</td></tr><tr><td>1723</td><td>PPTP</td><td>VPN kurulumları için kullanılır.</td></tr><tr><td>111</td><td>RPCBind</td><td>SunRPC program numaralarını ilgili TCP veya UDP port numaralarına eşler.</td></tr><tr><td>995</td><td>POP3S</td><td>POP3 protokolüne SSL eklenerek güvenlik sağlanmış hali.</td></tr><tr><td>993</td><td>IMAPS</td><td>IMAP protokolüne SSL eklenerek güvenlik sağlanmış hali.</td></tr><tr><td>5900</td><td>VNC</td><td>Grafik masaüstü paylaşım sistemi. Güvenli olmayan.</td></tr></tbody></table></div>
+<h3 id="baslik-4" tabindex="-1">Popüler UDP Portlar</h3>
+<div class="markdown-table" tabindex="0" role="region" aria-label="Ders tablosu"><table><thead><tr><th>Port Numarası</th><th>Servis</th><th>Açıklama</th></tr></thead><tbody><tr><td>631</td><td>IPP</td><td>Internet Printing Protocol.</td></tr><tr><td>161</td><td>SNMP</td><td>Basit Ağ Yönetim Protokolü.</td></tr><tr><td>137</td><td>NETBIOS-NS</td><td>Windows ağ hizmetleri için.</td></tr><tr><td>123</td><td>NTP</td><td>Ağ Zaman Protokolü.</td></tr><tr><td>138</td><td>NETBIOS-DGM</td><td>Windows ağ hizmetleri için.</td></tr><tr><td>1434</td><td>MS-SQL-DS</td><td>Microsoft SQL Server.</td></tr><tr><td>445</td><td>Microsoft-DS</td><td>Windows ağ hizmetleri için.</td></tr><tr><td>135</td><td>MSRPC</td><td>Microsoft Windows ağ hizmetleri için.</td></tr><tr><td>67</td><td>DHCPS</td><td>Dinamik Ana Bilgisayar Yapılandırma Protokolü Sunucusu.</td></tr><tr><td>53</td><td>Domain</td><td>Domain Name System (DNS) sunucusu.</td></tr><tr><td>139</td><td>NETBIOS-SSN</td><td>Windows ağ hizmetleri için.</td></tr><tr><td>500</td><td>ISAKMP</td><td>IPsec VPN'leri kurmak için kullanılır.</td></tr><tr><td>68</td><td>DHCPC</td><td>DHCP istemci portu.</td></tr><tr><td>520</td><td>Route</td><td>Yönlendirme Bilgi Protokolü (RIP).</td></tr><tr><td>1900</td><td>UPNP</td><td>Evrensel Tak ve Çalıştır cihazlarının keşfi için kullanılır.</td></tr><tr><td>4500</td><td>nat-t-ike</td><td>IPsec bağlantıları başlatılırken Ağ Adresi Çevirisi geçişini müzakere etmek için kullanılır.</td></tr><tr><td>514</td><td>Syslog</td><td>UNIX log servisi.</td></tr><tr><td>49152</td><td>Varies</td><td>Dinamik/özel portlar için IANA tarafından belirlenmiş başlangıç noktası.</td></tr><tr><td>162</td><td>SNMPTrap</td><td>SNMP tuzak portu. SNMP ajanı tipik olarak 161'i, bir SNMP yöneticisi tipik olarak 162'yi kullanır.</td></tr><tr><td>69</td><td>TFTP</td><td>Basitleştirilmiş Dosya Transfer Protokolü.</td></tr></tbody></table></div>
+<h2 id="baslik-5" tabindex="-1">Port Durumları</h2>
+<p>Nmap, portları altı farklı duruma ayırır.</p>
+<h3 id="baslik-6" tabindex="-1">Açık (Open)</h3>
+<p>Bir uygulama, bu port üzerinden aktif bir şekilde TCP bağlantıları veya UDP paketleri kabul ediyor. Port taramasının temel amacı genellikle açık portları bulmaktır. Her açık port, bir saldırı noktası olarak görülebilir.</p>
+<h3 id="baslik-7" tabindex="-1">Kapalı (Closed)</h3>
+<p>Bu durumdaki bir port erişilebilirdir (Nmap paketlerini alır ve yanıt verir), ancak üzerinde herhangi bir uygulama dinlemiyor. Kapalı portlar, bir makinenin çevrimiçi olduğunu ve bir IP adresi kullandığını göstermede yardımcı olabilir. Kapalı portlar erişilebilir olduğundan, ileride açılma ihtimaline karşın daha sonra tekrar taranabilirler.</p>
+<h3 id="baslik-8" tabindex="-1">Filtrelenmiş (Filtered)</h3>
+<p>Nmap, paket filtrelemesi nedeniyle gönderilen paketlerin porta ulaşamaması sebebiyle portun açık olup olmadığını belirleyemez. Filtreleme, özel bir güvenlik duvarı cihazı, router kuralları veya ana bilgisayar tabanlı güvenlik duvarı yazılımından kaynaklanabilir.</p>
+<h3 id="baslik-9" tabindex="-1">Filtrelenmemiş (Unfiltered)</h3>
+<p>Filtrelenmemiş durum, bir portun erişilebilir olduğu ancak Nmap'in açık mı yoksa kapalı mı olduğunu belirleyemediği anlamına gelir. Sadece ACK taraması ile bu durumdaki portlar sınıflandırılır. Filtrelenmemiş portların, SYN taraması veya FIN taraması gibi diğer tarama türleriyle taranması, portun açık olup olmadığını çözümlemeye yardımcı olabilir.</p>
+<h3 id="baslik-10" tabindex="-1">Açık|Filtrelenmiş (Open|Filtered)</h3>
+<p>Nmap, bir portun açık mı yoksa filtrelenmiş mi olduğunu belirleyemediğinde portları bu duruma yerleştirir. Bu, açık portların yanıt vermediği tarama türlerinde meydana gelir. Dolayısıyla Nmap, portun açık mı yoksa filtrelenmiş mi olduğundan emin olamaz.</p>
+<h3 id="baslik-11" tabindex="-1">Kapalı|Filtrelenmiş (Closed|Filtered)</h3>
+<p>Nmap, bir portun kapalı mı yoksa filtrelenmiş mi olduğunu belirleyemediğinde bu durumu kullanır.</p>
+<h2 id="baslik-12" tabindex="-1">Nmap ile Port Taraması</h2>
+<p>Basit bir port taraması için, hedef sisteme karşı kullanılabilecek en temel Nmap komutu şudur:</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code>nmap &lt;target&gt;</code></pre></div>
+<p>Bu komut, hedef makinede, en sık kullanılan 1.000 TCP portunu tarar ve her bir portu açık, kapalı, filtrelenmiş, filtrelenmemiş, açık|filtrelenmiş veya kapalı|filtrelenmiş olarak sınıflandırır.</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code><span class="tok-prompt">root💀hackerbox:~# </span>nmap scanme.nmap.org
+Starting Nmap <span class="tok-num">7.94</span> ( <span class="tok-url">https://nmap.org</span> ) at <span class="tok-num">2024</span>-<span class="tok-num">03</span>-<span class="tok-num">30</span> <span class="tok-num">12</span>:<span class="tok-num">39</span> +<span class="tok-num">03</span>
+Nmap scan report for scanme.nmap.org (<span class="tok-num">45.33.32.156</span>)
+Host is up (<span class="tok-num">0</span>.24s latency).
+Not shown: <span class="tok-num">996</span> filtered tcp ports (no-response)
+PORT      STATE SERVICE
+<span class="tok-num">22</span>/tcp    open  ssh
+<span class="tok-num">80</span>/tcp    open  http
+<span class="tok-num">9929</span>/tcp  open  nping-echo
+<span class="tok-num">31337</span>/tcp open  Elite
+
+Nmap done: <span class="tok-num">1</span> IP address (<span class="tok-num">1</span> host up) scanned in <span class="tok-num">132.85</span> seconds</code></pre></div>
+<h3 id="baslik-13" tabindex="-1">Hızlı Tarama</h3>
+<p>Hızlı tarama, ağ güvenliğini çabucak denetlemenin ve ağdaki cihazlar hakkında hızlı bir genel bakış elde etmenin iyi bir yoludur. Bu süreci optimize etmek için Nmap, -F ve --top-ports gibi parametreleri sunar.</p>
+<h4 id="baslik-14" tabindex="-1"><code>-F</code> Parametresi</h4>
+<p>-F parametresi, Nmap'in hızlı tarama modunu etkinleştirir. Bu, sadece en sık kullanılan portları tarama işlemine dahil ederek, genel tarama süresini önemli ölçüde azaltır. Bu mod, geniş ağlarda veya bir ilk değerlendirme sırasında zamanı en verimli şekilde kullanmak isteyenler için idealdir.</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code>nmap <span class="tok-flag">-F</span> <span class="tok-num">192.168.1.1</span></code></pre></div>
+<p>Bu komut, 192.168.1.1 IP adresindeki en yaygın portları tarayarak, hızlı ve yüzeysel bir ağ analizi sağlar.</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code><span class="tok-prompt">root💀hackerbox:~# </span>nmap <span class="tok-flag">-F</span> scanme.nmap.org
+Starting Nmap <span class="tok-num">7.94</span> ( <span class="tok-url">https://nmap.org</span> ) at <span class="tok-num">2024</span>-<span class="tok-num">03</span>-<span class="tok-num">30</span> <span class="tok-num">13</span>:<span class="tok-num">08</span> +<span class="tok-num">03</span>
+Nmap scan report for scanme.nmap.org (<span class="tok-num">45.33.32.156</span>)
+Host is up (<span class="tok-num">0</span>.24s latency).
+Not shown: <span class="tok-num">98</span> filtered tcp ports (no-response)
+PORT   STATE SERVICE
+<span class="tok-num">22</span>/tcp open  ssh
+<span class="tok-num">80</span>/tcp open  http
+
+Nmap done: <span class="tok-num">1</span> IP address (<span class="tok-num">1</span> host up) scanned in <span class="tok-num">20.42</span> seconds</code></pre></div>
+<h4 id="baslik-15" tabindex="-1"><code>--top-ports</code> Parametresi:</h4>
+<p>--top-ports parametresi, belirtilen sayıda en çok kullanılan portu taramak için kullanılır. Bu seçenek, özellikle belirli bir hedefe yönelik daha odaklanmış bir tarama yapmak istediğinizde kullanışlıdır.</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code>nmap <span class="tok-flag">--top-ports</span> <span class="tok-num">10</span> <span class="tok-num">192.168.1.1</span></code></pre></div>
+<p>Bu komut, 192.168.1.1 IP adresindeki en çok kullanılan ilk 10 portu tarar. Bu, potansiyel güvenlik açıklarını hızla tespit etmek ve ağın kritik noktalarını değerlendirmek için etkili bir yöntemdir.</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code><span class="tok-prompt">root💀hackerbox:~# </span>nmap <span class="tok-flag">--top-ports</span> <span class="tok-num">10</span> scanme.nmap.org
+Nmap scan report for scanme.nmap.org (<span class="tok-num">45.33.32.156</span>)
+Host is up (<span class="tok-num">0</span>.24s latency).
+
+PORT     STATE    SERVICE
+<span class="tok-num">21</span>/tcp   filtered ftp
+<span class="tok-num">22</span>/tcp   open     ssh
+<span class="tok-num">23</span>/tcp   filtered telnet
+<span class="tok-num">25</span>/tcp   filtered smtp
+<span class="tok-num">80</span>/tcp   open     http
+<span class="tok-num">110</span>/tcp  filtered pop3
+<span class="tok-num">139</span>/tcp  filtered netbios-ssn
+<span class="tok-num">443</span>/tcp  filtered https
+<span class="tok-num">445</span>/tcp  filtered microsoft-ds
+<span class="tok-num">3389</span>/tcp filtered ms-wbt-server
+
+Nmap done: <span class="tok-num">1</span> IP address (<span class="tok-num">1</span> host up) scanned in <span class="tok-num">5.42</span> seconds</code></pre></div>
+<h3 id="baslik-16" tabindex="-1">Spesifik Port Taraması</h3>
+<p>Ağ taramasında belirli portları tarama ihtiyacımız olabilir. Nmap, <code>-p</code> parametresi kullanılarak spesifik portların veya port aralıklarının taranmasını sağlar.</p>
+<h4 id="baslik-17" tabindex="-1">Tek Port Taraması</h4>
+<p>Tek bir portu taramak için, <code>-p</code> parametresinden sonra ilgili port numarasını belirtin.</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code>nmap <span class="tok-flag">-p</span> <span class="tok-num">80</span> <span class="tok-num">192.168.1.1</span></code></pre></div>
+<p>Bu komut, 192.168.1.1 adresindeki 80 numaralı portu (genellikle HTTP için kullanılır) tarar.</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code><span class="tok-prompt">root💀hackerbox:~# </span>nmap <span class="tok-flag">-p</span> <span class="tok-num">80</span> scanme.nmap.org
+Starting Nmap <span class="tok-num">7.94</span> ( <span class="tok-url">https://nmap.org</span> ) at <span class="tok-num">2024</span>-<span class="tok-num">03</span>-<span class="tok-num">30</span> <span class="tok-num">13</span>:<span class="tok-num">14</span> +<span class="tok-num">03</span>
+Nmap scan report for scanme.nmap.org (<span class="tok-num">45.33.32.156</span>)
+Host is up (<span class="tok-num">0</span>.24s latency).
+
+PORT   STATE SERVICE
+<span class="tok-num">80</span>/tcp open  http
+
+Nmap done: <span class="tok-num">1</span> IP address (<span class="tok-num">1</span> host up) scanned in <span class="tok-num">0.59</span> seconds</code></pre></div>
+<h4 id="baslik-18" tabindex="-1">Birden Çok Port Taraması</h4>
+<p>Birden çok spesifik portu taramak istiyorsanız, port numaralarını virgülle ayırarak <code>-p</code> parametresi ile belirtebilirsiniz.</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code>nmap <span class="tok-flag">-p</span> <span class="tok-num">22</span>,<span class="tok-num">80</span>,<span class="tok-num">443</span> <span class="tok-num">192.168.1.1</span></code></pre></div>
+<p>Bu komut, 192.168.1.1 adresindeki 22 (SSH), 80 (HTTP) ve 443 (HTTPS) numaralı portları tarar.</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code><span class="tok-prompt">root💀hackerbox:~# </span>nmap <span class="tok-flag">-p</span> <span class="tok-num">22</span>,<span class="tok-num">80</span>,<span class="tok-num">443</span> scanme.nmap.org
+Nmap scan report for scanme.nmap.org (<span class="tok-num">45.33.32.156</span>)
+Host is up (<span class="tok-num">0</span>.24s latency).
+
+PORT    STATE    SERVICE
+<span class="tok-num">22</span>/tcp  open     ssh
+<span class="tok-num">80</span>/tcp  open     http
+<span class="tok-num">443</span>/tcp filtered https
+
+Nmap done: <span class="tok-num">1</span> IP address (<span class="tok-num">1</span> host up) scanned in <span class="tok-num">3.04</span> seconds</code></pre></div>
+<h4 id="baslik-19" tabindex="-1">Port Aralığı Taraması</h4>
+<p>Belirli bir port aralığını taramak için, <code>-p</code> parametresi ardından başlangıç ve bitiş port numaralarını belirtin.</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code>nmap <span class="tok-flag">-p</span> <span class="tok-num">1000</span>-<span class="tok-num">2000</span> <span class="tok-num">192.168.1.1</span></code></pre></div>
+<p>Bu komut, 192.168.1.1 adresindeki 1000'den 2000'e kadar olan port aralığını tarar.</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code><span class="tok-prompt">root💀hackerbox:~# </span>nmap <span class="tok-flag">-p</span> <span class="tok-num">1000</span>-<span class="tok-num">2000</span> scanme.nmap.org
+Starting Nmap <span class="tok-num">7.94</span> ( <span class="tok-url">https://nmap.org</span> ) at <span class="tok-num">2024</span>-<span class="tok-num">03</span>-<span class="tok-num">30</span> <span class="tok-num">13</span>:<span class="tok-num">23</span> +<span class="tok-num">03</span>
+Nmap scan report for scanme.nmap.org (<span class="tok-num">45.33.32.156</span>)
+Host is up (<span class="tok-num">0</span>.24s latency).
+All <span class="tok-num">1001</span> scanned ports on scanme.nmap.org (<span class="tok-num">45.33.32.156</span>) are in ignored states.
+Not shown: <span class="tok-num">1001</span> filtered tcp ports (no-response)
+
+Nmap done: <span class="tok-num">1</span> IP address (<span class="tok-num">1</span> host up) scanned in <span class="tok-num">114.02</span> seconds</code></pre></div>
+<h4 id="baslik-20" tabindex="-1">Tüm Portların Taranması</h4>
+<p>Sistemin tüm portlarını taramak için, -p- parametresini kullanabilirsiniz. Bu, 1'den 65535'e kadar olan tüm portları tarar. Ancak bu tarama uzun sürebilir.</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code>nmap <span class="tok-flag">-p-</span> <span class="tok-num">192.168.1.1</span></code></pre></div>
+<p>Bu komut, 192.168.1.1 adresindeki tüm portları tarayarak, hangi servislerin ve portların açık olduğunu detaylı bir şekilde gösterir.</p>
+<h3 id="baslik-21" tabindex="-1">Agresif Tarama</h3>
+<p>Agresif tarama, ağdaki cihazlar hakkında kapsamlı bilgi toplamak için kullanılan bir yöntemdir. Bu tarama modu, Nmap'in <code>-A</code> parametresi ile etkinleştirilir ve işletim sistemi tespiti, servis/versiyon tespiti, script taraması ve traceroute işlemlerini içerir.</p>
+<h4 id="baslik-22" tabindex="-1"><code>-A</code> Parametresi ve Kullanımı</h4>
+<p>-A parametresi, güvenlik uzmanlarının hedef sistemler üzerinde derinlemesine analiz yapmalarını sağlayan kapsamlı bir tarama gerçekleştirir. Bu parametre, genellikle sistemlerin güvenlik açıklarını tespit etmek ve ağ güvenliği durumunu değerlendirmek için kullanılır.</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code>nmap <span class="tok-flag">-A</span> <span class="tok-num">192.168.1.1</span></code></pre></div>
+<p>Bu komut, 192.168.1.1 adresindeki cihaz için işletim sistemi tespiti, servislerin ve versiyonlarının belirlenmesi, Nmap script taraması ve traceroute işlemlerini gerçekleştirir.</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code><span class="tok-prompt">root💀hackerbox:~# </span>nmap <span class="tok-flag">-A</span> scanme.nmap.org
+Starting Nmap <span class="tok-num">7.94</span> ( <span class="tok-url">https://nmap.org</span> ) at <span class="tok-num">2024</span>-<span class="tok-num">03</span>-<span class="tok-num">30</span> <span class="tok-num">13</span>:<span class="tok-num">31</span> +<span class="tok-num">03</span>
+Nmap scan report for scanme.nmap.org (<span class="tok-num">45.33.32.156</span>)
+Host is up (<span class="tok-num">0</span>.24s latency).
+Not shown: <span class="tok-num">996</span> filtered tcp ports (no-response)
+PORT      STATE SERVICE    VERSION
+<span class="tok-num">22</span>/tcp    open  ssh        OpenSSH <span class="tok-num">6.6</span>.1p1 Ubuntu 2ubuntu2.<span class="tok-num">13</span> (Ubuntu Linux; protocol <span class="tok-num">2.0</span>)
+| ssh-hostkey: 
+|   <span class="tok-num">1024</span> ac:<span class="tok-num">00</span>:a0:1a:<span class="tok-num">82</span>:ff:cc:<span class="tok-num">55</span>:<span class="tok-num">99</span>:dc:<span class="tok-num">67</span>:2b:<span class="tok-num">34</span>:<span class="tok-num">97</span>:6b:<span class="tok-num">75</span> (DSA)
+|   <span class="tok-num">2048</span> <span class="tok-num">20</span>:3d:2d:<span class="tok-num">44</span>:<span class="tok-num">62</span>:2a:b0:5a:9d:b5:b3:<span class="tok-num">05</span>:<span class="tok-num">14</span>:c2:a6:b2 (RSA)
+|   <span class="tok-num">256</span> <span class="tok-num">96</span>:<span class="tok-num">02</span>:bb:5e:<span class="tok-num">57</span>:<span class="tok-num">54</span>:1c:4e:<span class="tok-num">45</span>:2f:<span class="tok-num">56</span>:4c:4a:<span class="tok-num">24</span>:b2:<span class="tok-num">57</span> (ECDSA)
+|_  <span class="tok-num">256</span> <span class="tok-num">33</span>:fa:<span class="tok-num">91</span>:0f:e0:e1:7b:1f:6d:<span class="tok-num">05</span>:a2:b0:f1:<span class="tok-num">54</span>:<span class="tok-num">41</span>:<span class="tok-num">56</span> (ED25519)
+<span class="tok-num">80</span>/tcp    open  http       Apache httpd <span class="tok-num">2.4</span>.<span class="tok-num">7</span> ((Ubuntu))
+|_http-server-header: Apache/<span class="tok-num">2.4</span>.<span class="tok-num">7</span> (Ubuntu)
+|_http-title: Go ahead and ScanMe!
+|_http-favicon: Nmap Project
+<span class="tok-num">9929</span>/tcp  open  nping-echo Nping echo
+<span class="tok-num">31337</span>/tcp open  tcpwrapped
+Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
+
+Service detection performed. Please report any incorrect results at <span class="tok-url">https://nmap.org/submit/</span> .
+Nmap done: <span class="tok-num">1</span> IP address (<span class="tok-num">1</span> host up) scanned in <span class="tok-num">129.94</span> seconds</code></pre></div></div>
+</article>
+
+<article class="lesson-article"><header class="lesson-heading"><div class="course-kicker">Bölüm 5 / 14</div><h1>TCP SYN (Stealth) Tarama</h1></header><div class="training-markdown"><p>TCP SYN (Stealth) Scan, ağ güvenliği ve port tarama işlemlerinde sıklıkla başvurulan bir yöntemdir. Bu kısımda, TCP SYN Scan'ın nasıl çalıştığını, ne zaman kullanılması gerektiğini ve örnek kullanımlarını ele alacağız.</p>
+<h2 id="baslik-1" tabindex="-1">TCP SYN Scan Nedir?</h2>
+<p>TCP SYN Scan, hedef sistemdeki açık portları hızlı ve görece düşük profil ile tespit etmek için kullanılan bir tarama yöntemidir. Bu yöntem, TCP bağlantılarının başlatılma aşamasını kullanır fakat bağlantıyı tamamlamaz, bu nedenle "half-open scan" olarak da adlandırılır.</p>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="TCP SYN Scan Nedir?: büyüt"><img decoding="async" class="loading-image is-shown" alt="TCP SYN Scan Nedir?" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/ea047221-bad0-4fe5-81ae-c3de38656e45/image-fd457271f.webp"></button></span></p>
+<h2 id="baslik-2" tabindex="-1"><code>-sS</code> Parametresi</h2>
+<p><code>-sS</code> parametresi, Nmap'e TCP SYN Scan yapmasını söyler. Bu parametre, root veya Administrator hakları ile çalıştırıldığında Nmap tarafından varsayılan olarak kullanılır. Hızlı, göze çarpmayan ve etkili bir tarama yöntemi olması nedeniyle tercih edilir.</p>
+<h2 id="baslik-3" tabindex="-1">Uygulama</h2>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code><span class="tok-prompt">root💀hackerbox:~# </span>nmap <span class="tok-flag">-sS</span> <span class="tok-flag">-p22</span>,<span class="tok-num">113</span>,<span class="tok-num">139</span> scanme.nmap.org
+Starting Nmap <span class="tok-num">7.94</span> ( <span class="tok-url">https://nmap.org</span> ) at <span class="tok-num">2024</span>-<span class="tok-num">03</span>-<span class="tok-num">30</span> <span class="tok-num">14</span>:<span class="tok-num">12</span> +<span class="tok-num">03</span>
+Nmap scan report for scanme.nmap.org (<span class="tok-num">45.33.32.156</span>)
+Host is up (<span class="tok-num">0</span>.25s latency).
+
+PORT    STATE    SERVICE
+<span class="tok-num">22</span>/tcp  open     ssh
+<span class="tok-num">113</span>/tcp filtered ident
+<span class="tok-num">139</span>/tcp filtered netbios-ssn
+
+Nmap done: <span class="tok-num">1</span> IP address (<span class="tok-num">1</span> host up) scanned in <span class="tok-num">3.42</span> seconds</code></pre></div>
+<p>Bu komut, scanme.nmap.org adresindeki 22, 113 ve 139 numaralı portları TCP SYN Scan yöntemiyle tarar. Bu tarama sonucunda her bir portun durumu (açık, kapalı veya filtrelenmiş) belirlenir.</p>
+<ul>
+<li><strong>22/tcp (SSH):</strong> Port açık, hedef sistem bu porta gelen SYN paketlerine SYN/ACK ile yanıt verir. Bu, portun aktif ve dinlemekte olduğunu gösterir.</li>
+<li><strong>139/tcp (netbios-ssn):</strong> Port filtrelenmiş, hedef sistem bu porta gelen SYN paketlere hiçbir yanıt vermez. Bu durum genellikle bir güvenlik duvarı tarafından portun engellendiğini gösterir.</li>
+</ul>
+<h2 id="baslik-4" tabindex="-1">SYN Scan'ın Avantajları</h2>
+<ul>
+<li><strong>Hızlı Tarama:</strong> SYN Scan, ağ üzerinde hızlı taramalar yapmanıza olanak tanır. Binlerce port saniyeler içinde taranabilir.</li>
+<li><strong>Düşük Profil:</strong> Tarama, tam bir TCP bağlantısı kurulmadığı için ağ üzerinde daha az iz bırakır.</li>
+<li><strong>Güvenilir Sonuçlar:</strong> Açık, kapalı ve filtrelenmiş portlar arasında net bir ayrım yapılabilir.</li>
+</ul>
+<h2 id="baslik-5" tabindex="-1">Dikkat Edilmesi Gerekenler</h2>
+<p>SYN Scan, özellikle yüksek güvenlikli ağlarda, IDS (Intrusion Detection Systems) ve güvenlik duvarları tarafından tespit edilebilir. Bu nedenle, izinsiz tarama yapmadan önce hedef ağın politikalarını ve yasal gereklilikleri göz önünde bulundurun.</p>
+<p>TCP SYN (Stealth) Scan, ağ güvenliği uzmanları tarafından sıkça kullanılan güçlü bir yöntemdir. Hızlı, etkili ve göze çarpmayan bir tarama yapmak istediğinizde, -sS parametresi ile nmap bu ihtiyacınızı karşılar.</p></div>
+</article>
+
+<article class="lesson-article"><header class="lesson-heading"><div class="course-kicker">Bölüm 6 / 14</div><h1>TCP Connect Tarama</h1></header><div class="training-markdown"><p>TCP Connect Scan, ağ güvenliği ve port tarama işlemlerinde kullanılan temel yöntemlerden biridir. Özellikle SYN Scan kullanımı mümkün olmadığında, örneğin kullanıcının raw paket ayrıcalıklarına sahip olmadığı durumlarda veya IPv6 ağlarını taramak istendiğinde bu yöntem tercih edilir. Bu kısımda, TCP Connect Scan'ın nasıl çalıştığını, ne zaman kullanılması gerektiğini ve örnek kullanımlarını inceleyeceğiz.</p>
+<h2 id="baslik-1" tabindex="-1">TCP Connect Scan Nedir?</h2>
+<p>TCP Connect Scan, işletim sisteminin alt düzeyde sağladığı bir bağlantı kurma çağrısı (connect system call) kullanarak hedef makine ve portlarla tam bir TCP bağlantısı kurar. Bu yöntem, web tarayıcıları, P2P istemcileri ve diğer birçok ağa bağlı uygulama tarafından kullanılan Berkeley Sockets API'sinin bir parçasıdır. Nmap, bu API üzerinden her bağlantı denemesinin durumu hakkında bilgi alır.</p>
+<h2 id="baslik-2" tabindex="-1">TCP Connect Scan'in İşleyişi</h2>
+<p><strong>1. Bağlantı Kurma:</strong> İlk olarak, Nmap hedef portlara bir SYN paketi gönderir ve karşılık olarak bir SYN/ACK alır. Bu aşama, SYN Scan ile aynıdır.</p>
+<p><strong>2. Bağlantıyı Tamamlama:</strong> SYN Scan'den farklı olarak, Nmap bağlantıyı bir RST paketi ile sonlandırmak yerine, bir ACK paketi ile bağlantıyı tamamlar. Bu, tam bir TCP bağlantısının kurulduğu anlamına gelir.</p>
+<p><strong>3. Bağlantının Sonlandırılması:</strong> Nmap, işletim sisteminden bağlantının başarıyla kurulduğuna dair bilgi aldıktan sonra, hemen bağlantıyı sonlandırır. Genellikle, TCP bağlantıları bir FIN bayrağı ile sonlanırken, Nmap bağlantıyı hemen bir RST paketi ile keser.</p>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="TCP Connect Scan'in İşleyişi: büyüt"><img decoding="async" class="loading-image is-shown" alt="TCP Connect Scan'in İşleyişi" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/ea047221-bad0-4fe5-81ae-c3de38656e45/image-1-2ab9ccbde.webp"></button></span></p>
+<h2 id="baslik-3" tabindex="-1">Uygulama</h2>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code><span class="tok-prompt">root💀hackerbox:~# </span>nmap <span class="tok-flag">-sT</span> scanme.nmap.org
+Starting Nmap <span class="tok-num">7.94</span> ( <span class="tok-url">https://nmap.org</span> ) at <span class="tok-num">2024</span>-<span class="tok-num">03</span>-<span class="tok-num">30</span> <span class="tok-num">14</span>:<span class="tok-num">21</span> +<span class="tok-num">03</span>
+Nmap scan report for scanme.nmap.org (<span class="tok-num">45.33.32.156</span>)
+Host is up (<span class="tok-num">0</span>.24s latency).
+Not shown: <span class="tok-num">996</span> filtered tcp ports (no-response)
+PORT      STATE SERVICE
+<span class="tok-num">22</span>/tcp    open  ssh
+<span class="tok-num">80</span>/tcp    open  http
+<span class="tok-num">9929</span>/tcp  open  nping-echo
+<span class="tok-num">31337</span>/tcp open  Elite
+
+Nmap done: <span class="tok-num">1</span> IP address (<span class="tok-num">1</span> host up) scanned in <span class="tok-num">119.28</span> seconds</code></pre></div>
+<p>Bu komut, scanme.nmap.org adresindeki portları TCP Connect Scan yöntemiyle tarar.</p>
+<h2 id="baslik-4" tabindex="-1">Avantajlar ve Dezavantajlar</h2>
+<p><strong>Avantajlar:</strong> Çalıştırmak için kullanıcı ayrıcalıkları gerektirmez; bu yüzden her ortamda kolayca kullanılabilir. IPv6 desteği sağlar.</p>
+<p><strong>Dezavantajlar:</strong> SYN Scan'e göre daha fazla paket gönderilir ve bu, hedef sistemler tarafından daha kolay loglanabilir.</p>
+<h2 id="baslik-5" tabindex="-1">Dikkat Edilmesi Gerekenler</h2>
+<p>TCP Connect Scan sırasında kurulan tam bağlantılar, hedef sistemlerin loglarına düşebilir ve bu, izinsiz tarama faaliyetlerinin tespit edilmesine yol açabilir. Bu nedenle, tarama yapmadan önce uygun izinlerin alınması önemlidir.</p>
+<p>TCP Connect Scan, SYN Scan kullanımı mümkün olmayan durumlarda tercih edilebilecek etkili bir alternatiftir. Özellikle düşük ayrıcalıklı kullanıcı hesaplarından veya IPv6 ağlarında tarama yapmak istendiğinde ön plana çıkar. Ancak, daha fazla paket gönderimi ve tam bağlantı kurulması sebebiyle, hedef sistemlerde iz bırakma olasılığı daha yüksektir. Bu yüzden, tarama işlemleri yapılırken dikkatli olunmalı ve mümkünse izinler alınmalıdır.</p></div>
+</article>
+
+<article class="lesson-article"><header class="lesson-heading"><div class="course-kicker">Bölüm 7 / 14</div><h1>UDP Tarama</h1></header><div class="training-markdown"><p>Internet üzerindeki birçok popüler servis TCP protokolü üzerinde çalışsa da, UDP protokolü üzerinde çalışan servisler de geniş çapta kullanılmaktadır. DNS, SNMP ve DHCP gibi servisler, UDP üzerinde çalışan en yaygın servislerden bazılarıdır. UDP taraması, genellikle TCP taramasına kıyasla daha yavaştır.</p>
+<h2 id="baslik-1" tabindex="-1">UDP Scan Nasıl Çalışır?</h2>
+<p>UDP taraması, <code>-sU</code> seçeneği ile etkinleştirilir ve aynı taramada hem TCP hem de UDP protokollerini kontrol etmek için SYN taraması gibi bir TCP tarama türü ile birleştirilebilir. UDP taraması, hedeflenen her port için bir UDP paketi göndererek çalışır. Çoğu port için bu boş paket gönderilir ancak daha yaygın portlar için protokole özgü bir payload gönderilir. Yanıtın varlığı veya yokluğuna bağlı olarak, port dört durumda olabilir.</p>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="UDP Scan Nasıl Çalışır?: büyüt"><img decoding="async" class="loading-image is-shown" alt="UDP Scan Nasıl Çalışır?" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/ea047221-bad0-4fe5-81ae-c3de38656e45/image-2-088239909.webp"></button></span></p>
+<h3 id="baslik-2" tabindex="-1">UDP Scan ile İlgili Durumlar</h3>
+<ul>
+<li><strong>Açık:</strong> Hedef porttan herhangi bir UDP yanıtı alındığında.</li>
+<li><strong>Açık|Filtrelenmiş:</strong> Hedef porttan herhangi bir yanıt alınamazsa.</li>
+<li><strong>Kapalı:</strong> ICMP port erişilemez hatası alınırsa (tip 3, kod 3).</li>
+<li><strong>Filtrelenmiş:</strong> Diğer ICMP erişilemez hataları alınırsa (tip 3, kod 1, 2, 9, 10, veya 13).</li>
+</ul>
+<h2 id="baslik-3" tabindex="-1">Uygulama</h2>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code><span class="tok-prompt">root💀hackerbox:~# </span>nmap <span class="tok-flag">-sU</span> scanme.nmap.org
+Starting Nmap <span class="tok-num">7.94</span> ( <span class="tok-url">https://nmap.org</span> ) at <span class="tok-num">2024</span>-<span class="tok-num">03</span>-<span class="tok-num">30</span> <span class="tok-num">14</span>:<span class="tok-num">38</span> +<span class="tok-num">03</span>
+Warning: <span class="tok-num">45.33.32.156</span> giving up on port because retransmission cap hit (<span class="tok-num">2</span>).
+Nmap scan report for scanme.nmap.org (<span class="tok-num">45.33.32.156</span>)
+Host is up (<span class="tok-num">0</span>.27s latency).
+Not shown: <span class="tok-num">823</span> closed udp ports (port-unreach), <span class="tok-num">176</span> open|filtered udp ports (no-response)
+PORT    STATE SERVICE
+<span class="tok-num">123</span>/udp open  ntp
+
+Nmap done: <span class="tok-num">1</span> IP address (<span class="tok-num">1</span> host up) scanned in <span class="tok-num">893.97</span> seconds</code></pre></div>
+<p>Bu komut, scanme.nmap.org adresindeki UDP portlarını taramak için kullanılır.</p>
+<h3 id="baslik-4" tabindex="-1">UDP Tarama ile İlgili Sorunlar</h3>
+<ul>
+<li><strong>Açık|Filtrelenmiş Durumu:</strong> UDP taramasının en büyük zorluklarından biri, açık portların boş isteklere nadiren yanıt vermesidir. Nmap için protokole özgü payloadlar olan portlar daha olası bir yanıt alır, ancak geri kalan portlarda pek iyi çalışmaz.</li>
+<li><strong>Tarama Hızı:</strong> UDP taraması yavaş olabilir. Yukarıda yapmış olduğumuz taramada da görüldüğü üzere tarama, yaklaşık 15 dakika sürmüştür.</li>
+</ul></div>
+</article>
+
+<article class="lesson-article"><header class="lesson-heading"><div class="course-kicker">Bölüm 8 / 14</div><h1>TCP FIN, NULL ve Xmas Tarama</h1></header><div class="training-markdown"><p>TCP protokolü üzerinde çalışan servisler ağ güvenliği ve penetrasyon testleri sırasında sıkça incelenir. Ancak, TCP'nin yanı sıra, belirli bir RFC'deki (RFC 793) boşluktan yararlanarak açık ve kapalı portları tespit etmeyi mümkün kılan özel tarama teknikleri de vardır: TCP FIN, NULL ve Xmas taramaları.</p>
+<h2 id="baslik-1" tabindex="-1">TCP FIN, NULL ve Xmas Taramalarının Temelleri</h2>
+<p>Bu üç tarama yöntemi, TCP RFC'sinde belirtilen bir davranışa dayanır: Eğer hedef port kapalıysa ve gelen segment <strong>RST</strong> içermiyorsa, yanıt olarak bir <strong>RST</strong> paketi gönderilir. Açık portlara yönelik paketlerde ise <strong>SYN</strong>, <strong>RST</strong> veya <strong>ACK</strong> bitleri ayarlanmadığında, bu paketlerin düşürülmesi ve herhangi bir yanıt gönderilmemesi gerektiği belirtilir.</p>
+<h2 id="baslik-2" tabindex="-1">FIN Taraması (-sF)</h2>
+<p>Bu tarama yöntemi, TCP FIN paketlerini hedef sistemlere gönderir. Açık portlar bu paketleri görmezden gelirken, kapalı portlar ICMP port unreachable mesajıyla yanıt verir.</p>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="FIN Taraması (-sF): büyüt"><img decoding="async" class="loading-image is-shown" alt="FIN Taraması (-sF)" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/ea047221-bad0-4fe5-81ae-c3de38656e45/image-3-4ccf5a7b6.webp"></button></span></p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code><span class="tok-prompt">root💀hackerbox:~# </span>nmap <span class="tok-flag">-sF</span> scanme.nmap.org
+Starting Nmap <span class="tok-num">7.94</span> ( <span class="tok-url">https://nmap.org</span> ) at <span class="tok-num">2024</span>-<span class="tok-num">03</span>-<span class="tok-num">30</span> <span class="tok-num">14</span>:<span class="tok-num">58</span> +<span class="tok-num">03</span>
+Nmap scan report for scanme.nmap.org (<span class="tok-num">45.33.32.156</span>)
+Host is up (<span class="tok-num">0</span>.25s latency).
+All <span class="tok-num">1000</span> scanned ports on scanme.nmap.org (<span class="tok-num">45.33.32.156</span>) are in ignored states.
+Not shown: <span class="tok-num">1000</span> open|filtered tcp ports (no-response)
+
+Nmap done: <span class="tok-num">1</span> IP address (<span class="tok-num">1</span> host up) scanned in <span class="tok-num">62.71</span> seconds</code></pre></div>
+<h2 id="baslik-3" tabindex="-1">NULL Taraması (-sN)</h2>
+<p>NULL taraması, TCP başlığında herhangi bir bayrağın ayarlanmadığı paketler gönderir. Açık portlar herhangi bir yanıt vermezken, kapalı olanlar ICMP port unreachable mesajı gönderir.</p>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="NULL Taraması (-sN): büyüt"><img decoding="async" class="loading-image is-shown" alt="NULL Taraması (-sN)" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/ea047221-bad0-4fe5-81ae-c3de38656e45/image-5-5bd187bda.webp"></button></span></p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code><span class="tok-prompt">root💀hackerbox:~# </span>nmap <span class="tok-flag">-sN</span> scanme.nmap.org
+Starting Nmap <span class="tok-num">7.94</span> ( <span class="tok-url">https://nmap.org</span> ) at <span class="tok-num">2024</span>-<span class="tok-num">03</span>-<span class="tok-num">30</span> <span class="tok-num">15</span>:<span class="tok-num">01</span> +<span class="tok-num">03</span>
+Host is up (<span class="tok-num">0</span>.29s latency).
+All <span class="tok-num">1000</span> scanned ports on scanme.nmap.org (<span class="tok-num">45.33.32.156</span>) are in ignored states.
+Not shown: <span class="tok-num">1000</span> open|filtered tcp ports (no-response)
+
+Nmap done: <span class="tok-num">1</span> IP address (<span class="tok-num">1</span> host up) scanned in <span class="tok-num">62.87</span> seconds</code></pre></div>
+<h2 id="baslik-4" tabindex="-1">Xmas Taraması (-sX)</h2>
+<p>Xmas taraması, PSH, FIN ve URG TCP bayraklarının ayarlandığı paketler göndererek çalışır. Kapalı portlar ICMP port unreachable mesajı ile yanıt verir, açık portlardan ise genellikle bir yanıt alınamaz.</p>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="Xmas Taraması (-sX): büyüt"><img decoding="async" class="loading-image is-loading" alt="Xmas Taraması (-sX)" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/ea047221-bad0-4fe5-81ae-c3de38656e45/image-4-dbefd3a10.webp"></button></span></p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code><span class="tok-prompt">root💀hackerbox:~# </span>nmap <span class="tok-flag">-sX</span> scanme.nmap.org
+Starting Nmap <span class="tok-num">7.94</span> ( <span class="tok-url">https://nmap.org</span> ) at <span class="tok-num">2024</span>-<span class="tok-num">03</span>-<span class="tok-num">30</span> <span class="tok-num">15</span>:<span class="tok-num">03</span> +<span class="tok-num">03</span>
+Nmap scan report for scanme.nmap.org (<span class="tok-num">45.33.32.156</span>)
+Host is up (<span class="tok-num">0</span>.25s latency).
+All <span class="tok-num">1000</span> scanned ports on scanme.nmap.org (<span class="tok-num">45.33.32.156</span>) are in ignored states.
+Not shown: <span class="tok-num">1000</span> open|filtered tcp ports (no-response)
+
+Nmap done: <span class="tok-num">1</span> IP address (<span class="tok-num">1</span> host up) scanned in <span class="tok-num">62.97</span> seconds</code></pre></div>
+<h2 id="baslik-5" tabindex="-1">Tarama Yöntemlerinin Kullanımı ve Davranışı</h2>
+<p>Bu tarama yöntemlerinin kullanımı basittir ve davranışları, gönderilen istek paketlerindeki TCP bayrakları dışında, aslında aynıdır. Yanıtlar, aşağıdaki gibi değerlendirilir:</p>
+<ul>
+<li><strong>Açık|Filtrelenmiş:</strong> Herhangi bir yanıt alınamazsa (yeniden iletimlerden sonra bile),</li>
+<li><strong>Kapalı:</strong> TCP RST paketi alınırsa,</li>
+<li><strong>Filtrelenmiş:</strong> ICMP ulaşılamaz hata mesajları alınırsa.</li>
+</ul>
+<h2 id="baslik-6" tabindex="-1">Avantajlar ve Dezavantajlar</h2>
+<p><strong>Avantajlar:</strong> Bu tarama türleri, durum bilgisi olmayan bazı güvenlik duvarlarından ve routerlardan kaçınabilecek şekilde tasarlanmıştır. Ayrıca, SYN taramasından da gizli olduğunu söyleyebiliriz.</p>
+<p><strong>Dezavantajlar:</strong> Tüm sistemler RFC 793'e tam olarak uymaz. Bazı sistemler, port açık olsa dahi, bu tür taramalara RST yanıtları gönderebilir, bu da tüm portların kapalı olarak etiketlenmesine neden olabilir. Bu tarama çoğunlukla Unix tabanlı sistemlerde işe yarar.</p></div>
+</article>
+
+<article class="lesson-article"><header class="lesson-heading"><div class="course-kicker">Bölüm 9 / 14</div><h1>TCP ACK Tarama</h1></header><div class="training-markdown"><p>TCP ACK taraması, daha önce bahsettiğimiz diğer tarama türlerinden farklı olarak, açık portları (veya hatta açık|filtrelenmiş portları) belirlemez. Bunun yerine, bir ağdaki güvenlik duvarı kurallarını haritalamak, bunların durum bilgisine sahip olup olmadığını ve hangi portların filtrelenmiş olduğunu belirlemek için kullanılır.</p>
+<h2 id="baslik-1" tabindex="-1">TCP ACK Taramasının Temelleri</h2>
+<p>ACK taraması, <code>-sA</code> parametresi belirtilerek etkinleştirilir. Gönderilen paket yalnızca ACK bayrağı ayarlanmış şekilde gönderilir. Filtrelenmemiş sistemler tarandığında, açık ve kapalı portlar her ikisi de bir RST paketi döndürecektir. Nmap, bunları filtrelenmemiş olarak etiketler; bu, ACK paketinin ulaştığı, ancak açık veya kapalı olduklarının belirlenemediği anlamına gelir. Yanıt vermeyen portlar veya ICMP hata mesajları gönderenler filtrelenmiş olarak etiketlenir.</p>
+<h2 id="baslik-2" tabindex="-1">ACK Tarama Yanıtları</h2>
+<ul>
+<li><strong>TCP RST Yanıtı:</strong> Filtrelenmemiş,</li>
+<li><strong>Yanıt Alınamaz:</strong> Filtrelenmiş,</li>
+<li><strong>ICMP Ulaşılamaz Hatası:</strong> Filtrelenmiş.</li>
+</ul>
+<h2 id="baslik-3" tabindex="-1">Uygulama</h2>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code><span class="tok-prompt">root💀hackerbox:~# </span>nmap <span class="tok-flag">-sA</span> scanme.nmap.org
+Starting Nmap <span class="tok-num">7.94</span> ( <span class="tok-url">https://nmap.org</span> ) at <span class="tok-num">2024</span>-<span class="tok-num">03</span>-<span class="tok-num">30</span> <span class="tok-num">15</span>:<span class="tok-num">19</span> +<span class="tok-num">03</span>
+Nmap scan report for scanme.nmap.org (<span class="tok-num">45.33.32.156</span>)
+Host is up (<span class="tok-num">0</span>.25s latency).
+All <span class="tok-num">1000</span> scanned ports on scanme.nmap.org (<span class="tok-num">45.33.32.156</span>) are in ignored states.
+Not shown: <span class="tok-num">1000</span> filtered tcp ports (no-response)
+
+Nmap done: <span class="tok-num">1</span> IP address (<span class="tok-num">1</span> host up) scanned in <span class="tok-num">62.85</span> seconds</code></pre></div>
+<p>Bu komut, scanme.nmap.org adresine bir ACK taraması gerçekleştirir.</p></div>
+</article>
+
+<article class="lesson-article"><header class="lesson-heading"><div class="course-kicker">Bölüm 10 / 14</div><h1>TCP Idle Tarama</h1></header><div class="training-markdown"><p>TCP Idle Taraması, port tarama teknikleri arasında benzersiz ve farklı bir yöntemdir. Kendi IP adresinizden tek bir paket bile göndermeden hedefteki portları taramanıza olanak tanır. Bu, "zombi" olarak adlandırılan ve taramanın sonuçlarının onun üzerinden yönlendirildiği bir aracı makine kullanarak yapılır. Bu yöntemle, saldırı tespit sistemleri zombi makineyi saldırgan olarak görecektir.</p>
+<h2 id="baslik-1" tabindex="-1">TCP Idle Taramasının Temelleri</h2>
+<p>Idle Tarama, Antirez tarafından 1998 yılında geliştirilen ve tamamen kör bir port taraması yapılmasını sağlayan zekice bir tekniktir. Bu tarama türü, özellikle hedef ve zombi arasındaki IP tabanlı güven ilişkilerini keşfetmek için kullanılır.</p>
+<h2 id="baslik-2" tabindex="-1">Temel Adımlar</h2>
+<p>Idle Tarama, temelde üç adımdan oluşur ve her port için bu adımlar tekrarlanır:</p>
+<ol>
+<li><strong>Zombi'nin IP ID'sini Sorgulama:</strong> Öncelikle, zombi bilgisayarın IP ID numarasını sorgulayarak başlanır.</li>
+<li><strong>SYN Paketi Gönderme:</strong> Zombi adına hedefteki belirli bir porta bir SYN paketi gönderilir. Bu paketin hedefteki port durumuna göre zombinin IP ID değerinde bir artışa neden olup olmayacağı kontrol edilir.</li>
+<li><strong>IP ID'de Değişiklik Kontrolü:</strong> Zombi'nin IP ID'si tekrar kontrol edilir. Eğer IP ID, ilk adımda kaydedilenden iki artmışsa, bu portun açık olduğu anlamına gelir. Eğer bir artış varsa, port ya kapalıdır ya da filtrelidir.</li>
+</ol>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="Temel Adımlar: büyüt"><img decoding="async" class="loading-image is-shown" alt="Temel Adımlar" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/ea047221-bad0-4fe5-81ae-c3de38656e45/image-6-63432dbbc.webp"></button></span></p>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="Temel Adımlar: büyüt"><img decoding="async" class="loading-image is-shown" alt="Temel Adımlar" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/ea047221-bad0-4fe5-81ae-c3de38656e45/image-7-d05e92378.webp"></button></span></p>
+<h2 id="baslik-3" tabindex="-1">Idle Taraması Nasıl Yapılır?</h2>
+<p>Idle Tarama yapabilmek için, uygun bir zombi bilgisayar seçmek kritik öneme sahiptir. İdeal bir zombi, IP ID değerlerini global olarak art arda şekilde atayan ve mümkün olduğunca az trafik üreten (yani "idle" veya boşta olan) bir sistemdir.</p>
+<h2 id="baslik-4" tabindex="-1">Tarama Yapma</h2>
+<ul>
+<li>Uygun bir zombi bulduktan sonra, <code>-sI</code> parametresi ile Nmap komutunu kullanarak idle taraması başlatılır. Örneğin: <code>nmap -sI zombie-ip target-ip</code></li>
+<li>Bu tarama, IDS sistemlerini yanıltabilir ve zombi makineyi saldırgan olarak gösterebilir, bu nedenle kullanımında dikkatli olunmalıdır.</li>
+<li>Idle Tarama, güvenlik duvarlarını ve IP adresine dayalı filtrelemeleri aşmak için de kullanılabilir.</li>
+</ul>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code>nmap <span class="tok-flag">-sI</span> <span class="tok-num">10.10.10.10</span> <span class="tok-num">10.10.10.192</span></code></pre></div>
+<h2 id="baslik-5" tabindex="-1">Avantajlar ve Dezavantajlar</h2>
+<p><strong>Avantajlar:</strong> Idle Tarama, son derece gizliliğin ön planda olduğu bir tarama yöntemidir ve saldırganın IP adresini gizler. Ayrıca, hedef ve zombi arasındaki IP tabanlı güven ilişkilerini ortaya çıkarmak için de kullanılabilir.</p>
+<p><strong>Dezavantajlar:</strong> Uygun bir zombi bulmak zor olabilir ve tarama süreci, diğer yöntemlere göre daha uzun sürebilir.</p>
+<p>TCP Idle Tarama, gelişmiş port tarama tekniklerinden biridir ve özellikle ağ güvenliği uzmanları tarafından tercih edilir. Bu yöntem, saldırganın anonim kalmasını sağlar ve zombi makineyi kullanarak hedef sistem hakkında değerli bilgiler toplamayı mümkün kılar. Ancak, etik kullanımı önemlidir ve zombi olarak kullanılan sistemlerin sahiplerinden izin alınması tavsiye edilir.</p></div>
+</article>
+
+<article class="lesson-article"><header class="lesson-heading"><div class="course-kicker">Bölüm 11 / 14</div><h1>Zamanlama Şablonları</h1></header><div class="training-markdown"><p>Nmap, ağ taramalarınızı optimize etmek ve farklı ağ koşullarına uyum sağlamak için altı farklı zamanlama şablonu sunar. Bu şablonlar, <code>-T</code> parametresi ile belirtilir ve her biri, tarama hızını ve davranışını büyük ölçüde etkiler. Şablonlar, 0'dan 5'e kadar numaralandırılır veya isimleriyle birlikte kullanılabilir: paranoid (0), sneaky (1), polite (2), normal (3), aggressive (4) ve insane (5).</p>
+<h2 id="baslik-1" tabindex="-1">Zamanlama Şablonları Modları</h2>
+<ul>
+<li><strong>Paranoid (-T0) ve Sneaky (-T1):</strong> Bu modlar, IDS (Saldırı Tespit Sistemleri) algılamasından kaçınmak için tasarlanmıştır. Ağ üzerinde çok düşük bir profil ile hareket ederler ve taramalar arasına uzun gecikmeler eklerler.</li>
+<li><strong>Polite (-T2):</strong> Bu mod, tarama hızını düşürerek bant genişliği ve hedef makine kaynaklarını korur. Daha yavaş bir tarama yaparak ağ üzerindeki etkinizi minimuma indirir.</li>
+<li><strong>Normal (-T3):</strong> Bu, Nmap'in varsayılan modudur ve herhangi bir ekstra seçenek belirtmeden gerçekleştirilen taramalar için kullanılır.</li>
+<li><strong>Aggressive (-T4):</strong> Bu mod, ağınızın hızlı ve güvenilir olduğu varsayımıyla taramaları hızlandırır. Daha hızlı sonuçlar elde etmek için bazı doğruluk ödünleri verebilir.</li>
+<li><strong>Insane (-T5):</strong> Bu, olağanüstü hızlı bir ağa sahip olduğunuzu veya hız uğruna doğruluk oranının düşmesini göze aldığınızı varsayar.</li>
+</ul>
+<h2 id="baslik-2" tabindex="-1">Uygulama</h2>
+<h3 id="baslik-3" tabindex="-1">-T5 INSANE</h3>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code><span class="tok-prompt">root💀hackerbox:~# </span>nmap scanme.nmap.org <span class="tok-flag">-T5</span>
+Starting Nmap <span class="tok-num">7.94</span> ( <span class="tok-url">https://nmap.org</span> ) at <span class="tok-num">2024</span>-<span class="tok-num">03</span>-<span class="tok-num">30</span> <span class="tok-num">16</span>:<span class="tok-num">41</span> +<span class="tok-num">03</span>
+Nmap scan report for scanme.nmap.org (<span class="tok-num">45.33.32.156</span>)
+Host is up (<span class="tok-num">0</span>.24s latency).
+Not shown: <span class="tok-num">997</span> filtered tcp ports (no-response)
+PORT      STATE SERVICE
+<span class="tok-num">80</span>/tcp    open  http
+<span class="tok-num">9929</span>/tcp  open  nping-echo
+<span class="tok-num">31337</span>/tcp open  Elite
+
+Nmap done: <span class="tok-num">1</span> IP address (<span class="tok-num">1</span> host up) scanned in <span class="tok-num">118.60</span> seconds</code></pre></div>
+<h3 id="baslik-4" tabindex="-1">-T3 NORMAL</h3>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code><span class="tok-prompt">root💀hackerbox:~# </span>nmap scanme.nmap.org <span class="tok-flag">-T3</span>
+Nmap scan report for scanme.nmap.org (<span class="tok-num">45.33.32.156</span>)
+Host is up (<span class="tok-num">0</span>.24s latency).
+Not shown: <span class="tok-num">996</span> filtered tcp ports (no-response)
+PORT      STATE SERVICE
+<span class="tok-num">22</span>/tcp    open  ssh
+<span class="tok-num">80</span>/tcp    open  http
+<span class="tok-num">9929</span>/tcp  open  nping-echo
+<span class="tok-num">31337</span>/tcp open  Elite
+
+Nmap done: <span class="tok-num">1</span> IP address (<span class="tok-num">1</span> host up) scanned in <span class="tok-num">151.10</span> seconds</code></pre></div>
+<p>İki tarama arasında görüldüğü üzere hem sonuçlar arasında bir fark vardır hem de süre olarak bir fark bulunmaktadır.</p>
+<h2 id="baslik-5" tabindex="-1">Tavsiyeler</h2>
+<ul>
+<li>Eğer makul hızda ve güvenilir bir geniş bant veya ethernet bağlantınız varsa, -T4 kullanmanız önerilir. Bu, modern ve güvenilir ağlarda tarama yaparken yararlıdır.</li>
+<li>-T5 bazı kullanıcılar için çok agresif olabilir; bu, ağınızın kapasitesine ve tarama sırasında istenen gizlilik derecesine bağlı olarak değişir.</li>
+<li>-T2 kullanıcılar genellikle kendilerini dikkat çekmemek isterler ancak bu modun taramayı önemli ölçüde yavaşlatır.
+-T0 ve -T1 IDS kaçınma için kullanışlı olabilir ancak binlerce makine veya port taraması yaparken olağanüstü derecede uzun sürebilir.</li>
+</ul>
+<p>Zamanlama şablonları, Nmap taramalarınızı farklı ağ koşullarına ve ihtiyaçlarınıza göre uyarlamak için güçlü ve basit bir yöntem sunar. İster gizlilik, ister hız, ister kaynak kullanımı açısından öncelikleriniz olsun, bu şablonlar taramanızı istediğiniz şekilde özelleştirmenize olanak tanır. Ancak, tarama hedefinizin ve ağ ortamınızın özelliklerini dikkate almak her zaman önemlidir.</p></div>
+</article>
+
+<article class="lesson-article"><header class="lesson-heading"><div class="course-kicker">Bölüm 12 / 14</div><h1>Servis Versiyon Tespiti</h1></header><div class="training-markdown"><p>Servis versiyon tespiti, ağ güvenliği ve yönetimi açısından önemlidir. Nmap, bu ihtiyacı karşılamak için güçlü bir servis ve versiyon tespit özelliği sunar. Bu kısımda, Nmap'in servis versiyon tespiti yeteneklerinin nasıl kullanılacağını ve bu bilgilerin neden önemli olduğunu ele alacağız.</p>
+<h2 id="baslik-1" tabindex="-1">Servis Versiyon Tespitinin Önemi</h2>
+<ul>
+<li><strong>Güvenlik Değerlendirmeleri:</strong> Bir ağdaki servislerin ve bunların versiyonlarının bilinmesi, potansiyel zafiyetlerin belirlenmesinde hayati öneme sahiptir. Belli bir versiyona yönelik olarak zafiyetleri ve güncelleme ihtiyaçlarını tespit etmek için bu bilgilere ihtiyaç duyulur.</li>
+<li><strong>Ağ Envanteri:</strong> Ağdaki cihazların hangi servisleri çalıştırdığını ve bu servislerin versiyonlarını bilmek, etkili bir ağ yönetimi ve planlaması için gerekli olabilir.</li>
+<li><strong>Gizli Servisleri Keşfetme:</strong> Standart olmayan portlarda çalıştırılan veya gizlenmeye çalışılan servisleri keşfetmek, güvenlik açıklarını ve ağ üzerindeki gizli faaliyetleri ortaya çıkarabilir. Örneğin 34359 portunda çalışan HTTP sunucusu gibi.</li>
+</ul>
+<h2 id="baslik-2" tabindex="-1">Nmap ile Servis Versiyon Tespiti</h2>
+<p>Nmap'in <code>-sV</code> parametresi, tarama işlemine servis versiyon tespitini ekler. Bu özellik, açık portlara bağlanarak ve servislerle iletişim kurarak çalışır. Sonuç olarak, sadece hangi portların açık olduğunu değil, bu portlarda hangi servislerin çalıştığını ve bu servislerin hangi versiyona sahip olduğunu da belirler.</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code><span class="tok-prompt">root💀hackerbox:~# </span>nmap <span class="tok-flag">-sV</span> scanme.nmap.org
+Starting Nmap <span class="tok-num">7.94</span> ( <span class="tok-url">https://nmap.org</span> ) at <span class="tok-num">2024</span>-<span class="tok-num">03</span>-<span class="tok-num">30</span> <span class="tok-num">16</span>:<span class="tok-num">59</span> +<span class="tok-num">03</span>
+Nmap scan report for scanme.nmap.org (<span class="tok-num">45.33.32.156</span>)
+Host is up (<span class="tok-num">0</span>.24s latency).
+Not shown: <span class="tok-num">996</span> filtered tcp ports (no-response)
+PORT      STATE SERVICE    VERSION
+<span class="tok-num">22</span>/tcp    open  ssh        OpenSSH <span class="tok-num">6.6</span>.1p1 Ubuntu 2ubuntu2.<span class="tok-num">13</span> (Ubuntu Linux; protocol <span class="tok-num">2.0</span>)
+<span class="tok-num">80</span>/tcp    open  http       Apache httpd <span class="tok-num">2.4</span>.<span class="tok-num">7</span> ((Ubuntu))
+<span class="tok-num">9929</span>/tcp  open  nping-echo Nping echo
+<span class="tok-num">31337</span>/tcp open  tcpwrapped
+Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
+
+Service detection performed. Please report any incorrect results at <span class="tok-url">https://nmap.org/submit/</span> .
+Nmap done: <span class="tok-num">1</span> IP address (<span class="tok-num">1</span> host up) scanned in <span class="tok-num">147.76</span> seconds</code></pre></div></div>
+</article>
+
+<article class="lesson-article"><header class="lesson-heading"><div class="course-kicker">Bölüm 13 / 14</div><h1>İşletim Sistemi Tespiti</h1></header><div class="training-markdown"><p>Bu kısımda, Nmap'in işletim sistemi tespit özelliğine, yani <code>-O</code> parametresinin nasıl kullanılacağına odaklanacağız.</p>
+<h2 id="baslik-1" tabindex="-1">İşletim Sistemi Tespiti Neden Önemli?</h2>
+<p>İşletim sistemi tespiti, bir ağdaki cihazların ne tür işletim sistemleri çalıştırdığını belirlemek için kullanılır. Bu bilgi, güvenlik açıklarını tespit etmek, ağ envanteri oluşturmak ve cihazları keşfetmek için önemlidir. Ayrıca, bulunan açıkları sömürmek için gerekli araçların ve tekniklerin belirlenmesinde de yardımcı olabilir.</p>
+<h2 id="baslik-2" tabindex="-1">Nmap ile İşletim Sistemi Tespiti Nasıl Yapılır?</h2>
+<p>Nmap'in işletim sistemi tespit özelliği, <code>-O</code> seçeneği ile etkinleştirilir. Bu özellik, hedef sistemlerin nasıl tepki verdiği üzerine kurulu bir dizi TCP/IP sınama yöntemi kullanır. Bu sınamalar, sistemlerin ağ yığınlarının nasıl davrandığını analiz ederek işletim sistemini tahmin etmeye çalışır.</p>
+<h2 id="baslik-3" tabindex="-1">Uygulama</h2>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code><span class="tok-prompt">root💀hackerbox:~# </span>nmap <span class="tok-flag">-O</span> scanme.nmap.org
+Starting Nmap <span class="tok-num">7.94</span> ( <span class="tok-url">https://nmap.org</span> ) at <span class="tok-num">2024</span>-<span class="tok-num">03</span>-<span class="tok-num">31</span> <span class="tok-num">00</span>:<span class="tok-num">11</span> +<span class="tok-num">03</span>
+Nmap scan report for scanme.nmap.org (<span class="tok-num">45.33.32.156</span>)
+Host is up (<span class="tok-num">0</span>.25s latency).
+Not shown: <span class="tok-num">996</span> filtered tcp ports (no-response)
+PORT      STATE SERVICE
+<span class="tok-num">22</span>/tcp    open  ssh
+<span class="tok-num">80</span>/tcp    open  http
+<span class="tok-num">9929</span>/tcp  open  nping-echo
+<span class="tok-num">31337</span>/tcp open  Elite
+Warning: OSScan results may be unreliable because we could not find at least <span class="tok-num">1</span> open and <span class="tok-num">1</span> closed port
+Device type: general purpose
+Running (JUST GUESSING): Linux <span class="tok-num">3</span>.X (<span class="tok-num">85</span>%)
+OS CPE: cpe:/o:linux:linux_kernel:<span class="tok-num">3.10</span>
+Aggressive OS guesses: Linux <span class="tok-num">3.10</span> (<span class="tok-num">85</span>%)
+No exact OS matches for host (test conditions non-ideal).
+Network Distance: <span class="tok-num">27</span> hops
+
+OS detection performed. Please report any incorrect results at <span class="tok-url">https://nmap.org/submit/</span> .
+Nmap done: <span class="tok-num">1</span> IP address (<span class="tok-num">1</span> host up) scanned in <span class="tok-num">31.97</span> seconds</code></pre></div>
+<h2 id="baslik-4" tabindex="-1">İşletim Sistemi Tespiti İçin İpuçları</h2>
+<ul>
+<li>
+<p><strong>Çoklu Denemeler:</strong> İşletim sistemi tespiti her zaman %100 doğru olmayabilir. Çeşitli ağ koşulları veya hedef sistemdeki özel yapılandırmalar nedeniyle, ilk denemede kesin bir sonuç elde edilemeyebilir. Birden fazla deneme yapmak, doğruluğu artırabilir.</p>
+</li>
+<li>
+<p><strong>Ağ Mesafesi:</strong> Nmap, işletim sistemi tespiti yaparken ağ mesafesini de tahmin edebilir. Bu bilgi, hedef sisteme olan "hop" sayısını verir ve ağ topolojisi hakkında fikir verebilir.</p>
+</li>
+<li>
+<p><strong>Diğer Nmap Özellikleri ile Kombine Etme:</strong> İşletim sistemi tespitini, servis versiyon tespiti (-sV) veya ağ taraması (-sn) gibi diğer Nmap özellikleriyle birleştirmek, daha geniş bir ağ analizi yapmanıza olanak tanır.</p>
+</li>
+<li>
+<p><strong>Sonuçların Doğrulanması:</strong> Elde edilen işletim sistemi tespit sonuçlarını, mümkünse, fiziksel erişim veya diğer yöntemlerle doğrulamak önemlidir. Bu, false-positive veya negatif sonuçları azaltmaya yardımcı olur.</p>
+</li>
+<li>
+<p><strong>Güvenlik ve Etik:</strong> İşletim sistemi tespiti, ağ üzerindeki diğer sistemlere müdahaleyi içerebilir. Bu tür taramalar yapmadan önce, ilgili tüm yasal gereklilikleri ve etik standartları göz önünde bulundurun.</p>
+</li>
+</ul></div>
+</article>
+
+<article class="lesson-article"><header class="lesson-heading"><div class="course-kicker">Bölüm 14 / 14</div><h1>Nmap Scripting Engine</h1></header><div class="training-markdown"><p>Nmap Scripting Engine (NSE), Nmap'in en güçlü özelliklerinden biridir. Kullanıcıların, çeşitli ağ görevlerini otomatikleştirmek için basit scriptler yazmasına ve paylaşmasına olanak tanır. Kullanıcılar, Nmap ile dağıtılan geniş ve çeşitli script setini kullanabilir veya özel ihtiyaçlarını karşılamak için kendi scriptlerini yazabilir.</p>
+<h2 id="baslik-1" tabindex="-1">NSE ile Yapılabilecekler</h2>
+<ul>
+<li>
+<p><strong>Ağ Keşfi:</strong> Nmap'in ana işlevlerinden biridir. Örneğin, hedef domaine göre whois verileri sorgulamak, ARIN, RIPE veya APNIC'e hedef IP'yi sorgulayarak sahipliğini belirlemek, açık portlarda identd sorgulamaları yapmak, SNMP sorguları gerçekleştirmek, NFS/SMB/RPC paylaşımlarını ve servislerini listelemek gibi işlemler yapılabilir.</p>
+</li>
+<li>
+<p><strong>Gelişmiş Versiyon Tespiti:</strong> Bazı servisler, tanınmak için iki bağımsız sorgu gerektirir ki bu, geleneksel Nmap versiyon tespiti ile mümkün değildir. Ancak NSE ile bu tür görevler kolaylıkla gerçekleştirilebilir.</p>
+</li>
+<li>
+<p><strong>Zafiyet Tespiti:</strong> Yeni bir zafiyet keşfedildiğinde, ağlarınızı olası saldırılardan önce hızlı bir şekilde tarayarak zafiyete açık sistemleri belirlemek istersiniz. NSE scriptleri, zafiyet kontrolü yapmak için kullanılabilir.</p>
+</li>
+<li>
+<p><strong>Backdoor Tespiti:</strong> Bazı saldırganlar veya otomatik solucanlar, sonradan yeniden giriş yapabilmek için arka kapılar bırakır. NSE, daha karmaşık solucanları ve arka kapıları güvenilir şekilde tespit etmek için gelişmiş yetenekler sunar.</p>
+</li>
+<li>
+<p><strong>Zafiyet Sömürüsü:</strong> Genel bir scripting dili olarak NSE, zafiyetleri bulmanın yanı sıra sömürmek için de kullanılabilir.</p>
+</li>
+</ul>
+<h2 id="baslik-2" tabindex="-1">Script Kategorileri</h2>
+<h3 id="baslik-3" tabindex="-1">auth</h3>
+<p><strong>Tanım:</strong> Bu kategori, hedef sistemdeki kimlik doğrulama bilgileriyle (veya bunların aşılmasıyla) ilgilenir.</p>
+<p><strong>Örnekler:</strong> x11-access, ftp-anon, oracle-enum-users.</p>
+<p><strong>Kullanım Senaryosu:</strong> Bir sistemde anonim FTP erişiminin olup olmadığını kontrol etmek istediğinizde ftp-anon scriptini kullanabilirsiniz.</p>
+<h3 id="baslik-4" tabindex="-1">broadcast</h3>
+<p><strong>Tanım:</strong> Yerel ağda yayın yaparak komut satırında listelenmeyen ana bilgisayarların keşfini gerçekleştirir.</p>
+<p><strong>Örnekler:</strong> dns-sd, nbns-queries.</p>
+<p><strong>Kullanım Senaryosu:</strong> Yerel ağınızdaki tüm SMB sunucularını keşfetmek için kullanabilirsiniz.</p>
+<h3 id="baslik-5" tabindex="-1">brute</h3>
+<p><strong>Tanım:</strong> Uzak bir sunucunun kimlik doğrulama kimlik bilgilerini tahmin etmek için brute-force saldırıları kullanır.</p>
+<p><strong>Örnekler:</strong> http-brute, oracle-brute, snmp-brute.</p>
+<p><strong>Kullanım Senaryosu:</strong> Bir web uygulamasının zayıf parolalarla korunup korunmadığını test etmek için http-brute scriptini kullanabilirsiniz.</p>
+<h3 id="baslik-6" tabindex="-1">default</h3>
+<p><strong>Tanım:</strong> -sC veya -A seçenekleri kullanıldığında çalıştırılan varsayılan betik setidir.</p>
+<p><strong>Örnekler:</strong> identd-owners, http-auth, ftp-anon.</p>
+<p><strong>Kullanım Senaryosu:</strong> Hedeflerinizdeki servisler hakkında temel bilgileri toplamak için varsayılan scriptleri kullanabilirsiniz.</p>
+<h3 id="baslik-7" tabindex="-1">discovery</h3>
+<p><strong>Tanım:</strong> Ağdaki daha fazla bilgiyi aktif olarak keşfetmeye çalışır.</p>
+<p><strong>Örnekler:</strong> html-title, smb-enum-shares, snmp-sysdescr.</p>
+<p><strong>Kullanım Senaryosu:</strong> Bir web sunucusunun HTML başlığını almak istediğinizde html-title betiğini kullanabilirsiniz.</p>
+<h3 id="baslik-8" tabindex="-1">dos</h3>
+<p><strong>Tanım:</strong> Hizmet reddi (Denial of Service - DoS) testleri yapabilir.</p>
+<p><strong>Örnekler:</strong> http-slowloris.</p>
+<p><strong>Kullanım Senaryosu:</strong> Bir web sunucusunun Slowloris saldırılarına karşı savunmasız olup olmadığını test etmek için kullanabilirsiniz.</p>
+<h3 id="baslik-9" tabindex="-1">exploit</h3>
+<p><strong>Tanım:</strong> Aktif olarak bazı zafiyetleri sömürmeye çalışır.</p>
+<p><strong>Örnekler:</strong> jdwp-exec, http-shellshock.</p>
+<p><strong>Kullanım Senaryosu:</strong> Shellshock zafiyetini test etmek için http-shellshock scriptini kullanabilirsiniz.</p>
+<h3 id="baslik-10" tabindex="-1">external</h3>
+<p><strong>Tanım:</strong> Verileri üçüncü taraf bir veritabanına veya başka bir ağ kaynağına gönderebilir.</p>
+<p><strong>Örnekler:</strong> whois-ip.</p>
+<p><strong>Kullanım Senaryosu:</strong> Hedefinizin IP adresine ilişkin whois bilgilerini almak için whois-ip scriptini kullanabilirsiniz.</p>
+<h3 id="baslik-11" tabindex="-1">fuzzer</h3>
+<p><strong>Tanım:</strong> Sunucu yazılımına beklenmedik veya rastgele veriler göndererek yazılımdaki bulunmamış hataları veya zafiyetleri bulmaya çalışır.</p>
+<p><strong>Örnekler:</strong> dns-fuzz.</p>
+<p><strong>Kullanım Senaryosu:</strong> Bir DNS sunucusunun dayanıklılığını test etmek için dns-fuzz scriptini kullanabilirsiniz.</p>
+<h3 id="baslik-12" tabindex="-1">intrusive</h3>
+<p><strong>Tanım:</strong> Hedef sistemde çökme riski taşıyan, önemli kaynaklar kullanabilecek veya hedefin sistem yöneticileri tarafından kötü niyetli olarak algılanabilecek betiklerdir.</p>
+<p><strong>Örnekler:</strong> http-open-proxy, snmp-brute.</p>
+<p><strong>Kullanım Senaryosu:</strong> Bir ağ üzerindeki açık HTTP proxy'leri tespit etmek için http-open-proxy scriptini kullanabilirsiniz.</p>
+<h3 id="baslik-13" tabindex="-1">malware</h3>
+<p><strong>Tanım:</strong> Hedef platformun malware veya arka kapılar tarafından enfekte edilip edilmediğini test eder.</p>
+<p><strong>Örnekler:</strong> smtp-strangeport, auth-spoof.</p>
+<p><strong>Kullanım Senaryosu:</strong> Bir sistemin enfekte olup olmadığını kontrol etmek için auth-spoof scriptini kullanabilirsiniz.</p>
+<h3 id="baslik-14" tabindex="-1">safe</h3>
+<p><strong>Tanım:</strong> Hizmetleri çökertmek, ağ bant genişliğini veya diğer kaynakları büyük miktarda kullanmak veya güvenlik deliklerinden faydalanmak için tasarlanmamış betikler.</p>
+<p><strong>Örnekler:</strong> ssh-hostkey, html-title.</p>
+<p><strong>Kullanım Senaryosu:</strong> Bir SSH sunucusunun anahtarını almak için ssh-hostkey scriptini kullanabilirsiniz.</p>
+<h3 id="baslik-15" tabindex="-1">version</h3>
+<p><strong>Tanım:</strong> Versiyon tespit özelliğinin bir uzantısı olan özel bir kategoridir ve açıkça seçilemez.</p>
+<p><strong>Örnekler:</strong> skypev2-version, pptp-version.</p>
+<p><strong>Kullanım Senaryosu:</strong> Belirli servislerin versiyonlarını tespit etmek için bu kategori altındaki scriptler otomatik olarak çalıştırılır.</p>
+<h3 id="baslik-16" tabindex="-1">vuln</h3>
+<p><strong>Tanım:</strong> Bilinen zafiyetleri kontrol eder ve sonuçları raporlar.</p>
+<p><strong>Örnekler:</strong> realvnc-auth-bypass, afp-path-vuln.</p>
+<p><strong>Kullanım Senaryosu:</strong> Bir sistemdeki zafiyetleri kontrol etmek için realvnc-auth-bypass scriptini kullanabilirsiniz.</p>
+<h3 id="baslik-17" tabindex="-1">Script Geliştirme</h3>
+<p>NSE scriptleri, Lua programlama dilinde yazılmaktadır. Kullanıcılar, özel ihtiyaçlarını karşılamak için kendi scriptlerini yazabilirler.</p>
+<h2 id="baslik-18" tabindex="-1">Uygulama</h2>
+<p>NSE scriptlerini kullanmak son derece kolaydır. Yaygın scriptleri etkinleştirmek için <code>-sC</code> parametresini belirtmeniz yeterlidir. Ya da <code>--script</code> parametresi ile belirli scriptleri veya script kategorilerini çalıştırmak için özel bir set belirleyebilirsiniz. Bazı scriptleri özelleştirmek için <code>--script-args</code> ve <code>--script-args-file</code> seçenekleri ile argümanlar sağlayabilirsiniz.</p>
+<h3 id="baslik-19" tabindex="-1">Yaygın Scriptleri Tarama</h3>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code><span class="tok-prompt">root💀hackerbox:~# </span>nmap <span class="tok-flag">-sC</span> scanme.nmap.org
+Starting Nmap <span class="tok-num">7.94</span> ( <span class="tok-url">https://nmap.org</span> ) at <span class="tok-num">2024</span>-<span class="tok-num">03</span>-<span class="tok-num">31</span> <span class="tok-num">00</span>:<span class="tok-num">46</span> +<span class="tok-num">03</span>
+Nmap scan report for scanme.nmap.org (<span class="tok-num">45.33.32.156</span>)
+Host is up (<span class="tok-num">0</span>.24s latency).
+Not shown: <span class="tok-num">996</span> filtered tcp ports (no-response)
+PORT      STATE SERVICE
+<span class="tok-num">22</span>/tcp    open  ssh
+| ssh-hostkey: 
+|   <span class="tok-num">1024</span> ac:<span class="tok-num">00</span>:a0:1a:<span class="tok-num">82</span>:ff:cc:<span class="tok-num">55</span>:<span class="tok-num">99</span>:dc:<span class="tok-num">67</span>:2b:<span class="tok-num">34</span>:<span class="tok-num">97</span>:6b:<span class="tok-num">75</span> (DSA)
+|   <span class="tok-num">2048</span> <span class="tok-num">20</span>:3d:2d:<span class="tok-num">44</span>:<span class="tok-num">62</span>:2a:b0:5a:9d:b5:b3:<span class="tok-num">05</span>:<span class="tok-num">14</span>:c2:a6:b2 (RSA)
+|   <span class="tok-num">256</span> <span class="tok-num">96</span>:<span class="tok-num">02</span>:bb:5e:<span class="tok-num">57</span>:<span class="tok-num">54</span>:1c:4e:<span class="tok-num">45</span>:2f:<span class="tok-num">56</span>:4c:4a:<span class="tok-num">24</span>:b2:<span class="tok-num">57</span> (ECDSA)
+|_  <span class="tok-num">256</span> <span class="tok-num">33</span>:fa:<span class="tok-num">91</span>:0f:e0:e1:7b:1f:6d:<span class="tok-num">05</span>:a2:b0:f1:<span class="tok-num">54</span>:<span class="tok-num">41</span>:<span class="tok-num">56</span> (ED25519)
+<span class="tok-num">80</span>/tcp    open  http
+|_http-title: Go ahead and ScanMe!
+|_http-favicon: Nmap Project
+<span class="tok-num">9929</span>/tcp  open  nping-echo
+<span class="tok-num">31337</span>/tcp open  Elite
+
+Nmap done: <span class="tok-num">1</span> IP address (<span class="tok-num">1</span> host up) scanned in <span class="tok-num">133.66</span> seconds</code></pre></div>
+<p>Bu komut, varsayılan setteki scriptleri kullanarak script taraması yapar.</p>
+<h3 id="baslik-20" tabindex="-1">Belirli Script Kategorisiyle Tarama</h3>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code><span class="tok-prompt">root💀hackerbox:~# </span>nmap <span class="tok-flag">--script</span>=vuln scanme.nmap.org
+Starting Nmap <span class="tok-num">7.94</span> ( <span class="tok-url">https://nmap.org</span> ) at <span class="tok-num">2024</span>-<span class="tok-num">03</span>-<span class="tok-num">31</span> <span class="tok-num">00</span>:<span class="tok-num">49</span> +<span class="tok-num">03</span></code></pre></div>
+<p>Bu komut, vuln kategorisindeki scriptleri çalıştırarak hedef adres üzerinde bilinen zafiyetleri tarar.</p></div>
+</article>
+
+    <script src="../assets/app.js"></script>
+</body>
+</html>
