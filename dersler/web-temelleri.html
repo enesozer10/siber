@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Temelleri</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <nav id="menu"></nav>
+
+
+<article class="lesson-article"><header class="lesson-heading"><div class="course-kicker">Bölüm 1 / 4</div><h1>Giriş</h1></header><div class="training-markdown"><h2 id="baslik-1" tabindex="-1">World Wide Web (WWW)</h2>
+<p>World Wide Web, internet üzerinde çalışan ve hiper-metin dokümanları şeklinde organize edilen geniş bir bilgi sistemidir. Hiper-metin, dokümanların birbirine bağlantılar (linkler) aracılığıyla entegre edilmesine olanak tanıyan bir yapıdır. Bu bağlantılar, kullanıcıların bir dokümandan diğerine kolayca ve hızlı bir şekilde geçiş yapmalarını sağlar. Bir web sayfasında karşılaştığınız bir terim ya da konu hakkında daha fazla bilgi almak istediğinizde veya farklı bir sayfaya geçmek istediğinizde ilgili bağlantıya tıklayarak konuyla ilgili başka bir sayfaya yönlendirilirmeniz buna iyi bir örnektir.</p>
+<p>World Wide Web'in icadı, 1989 yılında İngiliz bilim insanı Tim Berners-Lee tarafından gerçekleştirilmiş bir devrimdir. Berners-Lee, o dönemde Avrupa Nükleer Araştırma Merkezi (CERN) bünyesinde çalışmakta olan bir bilgisayar mühendisiydi. İcadın temel amacı, dünya çapındaki bilim insanları arasında otomatik bilgi paylaşımını sağlamak ve böylece deney ve çalışmalarının veri ve sonuçlarını birbirleriyle kolayca paylaşabilmelerine olanak tanımaktı.</p>
+<p>CERN, 100'den fazla ülkeden 1700'den fazla bilim insanının toplandığı uluslararası bir araştırma topluluğudur. Bu bilim insanları, zamanlarının bir kısmını CERN'de, geri kalan zamanlarını ise kendi ülkelerindeki üniversitelerde ve ulusal laboratuvarlarda geçirmekteydiler. Bu nedenle, bilgi alışverişinde bulunabilmek için güvenilir iletişim araçlarına ihtiyaç duyulmaktaydı.</p>
+<p>O dönemde internet ve hiper-metin teknolojileri mevcuttu; ancak, internetin bir dokümanı diğerine bağlamak veya paylaşmak için nasıl kullanılacağı konusunda kimse somut bir adım atmamıştı. Tim Berners-Lee, bilgisayarların birbirlerini anlamasını sağlayacak üç ana teknoloji üzerine odaklandı: <strong>HTML (Hiper Metin İşaretleme Dili)</strong>, <strong>URL (Birleşik Kaynak Yer Belirleyici)</strong> ve <strong>HTTP (Hiper Metin Transfer Protokolü)</strong>. Dolayısıyla, World Wide Web'in icadının arkasındaki temel hedef, mevcut bilgisayar teknolojilerini, veri ağlarını ve hiper-metni, kullanıcı dostu ve etkili bir küresel bilgi sistemi haline getirecek şekilde birleştirmekti.</p>
+<h2 id="baslik-2" tabindex="-1">Internet vs Web</h2>
+<p>Internet ve World Wide Web (Web), sık sık birbiriyle karıştırılan ancak aslında birbirinden farklı kavramlardır. Bu iki terimin farklarını açıklamak, onların nasıl birlikte çalıştığını ve birbirlerini nasıl tamamladıklarını anlamamıza yardımcı olur.</p>
+<p>Internet, dünya çapında milyonlarca bilgisayarın birbirine bağlandığı devasa bir ağdır. 1960'ların sonlarına doğru, ABD Savunma Bakanlığı'nın ARPANET projesi ile başlayan bu ağ, farklı bilgisayar ağlarının birbirine bağlanmasıyla oluşur. Internet, e-posta, dosya transferi, anlık mesajlaşma ve çevrimiçi oyunlar gibi çeşitli hizmetleri ve protokolleri destekler. Dolayısıyla, Internet bir altyapıdır ve bu altyapı üzerinde çalışan bir dizi hizmet ve protokolü içerir.</p>
+<p>Öte yandan, World Wide Web ya da kısaca Web, Internet üzerinde çalışan ve hiper-metin dokümanlarını kullanarak bilgi sunan bir bilgi paylaşım sistemidir. Tim Berners-Lee tarafından 1989 yılında icat edilen Web, kullanıcıların HTML diliyle hazırlanmış web sayfalarına erişimini sağlar. Bu sayfalar, URL'ler aracılığıyla birbirine bağlanır ve HTTP protokolü üzerinden iletilir. Web, kullanıcıların metin, görsel ve video gibi çeşitli medya türlerine erişebilmesini sağlayan zengin ve interaktif bir deneyim sunar.</p>
+<p>Kısacası, Internet, farklı bilgisayarların birbirine bağlandığı geniş kapsamlı bir ağdır ve Web, bu ağ üzerinde çalışan ve kullanıcıların bilgiye erişimini kolaylaştıran bir hizmettir. Web, Internet'in sunduğu birçok hizmetten sadece biridir, ancak günümüzde öylesine yaygın kullanılmaktadır ki, bazen Internet ile eş anlamlı gibi algılanabilir. Ancak teknik olarak, Internet altyapıyı; Web ise bu altyapı üzerinde çalışan uygulamalardan birini temsil eder.</p></div>
+</article>
+<article class="lesson-article"><header class="lesson-heading"><div class="course-kicker">Bölüm 2 / 4</div><h1>İstemci ve Sunucu Modeli</h1></header><div class="training-markdown"><p>İnternet dünyasında, <strong>istemci</strong>(client) ve <strong>sunucu</strong>(server) terimleri sıkça karşımıza çıkar. Bu iki terim, internetin temel bir prensibi olan istemci-sunucu modelini tanımlar. Bu modelde, bir istemci bir sunucudan (web sitelerini barındıran bilgisayar) bilgi veya hizmet talep eder. Sunucu, bu talebi işler ve gerekli yanıtı istemciye geri gönderir. Bu etkileşim, web'in temelini oluşturur.</p>
+<p>İstemci-sunucu modeli, merkezi bir sistemle tüm verilerin tek bir yerde toplanması nedeniyle maliyet açısından büyük bir avantaj sağlar ve kaynaklar yalnızca gerektiğinde kullanılır.</p>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="Ders görseli: büyüt"><img decoding="async" class="loading-image is-shown" alt="Ders görseli" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/eab4bd3d-cb57-49a6-886a-b6356ec4047c/client-server-model-02a1198f4.webp"></button></span></p>
+<p>Web siteleri, internet üzerinde bulunan sunucularda barındırılır. Bu sunucuların ev veya iş için kullandığımız bilgisayarlardan tek farkı, 7/24 çalışabilmek için özel tasarlanmış olmasıdır. İnternete bağlı herhangi bir bilgisayar ile de internet üzerinde web sayfası yayınlayabiliriz.</p>
+<p>İstemciler ise, web sitelerini görüntüleyebilen ve sunucularla etkileşimde bulunabilen cihazlardır. Genellikle kişisel bilgisayarlar, akıllı telefonlar, tabletler gibi internete bağlanabilen her türlü cihazı kapsar. İstemciler, web tarayıcıları (örneğin, Google Chrome, Mozilla Firefox, Safari) aracılığıyla kullanıcıların web sayfalarıyla etkileşime girmesini sağlar.</p>
+<p>Bir web sitesini görüntülemek istediğinizde istemci, sunucuya bir istek gönderir. Bu istekle, web sayfasının bir kopyası sunucudan indirilir ve içeriği web tarayıcınızda görüntülenir.</p></div>
+</article>
+<article class="lesson-article"><header class="lesson-heading"><div class="course-kicker">Bölüm 3 / 4</div><h1>Domain Name System</h1></header><div class="training-markdown"><p><strong>Alan Adı Sistemi (DNS)</strong>, kullanıcıları World Wide Web'deki web sitelerine, hizmetlere ve kaynaklara bağlamada temel bir rol oynayan İnternet altyapısının kritik bir bileşenidir. Esasen internetin "telefon rehberi "dir ve kullanıcı dostu alan adlarını (<a href="http://www.example.com" target="_blank" rel="noopener noreferrer">www.example.com</a> gibi) bilgisayarların ve ağ cihazlarının internette birbirlerini bulmak için kullandıkları sayısal IP adreslerine (192.0.2.1 gibi) çevirir.</p>
+<p>DNS'nin gelişimi, internetin isminin ARPANET olduğu internetin ilk günlerinde başlamıştır. 1980'lerin başında ARPANET, ana bilgisayar adlarını IP adresleriyle eşleyen "hosts.txt" adlı merkezi olarak yönetilen bir dosyayı kullanıma sundu. Bilgisayarlar, alan adlarına ait IP adreslerini öğrenebilmek için, bu dosyada sorgu yapıyordu. Ancak internet hızla büyüdükçe, bu yaklaşım yönetilemez hale geldi.</p>
+<p>1983 yılında Paul Mockapetris ve Jon Postel, <strong>RFC 882</strong> ve <strong>RFC 883</strong> aracılığıyla bugün bildiğimiz DNS'yi tanıttı ve alan adı çözümlemesi için dağıtılmış ve hiyerarşik bir sistem sağladı. Bu yenilik, modern internetin temelini oluşturan ölçeklenebilir ve verimli DNS mimarisinin önünü açmıştır.</p>
+<h2 id="baslik-1" tabindex="-1">Alan Adı (Domain)</h2>
+<p>Alan adı, internet üzerindeki belirli bir konumu veya kaynağı temsil eden, insan tarafından okunabilir bir etikettir. Alan adları, noktalarla (noktalar) ayrılmış seviyelerle bir hiyerarşi olarak yapılandırılmıştır.</p>
+<p>Örneğin, <strong><a href="http://www.example.com" target="_blank" rel="noopener noreferrer">www.example.com</a></strong> alan adı üç bölümden oluşur:</p>
+<ul>
+<li><strong>www</strong> - alt alan adı (subdomain)</li>
+<li><strong>example</strong> - ikinci düzey alan adı (second-level domain)</li>
+<li><strong>com</strong> - üst düzey alan adı (top-level domain)</li>
+</ul>
+<h2 id="baslik-2" tabindex="-1">Üst Düzey Alan Adı (Top-Level Domain, TLD):</h2>
+<p>TLD, (Üst Düzey Alan Adı) internet alan adları hiyerarşisinin en üstünde yer alır. Bir alan adının (domain) son kısmıdır. Genellikle <strong>alan adı uzantısı</strong> da denir. TLD'ler, web sitelerinin türünü, amacını veya coğrafi konumunu belirtmek için kullanılır. Örneğin, <strong>.com</strong> ticari kuruluşlar için, <strong>.org</strong> genellikle kar amacı gütmeyen kuruluşlar için, <strong>.gov</strong> hükümet kurumları için, <strong>.edu</strong> eğitim kurumları için ayrılmıştır. Ayrıca, her ülkenin kendine özgü bir veya daha fazla ülke kodu TLD'si (ccTLD) vardır, örneğin <strong>.uk</strong> Birleşik Krallık için, <strong>.de</strong> Almanya için kullanılır.</p>
+<p>İnternetin erken dönemlerinde, TLD'ler sınırlı sayıdaydı ve genellikle sitenin türünü veya amacını belirtmek için kullanılıyordu. Ancak, internetin büyümesiyle birlikte, daha fazla TLD'nin oluşturulması ve kullanılması gerekliliği ortaya çıkmıştır. Bu nedenle, günümüzde yüzlerce farklı TLD mevcuttur ve bunlara genel TLD'ler (gTLD) de dahildir, ki bunlar özel ilgi alanları, sektörler veya toplulukları hedefleyebilir, örneğin <strong>.photography</strong>, <strong>.guru</strong>, <strong>.tech</strong>. Bu genişleme, internet alan adları sisteminin daha esnek ve çeşitli olmasını sağlamıştır, aynı zamanda kullanıcıların ve işletmelerin web varlıklarını daha iyi tanımlamalarına olanak tanımıştır.</p>
+<h2 id="baslik-3" tabindex="-1">DNS Sunucu Türleri</h2>
+<p>DNS sistemi, internetin telefon rehberi gibi olduğundan bahsetmiştik. DNS'in, alan adını sorgulayarak IP adresini elde ettiği süreçte üç ana oyuncu vardır:</p>
+<h3 id="baslik-4" tabindex="-1">1. Yetkili Ad Sunucusu (Authoritative Name Server)</h3>
+<p>Bu sunucu, belirli bir alan adı için "resmi" bilgi kaynağıdır. Her alan adının en az bir yetkili ad sunucusu vardır, ve bu sunucu o alan adına ait DNS kayıtlarını tutar. DNS kayıtları, bir alan adının IP adresi, mail sunucuları (MX kayıtları), alt alan adları (CNAME kayıtları) gibi bilgileri içerir. Bir DNS sorgusu sonunda bu sunucuya ulaşılırsa, gerekli bilgi doğrudan ve kesin olarak buradan alınır.</p>
+<h3 id="baslik-5" tabindex="-1">2. Özyineli Çözücü (Recursive Resolver)</h3>
+<p>Kullanıcı bir web sitesine erişmek istediğinde, bu talep ilk olarak özyineli çözücüye gider. Özyineli çözücü, kullanıcı adına sorguyu çözmek için gerekli araştırmayı yapar. Bu süreç, önce genel bir yönlendirme (kök sunuculardan başlayarak) ile başlar ve sonunda istenen bilgiyi bulana kadar çeşitli DNS sunucuları arasında adım adım ilerler. Bu süreç sırasında özyineli çözücü, gerekli DNS kayıtlarını önbelleğine alır, bu da gelecekteki sorguların daha hızlı çözümlenmesini sağlar.</p>
+<h3 id="baslik-6" tabindex="-1">3. Kök Ad Sunucuları (Root Name Servers)</h3>
+<p>Internetin DNS hiyerarşisinin en üstündeki sunuculardır ve tüm TLD'lerin (örneğin, .com, .net, .org) adres bilgilerini barındırır. Bir özyineli çözücü, alan adının hangi TLD sunucusuna sorması gerektiğini bilmiyorsa, sorguyu çözmeye başlamak için önce kök ad sunucularına başvurur. Kök ad sunucuları, sorgunun doğru TLD sunucusuna yönlendirilmesi için gerekli ilk yönlendirme bilgisini sağlar.</p>
+<h2 id="baslik-7" tabindex="-1">Daha iyi anlayalım</h2>
+<p>DNS çözümleme sürecini 7 adımda daha iyi anlayalım:</p>
+<h3 id="baslik-8" tabindex="-1">1. Kullanıcı Bilgisayarından DNS Sorgusu:</h3>
+<p>Bir kullanıcı, internet tarayıcısına <a href="http://www.example.com" target="_blank" rel="noopener noreferrer">www.example.com</a> gibi bir URL girer. Bu eylem, kullanıcının bilgisayarının (istemci) DNS çözümlemesi için bir sorgu oluşturmasına neden olur. Bu sorgu, ilk olarak kullanıcının İnternet Servis Sağlayıcısı'nın (ISP) Recursive Resolver'ına gönderilir.</p>
+<h3 id="baslik-9" tabindex="-1">2. ISP'nin Recursive Resolver'ına Sorgu:</h3>
+<p>Recursive Resolver, bu sorguyu alır ve öncelikle kendi önbelleğinde (cache) bu sorguya dair bir kayıt olup olmadığını kontrol eder. Eğer uygun bir kayıt mevcutsa, çözümleme işlemi burada sona erer ve IP adresi doğrudan kullanıcıya döndürülür. Eğer kayıt önbellekte bulunmazsa, Recursive Resolver sorguyu çözmek için bir dizi adım gerçekleştirir.</p>
+<h3 id="baslik-10" tabindex="-1">3. Kök DNS Sunucusuna Sorgu:</h3>
+<p>Önbellekte uygun bir kayıt bulunamazsa, Recursive Resolver sorguyu DNS hiyerarşisinin en üstünde bulunan Kök DNS Sunucusuna (Root Name Server) yönlendirir. Kök sunucu, sorgunun hangi Üst Düzey Alan Adı Sunucusu'na (TLD DNS Server, örneğin ".com") gitmesi gerektiği hakkında bilgi sağlar.</p>
+<h3 id="baslik-11" tabindex="-1">4. TLD DNS Sunucusuna Sorgu:</h3>
+<p>Recursive Resolver, Kök DNS Sunucusu'ndan aldığı yönlendirme bilgisiyle, ilgili TLD DNS Sunucusu'na (örneğin, ".com" için) sorguyu yönlendirir. TLD sunucusu, istenen alan adının (örneğin, "example.com") Yetkili Ad Sunucusu'nun (Authoritative Name Server) adresini sağlar.</p>
+<h3 id="baslik-12" tabindex="-1">5. Yetkili Ad Sunucusuna Sorgu:</h3>
+<p>Recursive Resolver, elde ettiği bilgiyle doğrudan alan adının Yetkili Ad Sunucusu'na sorgu yapar. Yetkili sunucu, <a href="http://www.example.com" target="_blank" rel="noopener noreferrer">www.example.com</a> için gerekli DNS kaydını, örneğin A kaydını (alan adının IP adresi) içerir.</p>
+<h3 id="baslik-13" tabindex="-1">6. DNS Kaydının İstemciye Dönmesi:</h3>
+<p>Yetkili Ad Sunucusu, istenen DNS kaydını (IP adresi) Recursive Resolver'a gönderir. Recursive Resolver, bu bilgiyi kullanıcının bilgisayarına iletir ve böylece kullanıcı, istediği web sitesine tarayıcısı üzerinden erişebilir.</p>
+<h3 id="baslik-14" tabindex="-1">7. Web Sitesine Bağlantı:</h3>
+<p>Kullanıcı bilgisayarı, aldığı IP adresi kullanarak doğrudan web sitesinin sunucusuna bir HTTP isteği gönderir ve web sitesinin içeriği kullanıcıya sunulur.</p></div>
+</article>
+<article class="lesson-article"><header class="lesson-heading"><div class="course-kicker">Bölüm 4 / 4</div><h1>Hypertext Transfer Protocol</h1></header><div class="training-markdown"><p>Hypertext Transfer Protocol(HTTP), internet üzerinde bilgi alışverişi yapılmasını sağlayan temel bir protokoldür. Web sayfalarının ve diğer verilerin, bir ağ üzerindeki sunuculardan istemcilere (genellikle web tarayıcılarına) aktarılmasını mümkün kılar. 1990'ların başında Tim Berners-Lee tarafından icat edilmiştir ve World Wide Web'in temel taşlarından biridir.</p>
+<p>HTTP, istemci-sunucu modelini kullanır. Bu modelde, bir istemci (kullanıcının tarayıcısı gibi) bir sunucuya (web sitesini barındıran sunucu gibi) bir istek (request) gönderir ve sunucu bu isteğe bir yanıt (response) ile karşılık verir. Bu istek ve yanıt mekanizması, web sayfalarının, resimlerin, videoların ve diğer içeriklerin internet üzerinden alınıp gönderilmesini sağlar.</p>
+<h2 id="baslik-1" tabindex="-1">HTTP İstekleri (Request)</h2>
+<p>HTTP istekleri, aşağıdaki dört temel bileşenden oluşur:</p>
+<ul>
+<li>URL</li>
+<li>Method</li>
+<li>Başlıklar</li>
+<li>İstek Gövdesi (opsiyonel)</li>
+</ul>
+<p>Aşağıda örnek bir HTTP başlığı bulunmaktadır:</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code class="hljs"><span class="hljs-keyword">GET</span> <span class="hljs-string">/index.html</span> <span class="hljs-meta">HTTP/1.1</span>
+<span class="hljs-attribute">Host</span><span class="hljs-punctuation">: </span>www.example.com
+<span class="hljs-attribute">Cookie</span><span class="hljs-punctuation">: </span>SESSIONID=badb655ebd99ed6c8e58c0a1aab44eb9</code></pre></div>
+<ul>
+<li>İlk satırda HTTP Methodu, isteğin gönderildiği yol (path) ve HTTP protokolünün versiyonu bulunmaktadır. Örneğimizde, isteğin <code>GET</code> methodu ile <code>index.html</code> yoluna gönderildiği görülmektedir. HTTP versiyonu ise <code>HTTP/1.1</code> olarak belirtilmiş.</li>
+<li>İkinci satırda, isteğimizin gideceği hedef sunucunun adresi yer almaktadır. Hedef sunucu adresine alan adı veya IP adresi yazılabilir. Örneğimizde <code>www.example.com</code> alan adına istek gönderildiği görülmektedir.</li>
+<li>Üçüncü satır, istemci tarafında veri saklamak için kullanılan bir çerez (cookie) başlığı içeriyor. Web sitelerindeki oturum açma süreçleri genellikle çerezler ile yürütülür. Bu örnekte, hedef sunucuya istemciyi tanıyabilmesi için <code>SESSIONID</code> isminde bir çerezi <code>badb655ebd99ed6c8e58c0a1aab44eb9</code> değeri ile gönderildiği anlaşılmaktadır.</li>
+</ul>
+<h3 id="baslik-2" tabindex="-1">HTTP İstek Methodları (Request Method)</h3>
+<p>HTTP İstek methodları sunucuya, istemcinin sunucudan ne tür bir işlem yapmasını istediğini söyler. En yaygın yöntemler şunlardır:</p>
+<div class="markdown-table" tabindex="0" role="region" aria-label="Ders tablosu"><table><thead><tr><th>HTTP Metodu</th><th>Tanım</th></tr></thead><tbody><tr><td>GET</td><td>Bir kaynağı almak için kullanılır; URL ile belirtilen kaynağın içeriğini döndürür.</td></tr><tr><td>POST</td><td>Sunucuya veri göndermek için kullanılır; genellikle form verilerini gönderirken kullanılır.</td></tr><tr><td>PUT</td><td>Belirli bir kaynağı oluşturmak veya mevcut bir kaynağı güncellemek için kullanılır.</td></tr><tr><td>DELETE</td><td>Belirli bir kaynağı silmek için kullanılır.</td></tr><tr><td>HEAD</td><td>GET benzeridir, ancak kaynağın kendisi yerine başlıkları (headers) döndürür.</td></tr><tr><td>OPTIONS</td><td>Bir kaynağın hangi HTTP metodlarını desteklediğini sorgulamak için kullanılır.</td></tr><tr><td>PATCH</td><td>Bir kaynağın bir kısmını güncellemek için kullanılır.</td></tr><tr><td>CONNECT</td><td>İstemci ile sunucu arasında tünel kurmak için kullanılır.</td></tr><tr><td>TRACE</td><td>İsteğin sunucuya ulaşma yolunu test etmek için kullanılır.</td></tr></tbody></table></div>
+<h3 id="baslik-3" tabindex="-1">HTTP İstek Başlıkları (Request Header)</h3>
+<p>HTTP istek başlıkları (request headers), bir HTTP isteğinin parçası olarak sunucuya gönderilen ek bilgileri içerir. Bu başlıklar, isteğin nasıl işleneceği, istemcinin tercihleri, gönderilen içeriğin türü gibi çeşitli bilgileri taşır. İstemci ve sunucu arasındaki iletişimi daha etkili ve anlamlı hale getirmek için kullanılırlar.</p>
+<p>Aşağıdaki örnekte olduğu gibi isim/değer formatında yazılırlar.</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code>NAME=VALUE</code></pre></div>
+<p>Bu başlıklar sunucuya, isteği işlemek veya yanıtı özelleştirmek için kullanılabilecek bağlam ve ek talimatlar sağlamaktadır.</p>
+<p>Aşağıda örnek bir HTTP başlığı bulunmaktadır:</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code class="hljs"><span class="hljs-keyword">GET</span> <span class="hljs-string">/api/info</span> <span class="hljs-meta">HTTP/1.1</span>
+<span class="hljs-attribute">Host</span><span class="hljs-punctuation">: </span>example.com
+<span class="hljs-attribute">User-Agent</span><span class="hljs-punctuation">: </span>Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/89.0.4389.82 Safari/537.36
+<span class="hljs-attribute">Accept</span><span class="hljs-punctuation">: </span>application/json
+<span class="hljs-attribute">Accept-Language</span><span class="hljs-punctuation">: </span>en-US,en;q=0.5
+<span class="hljs-attribute">Authorization</span><span class="hljs-punctuation">: </span>Token secret123
+<span class="hljs-attribute">Cache-Control</span><span class="hljs-punctuation">: </span>no-cache
+<span class="hljs-attribute">Connection</span><span class="hljs-punctuation">: </span>keep-alive
+<span class="hljs-attribute">Referer</span><span class="hljs-punctuation">: </span>https://www.google.com/
+<span class="hljs-attribute">Pragma</span><span class="hljs-punctuation">: </span>no-cache</code></pre></div>
+<p>Bu örnekte, <code>GET</code> methodu ile <code>/api/info</code> yoluna <code>HTTP/1.1</code> protokolü ile istek gönderilmiştir. Ayrıca bu istek, 10 farklı başlık örneği içermektedir:</p>
+<div class="markdown-table" tabindex="0" role="region" aria-label="Ders tablosu"><table><thead><tr><th>Başlıklar</th><th>Tanımı</th></tr></thead><tbody><tr><td><code>Host</code></td><td>Bu başlık, istemcinin bağlanmaya çalıştığı sunucunun ana bilgisayar adını belirtir.</td></tr><tr><td><code>User-Agent</code></td><td>Bu başlık, isteği yapan tarayıcı hakkında bilgi sağlar (örnekteki User-Agent değeri, Chrome tarayıcısı olduğunu göstermektedir).</td></tr><tr><td><code>Accept</code></td><td>Bu başlık, istemcinin yanıtta kabul etmeye istekli olduğu MIME veri türlerini belirtir.</td></tr><tr><td><code>Accept-Language</code></td><td>Bu başlık, yanıt için tercih edilen dil(ler)i belirtir.</td></tr><tr><td><code>Authorization</code></td><td>Bu başlık, kimlik doğrulama amaçları için bir erişim belirteci(token) sağlar.</td></tr><tr><td><code>Cache-Control</code></td><td>Bu başlık, hem istekler hem de yanıtlar için önbellekleme yönergelerini belirtir.</td></tr><tr><td><code>Connection</code></td><td>Bu başlık, istemci ve sunucu arasındaki bağlantıyı yönetmek için seçenekler belirtir.</td></tr><tr><td><code>Referer</code></td><td>Bu başlık, mevcut sayfaya bağlantı veren sayfanın URL'sini belirtir.</td></tr><tr><td><code>Pragma</code></td><td>Bu başlık, istek-yanıt zinciri boyunca herhangi bir ajanı etkileyebilecek uygulamaya özgü yönergeleri belirtir.</td></tr><tr><td><code>Content-Type</code></td><td>Bu başlık, istek gövdesinde gönderilen verinin MIME türünü belirtir, ancak bu örnekte bir GET isteği olduğu için ve istek gövdesi kullanılmadığı için kullanılmamıştır.</td></tr></tbody></table></div>
+<h3 id="baslik-4" tabindex="-1">HTTP İstek Gövdesi (Request Body)</h3>
+<p>HTTP request body, bir HTTP isteğinin gövdesidir ve istemciden sunucuya gönderilmek üzere paketlenen veriyi içerir. Genellikle POST, PUT, PATCH gibi metodlarla yapılan isteklerde, form verileri, dosyalar veya JSON/XML gibi yapılandırılmış veriler bu bölümde yer alır. Örneğin, bir kullanıcı formu doldurup gönderdiğinde, formdaki bilgiler request body içinde sunucuya iletilir; ya da bir API'a JSON formatında bir veri göndermek istendiğinde, bu JSON verisi request body içinde yer alır.</p>
+<p>HTTP request body'nin içeriği ve formatı, <code>Content-Type</code> başlığı ile belirlenir. Bu, sunucunun gönderilen veriyi nasıl işleyeceğini anlamasına yardımcı olur. Örneğin, <code>Content-Type: application/json</code> başlığı, gövdenin JSON formatında olduğunu ve sunucunun bu formata göre işlem yapması gerektiğini belirtir. Bu mekanizma, istemci ile sunucu arasında daha karmaşık ve anlamlı veri alışverişinin yapılabilmesine olanak tanır, web uygulamalarının ve API'lerin dinamik ve etkileşimli hale gelmesini sağlar.</p>
+<p>Request Body içeren örnek bir HTTP başlığı:</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code class="hljs"><span class="hljs-keyword">POST</span> <span class="hljs-string">/v1/photos/upload</span> <span class="hljs-meta">HTTP/1.1</span>
+<span class="hljs-attribute">Host</span><span class="hljs-punctuation">: </span>api.myphotos.com
+<span class="hljs-attribute">x-api-key</span><span class="hljs-punctuation">: </span>API_KEY
+<span class="hljs-attribute">Content-Length</span><span class="hljs-punctuation">: </span>232
+<span class="hljs-attribute">Content-Type</span><span class="hljs-punctuation">: </span>multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
+
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="file"; filename="/C:/Users/John/Photos/my_photo.jpg"
+Content-Type: image/jpeg
+
+(data)
+------WebKitFormBoundary7MA4YWxkTrZu0gW--</code></pre></div>
+<p>Yukarıdaki istekte, <code>api.myphotos.com</code> adresindeki sunucunun <code>/v1/photos/upload</code> yolundaki API uç noktasına <code>POST</code> methodu ile yerel bilgisayarda bulunan <code>C:/Users/John/Photos/my_photo.jpg</code> yolundaki fotoğrafın yüklenildiği görülmekte.</p>
+<p>Sunucu bu isteği aldığında, istek gövdesini ayrıştıracak ve fotoğrafların bulunduğu veritabanında yeni bir giriş oluşturmak için kullanacaktır.</p>
+<h2 id="baslik-5" tabindex="-1">HTTP Yanıtları (Response)</h2>
+<p>HTTP yanıtı, bir web sunucusunun bir istemcinin HTTP isteğine verdiği cevaptır. Bu yanıt, istenen kaynağın durumunu, sunucunun kendisi hakkında bilgileri ve isteğe bağlı olarak istenen kaynağın kendisini içerir.</p>
+<div class="lesson-code"><div><span class="lesson-code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><code class="hljs"><span class="hljs-meta">HTTP/1.1</span> <span class="hljs-number">200</span> OK
+<span class="hljs-attribute">Date</span><span class="hljs-punctuation">: </span>Sun, 28 Mar 2023 10:15:00 GMT
+<span class="hljs-attribute">Content-Type</span><span class="hljs-punctuation">: </span>application/json
+<span class="hljs-attribute">Server</span><span class="hljs-punctuation">: </span>Apache/2.4.39 (Unix) OpenSSL/1.1.1c PHP/7.3.6
+<span class="hljs-attribute">Content-Length</span><span class="hljs-punctuation">: </span>1024
+
+{
+    "name": "John Doe",
+    "email": "johndoe@example.com",
+}</code></pre></div>
+<p>İlk satırda yer alan <strong>durum satırı(status line)</strong> HTTP sürümünü, isteğin sonucunu gösteren bir durum kodunu gösterir.</p>
+<p>Aşağıdaki tabloda en yaygın karşılaşılan durum kodları listelenmiştir:</p>
+<div class="markdown-table" tabindex="0" role="region" aria-label="Ders tablosu"><table><thead><tr><th>Kod</th><th>Anlamı</th></tr></thead><tbody><tr><td>100</td><td>Devam</td></tr><tr><td>101</td><td>Protokolleri Değiştir</td></tr><tr><td>200</td><td>Başarılı</td></tr><tr><td>201</td><td>Oluşturuldu</td></tr><tr><td>202</td><td>Kabul Edildi</td></tr><tr><td>203</td><td>Yetkili Olmayan Bilgi</td></tr><tr><td>404</td><td>Bulunamadı: İstenen kaynak sunucuda bulunamadı.</td></tr><tr><td>500</td><td>İç Sunucu Hatası: Sunucu, isteği işlerken bir hata ile karşılaştı.</td></tr><tr><td>301</td><td>Kalıcı Olarak Taşındı: İstenen kaynak kalıcı olarak yeni bir URL'ye taşındı.</td></tr></tbody></table></div>
+<p>Örnekteki <code>Content-Type</code> başlığından da anlayacağımız üzere, yanıtın gövdesi <code>application/json</code> yani <strong>JSON</strong> formatındadır. Yapılan istek sonucunda <code>John Doe</code> isimli kullanıcının bilgilerinin dönüldüğü görülmektedir.</p>
+<h2 id="baslik-6" tabindex="-1">Adım Adım Çalışma Prensibi</h2>
+<p>Tüm bu öğrendiklerimizi özetlemek için, bir web sitesine erişmek istediğimizde gerçekleşen adımların ne olduğuna bakalım:</p>
+<h3 id="baslik-7" tabindex="-1">1. Web Tarayıcısını Açma ve URL Girme:</h3>
+<p>İnternette gezinmeye başlamak için ilk adım, bir web tarayıcısı açarak ziyaret etmek istediğiniz web sitesinin adresini, yani URL'ini (Uniform Resource Locator) girerek başlar. Örneğin: <a href="https://google.com" target="_blank" rel="noopener noreferrer">https://google.com</a></p>
+<h3 id="baslik-8" tabindex="-1">2. DNS Sorgusu:</h3>
+<p>Girdiğiniz URL, insanlar için anlamlı ve hatırlaması kolay bir adrestir; fakat internet ağları ve bilgisayarlar bu adresler yerine sayısal IP adreslerini kullanır. Bu nedenle, tarayıcınız URL'yi, web sitesinin barındırıldığı sunucunun IP adresine çevirmek için bir Domain Name System (DNS) sorgusu yapar. DNS, internetin telefon rehberi gibidir; girdiğiniz web sitesi adını alır ve bunu karşılık gelen IP adresine dönüştürür.</p>
+<h3 id="baslik-9" tabindex="-1">3. Sunucuya İstek Gönderme:</h3>
+<p>DNS sorgusunun sonucunda elde edilen IP adresi ile tarayıcınız, web sitesinin barındırıldığı sunucuya bir HTTP isteği gönderir. Bu istek, sunucudan belirli bir sayfanın içeriğini talep eder.</p>
+<h3 id="baslik-10" tabindex="-1">4. Sunucudan Yanıt Alınması:</h3>
+<p>Web sunucusu, tarayıcınızın isteğini alır ve gerekli işlemleri yaparak istenilen web sayfasının içeriğini bir HTTP yanıtı ile geri gönderir. Bu yanıt, genellikle HTML (Hypertext Markup Language) kodlarından oluşur ve sayfanın nasıl görüneceğini tanımlar.</p>
+<h3 id="baslik-11" tabindex="-1">5. Web Sayfasının Görüntülenmesi:</h3>
+<p>Tarayıcınız, sunucudan aldığı HTML içeriğini işler ve kullanıcıya görsel bir web sayfası olarak sunar. Bu aşamada, sayfanın düzgün bir şekilde görüntülenebilmesi için ek kaynakların (resimler, CSS dosyaları, JavaScript dosyaları vb.) de sunucudan istenmesi ve alınması gerekebilir.</p>
+<h3 id="baslik-12" tabindex="-1">6. Bağlantının Sonlandırılması:</h3>
+<p>Web sayfası başarıyla yüklendikten sonra, HTTP/1.1 protokolünde <code>keep-alive</code> özelliği olmadığı takdirde, istemci ve sunucu arasındaki bağlantı otomatik olarak sonlandırılır. Eğer kullanıcı sayfa içinde başka bir linke tıklar veya yeni bir sayfa isteği yaparsa, bu süreç yeniden başlar ve yeni bir bağlantı kurulur.</p></div>
+</article>
+
+    <script src="../assets/app.js"></script>
+</body>
+</html>

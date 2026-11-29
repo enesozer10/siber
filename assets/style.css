@@ -1,0 +1,176 @@
+/* Genel Sayfa Düzeni */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f6f9;
+    color: #2c3e50;
+    line-height: 1.7;
+    margin: 0;
+    padding: 30px 15px;
+}
+
+/* Menü (app.js üretir) */
+#menu {
+    max-width: 900px;
+    margin: 0 auto 25px auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+#menu a {
+    background: #1e293b;
+    color: #fff;
+    text-decoration: none;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+}
+#menu a:hover { background: #0d6efd; }
+
+/* Her Bir Ders Kartı */
+.lesson-article {
+    max-width: 900px;
+    margin: 0 auto 40px auto;
+    background: #ffffff;
+    padding: 35px 45px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    border-left: 5px solid #0d6efd;
+}
+
+.lesson-heading {
+    border-bottom: 2px solid #eef2f7;
+    padding-bottom: 15px;
+    margin-bottom: 25px;
+}
+
+.course-kicker {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #0d6efd;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+.lesson-heading h1 {
+    margin: 0;
+    font-size: 1.9rem;
+    color: #1a252f;
+}
+
+.training-markdown h2 {
+    color: #0d6efd;
+    font-size: 1.4rem;
+    margin-top: 30px;
+    border-bottom: 1px solid #e9ecef;
+    padding-bottom: 6px;
+}
+
+.training-markdown h3 {
+    color: #34495e;
+    font-size: 1.15rem;
+    margin-top: 22px;
+}
+
+.training-markdown p { margin-bottom: 15px; }
+
+.training-markdown ul, .training-markdown ol {
+    margin-bottom: 18px;
+    padding-left: 25px;
+}
+
+.training-markdown li { margin-bottom: 6px; }
+
+.training-markdown table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 25px 0;
+    font-size: 0.95rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+}
+
+.training-markdown th,
+.training-markdown td {
+    border: 1px solid #dee2e6;
+    padding: 12px 15px;
+    text-align: left;
+}
+
+.training-markdown th {
+    background-color: #1e293b;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.training-markdown tr:nth-child(even) { background-color: #f8fafc; }
+
+.training-markdown img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 25px auto;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.training-markdown pre,
+.training-markdown code {
+    background-color: #1e293b;
+    color: #e2e8f0;
+    padding: 3px 6px;
+    border-radius: 4px;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 0.9em;
+}
+
+.training-markdown pre {
+    padding: 15px;
+    overflow-x: auto;
+}
+
+/* ---- Siteden kopyalanan içerik için ek düzeltmeler ---- */
+
+/* Resim butonu: tarayıcının gri düğme görünümünü kaldır */
+.lesson-image { display: block; }
+.lesson-image-open {
+    background: none;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    cursor: zoom-in;
+    display: block;
+}
+
+/* Kod bloğu: pre içindeki code çift kutu olmasın */
+.lesson-code-dots { display: none; }
+.training-markdown pre code {
+    padding: 0;
+    background: none;
+    font-size: 0.9em;
+}
+.training-markdown pre { margin: 18px 0; line-height: 1.5; }
+
+/* Basit kod renklendirme (hljs sınıfları) */
+.hljs-keyword   { color: #7dd3fc; font-weight: 700; }
+.hljs-string    { color: #fcd34d; }
+.hljs-meta      { color: #c4b5fd; }
+.hljs-attribute { color: #86efac; }
+.hljs-number    { color: #fda4af; }
+
+/* Geniş tablolar mobilde taşmasın */
+.markdown-table { overflow-x: auto; }
+
+/* PDF çıktısı (Ctrl+P) */
+@media print {
+    body { background-color: #ffffff; padding: 0; }
+    #menu { display: none; }
+    .lesson-article {
+        box-shadow: none;
+        border: 1px solid #ddd;
+        border-left: 5px solid #0d6efd;
+        page-break-inside: avoid;
+        margin-bottom: 20px;
+    }
+}

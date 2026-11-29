@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ağ Temelleri</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <nav id="menu"></nav>
+
+    <!-- BÖLÜM 1 (Senin Attığın Örnek) -->
+    <article class="lesson-article">
+        <header class="lesson-heading">
+            <div class="course-kicker">Bölüm 1 / 11</div>
+            <h1>Giriş</h1>
+        </header>
+        <div class="training-markdown">
+            <p>Ağlar, farklı cihazların (bilgisayarlar, sunucular, mobil cihazlar gibi) birbirleriyle iletişim kurmasını ve veri alışverişinde bulunmasını sağlayan dijital yapılar bütünüdür. İnternetin kendisi, dünya çapında milyarlarca cihazı birbirine bağlayan en büyük ağ örneğidir.</p>
+            <h2 id="baslik-1" tabindex="-1">Ağ Standartları ve Protokolleri</h2>
+            <p>Bir ağdaki cihazlar veri göndermek ve almak için aynı prosedürleri kullanmalıdır. Bu prosedürlere protokol denir. Örneğin, TCP/IP, Ethernet, WiFi, HTTP, DNS, DHCP gibi protokoller ve standartlar ağ iletişimini yönetmek için kullanılır.</p>
+            <h3 id="baslik-2" tabindex="-1">Ağ Standartlarını ve Protokollerini Oluşturan Bazı Kurum ve Kuruluşlar</h3>
+            <p><strong>IEEE (Institute of Electrical and Electronics Engineers):</strong> Elektrik, elektronik ve bilgisayar mühendisliği alanlarında standartlar geliştiren küresel bir organizasyondur. En bilinen katkılarından biri, yerel alan ağları (LAN) ve metropoliten alan ağları (MAN) için IEEE 802 standardıdır ki bu da Wi-Fi ve Ethernet gibi teknolojilerin temelini oluşturur.</p>
+            <p><strong>IETF (Internet Engineering Task Force):</strong> İnternetin mimarisi, işleyişi ve büyümesiyle ilgili standartları belirler. TCP/IP protokolü gibi internetin temel taşlarını oluşturan teknolojiler üzerinde çalışır. IETF, RFC (Request for Comments) belgeleri aracılığıyla standartları yayınlar.</p>
+            <p><strong>ISO (International Organization for Standardization):</strong> Uluslararası standartlar geliştiren ve yayınlayan bağımsız, sivil bir kuruluştur. ISO, bilgi teknolojileri ve iletişim dahil olmak üzere çok çeşitli endüstriler için standartlar belirler. ISO/IEC 27000 serisi, bilgi güvenliği yönetimi standartlarını içerir.</p>
+            <p><strong>ITU (International Telecommunication Union):</strong> Birleşmiş Milletler'e bağlı bir kurum olan ITU, telekomünikasyon ve radyo frekansı yönetimi konularında uluslararası standartlar ve düzenlemeler geliştirir. ITU-T sektörü, telekomünikasyon için teknik standartlar oluştururken, ITU-R radyo frekansı yönetimi ile ilgili standartları yönetir.</p>
+            <p><strong>ANSI (American National Standards Institute):</strong> Amerika Birleşik Devletleri'nde standartlar ve uyumlu çalışabilirlik normları geliştiren bir kuruluştur. ANSI, ülke içindeki birçok sektörde standartların koordinasyonunu sağlar ve uluslararası standartlarla Amerikan standartlarının uyumlu olmasına yardımcı olur.</p>
+            <p><strong>W3C (World Wide Web Consortium):</strong> World Wide Web için standartlar geliştiren bir konsorsiyumdur. HTML, CSS ve XML gibi web teknolojilerinin standartlarını belirler. W3C, webin açık, erişilebilir ve evrensel olarak çalışmasını sağlamak için teknolojik standartlar ve kılavuzlar yayınlar.</p>
+        </div>
+    </article>
+    <article class="lesson-article"><header class="lesson-heading"><div class="course-kicker">Bölüm 2 / 11</div><h1>Ağ Türleri</h1></header><div class="training-markdown"><p>Ağlar kullanım amacına göre ve boyutuna göre kategorize edilmektedir. Örneğin, bir ağın boyutu bir evde veya küçük bir işletmede olabilirken, diğer bir ağ ise büyük bir kurumsal ortamda veya geniş bir coğrafi alanı kapsayabilir. LAN, MAN ve WAN, kapsadıkları alan üzerinde çalışmak üzere tasarlanmış üç ana ağ türüdür. Aralarında bazı benzerlikler ve farklılıklar vardır. En önemli farklardan biri kapsadıkları coğrafi alandır, LAN bir evi veya binayı, MAN şehir'i, WAN ülkeler hatta kıtaları kapsayabilir.</p>
+<h2 id="baslik-1" tabindex="-1">Local Area Network (LAN)</h2>
+<p>Local Area Network (LAN), coğrafi olarak sınırlı bir alanı kapsayan bir bilgisayar ağıdır. Bu ağ türü, genellikle bir ev, ofis veya  bina içindeki cihazları birbirine bağlamak için kullanılır. LAN'lar, cihazlar arasında hızlı veri transferi, kaynak paylaşımı (örneğin yazıcılar ve dosyalar) ve uygulamaların ağ üzerinden erişilebilir olmasını sağlar.</p>
+<ul>
+<li>Küçük bir alanı kapsar, bu yüzden yüksek hızlı veri transferi yapabilirler.</li>
+<li>Genellikle Gbps (Gigabit per second) düzeyinde veri transfer hızları sunar.</li>
+<li>Ağa bağlı cihazlar, yazıcılar, dosyalar ve diğer ağ kaynakları gibi ortak kaynakları paylaşabilir.</li>
+<li>Ağdaki verilerin korunması ve izinsiz erişimin önlenmesi için güvenlik protokolleri veya ağ güvenlik cihazları kullanılabilir.</li>
+</ul>
+<h2 id="baslik-2" tabindex="-1">Wide Area Network(WAN)</h2>
+<p>Wide Area Network (WAN), geniş coğrafi alanlarda dağılmış olan bilgisayarları ve ağları birbirine bağlayan bir ağ türüdür. WAN'lar, şehirler, ülkeler hatta kıtalar arası iletişimi mümkün kılarak, uzaktaki ağları birleştiren ve büyük mesafelerde veri, ses ve video gibi bilgilerin iletilmesini sağlayan geniş kapsamlı ağlardır.WAN'lar, çok geniş bir alanı kapsadıkları için, internetin kendisi de aslında bir çeşit WAN olarak düşünülebilir.</p>
+<ul>
+<li>WAN'lar, LAN'ların aksine, çok geniş coğrafi alanlarda hizmet verir.</li>
+<li>WAN ağında, fiber optik kablolar, uydu bağlantıları, telefon hatları gibi çeşitli iletişim teknolojileri kullanılabilir.</li>
+<li>Geniş coğrafi alanları kapsadığı için WAN'ların kurulumu ve bakımı genellikle yüksek maliyetlidir.</li>
+<li>WAN'lar, LAN'lara göre daha düşük veri transfer hızları sunar, çünkü veriler çok daha uzun mesafeler kat eder.</li>
+<li>WAN'lar, küresel ölçekte iletişim ve kaynak paylaşımı sağlar.</li>
+</ul>
+<h2 id="baslik-3" tabindex="-1">Metropolitan Area Network(MAN)</h2>
+<p>Metropolitan Area Network (MAN), şehir ölçeğindeki bir coğrafi alanda dağılmış olan bilgisayar ağlarını ve cihazlarını birbirine bağlayan bir ağ türüdür. MAN ağı, genellikle birkaç binadan oluşan bir üniversite kampüsü, bir şehrin çeşitli bölümleri ya da birkaç yakın şehri kapsayabilir. WAN ve LAN arasında bir yerde konumlanan MAN'lar, bölgesel veri iletişimi ihtiyaçları için idealdir.</p>
+<ul>
+<li>MAN'lar genellikle bir şehir kadar geniş bir alana yayılır ve kilometrelerce mesafeyi kapsayabilir.</li>
+<li>MAN'lar, geniş bant genişliği ve yüksek hızlı veri iletimi sağlayarak, büyük dosyaların ve verilerin hızlı bir şekilde transfer edilmesine olanak tanır.</li>
+<li>Farklı kuruluşlar ve kullanıcılar, MAN üzerinden kaynakları (yazılım, donanım, veri depolama vb.) paylaşabilir.</li>
+<li>Bir MAN, ihtiyaçlara göre kolayca genişletilebilir ve özelleştirilebilir.</li>
+<li>Şehir yönetimleri, kamu güvenliği, sağlık hizmetleri ve eğitim kurumları gibi kamu hizmetlerinin entegrasyonu için MAN'ları tercih eder.</li>
+<li>MAN kurulumu ve yönetimi genellikle internet servis sağlayıcıları (ISS) veya büyük kuruluşların IT departmanları tarafından yapılır.</li>
+</ul>
+<h2 id="baslik-4" tabindex="-1">Internet/Intranet Ağı</h2>
+<h3 id="baslik-5" tabindex="-1">Internet</h3>
+<p>Internet, dünya çapında milyarlarca cihazı birbirine bağlayan geniş bir ağdır. Bu ağ üzerinde veri alışverişi, bilgi paylaşımı, iletişim ve birçok çevrimiçi işlem gerçekleştirilebilir. Internet, farklı coğrafi konumlardaki kullanıcıların ve sistemlerin birbiriyle etkileşime geçmesini sağlayan küresel bir ağ altyapısına sahiptir.</p>
+<h3 id="baslik-6" tabindex="-1">Intranet</h3>
+<p>Intranet, bir organizasyon veya kuruluş içinde sınırlı kullanıcı grubuna özel olarak tasarlanmış özel bir ağdır. Genellikle şirket bilgileri, çalışan kaynakları ve iç iletişim araçları gibi kurumsal kaynaklara erişim sağlamak için kullanılır. Intranet, Internet'in aksine, genel erişime kapalıdır ve yalnızca belirli kullanıcıların erişimine izin verir.</p></div>
+</article>
+<article class="lesson-article"><header class="lesson-heading"><div class="course-kicker">Bölüm 3 / 11</div><h1>Ağ Cihazları ve Kablo Türleri</h1></header><div class="training-markdown"><p>Bilgisayar ağlarının kurulması, yönetilmesi ve güvenliğinin sağlanmasında çeşitli donanım bulunmaktadır. Bu cihazlar, veri iletimini kolaylaştırır, ağ performansını optimize eder ve ağ üzerinden iletişimi düzenler.</p>
+<h2 id="baslik-1" tabindex="-1"><strong>Network Interface Card (NIC)</strong></h2>
+<p>Network Interface Card (NIC), bir bilgisayarın ağlara bağlanmasını sağlayan fiziksel bir donanım bileşenidir. Bilgisayarları yerel alan ağlarına (LAN) veya geniş alan ağlarına (WAN) bağlamak için kullanılır. NIC, bilgisayar ile ağ arasındaki veri alışverişini gerçekleştirerek ağ bağlantısını mümkün kılar. Bu nedenle, ağ iletişiminde kritik bir rol oynar.</p>
+<p>Her NIC, üretici tarafından atanmış ve dünya genelinde benzersiz olan bir MAC (Media Access Control) adresine sahiptir. Bu adres, ağ üzerindeki cihazların birbirlerini tanımasını sağlar. NIC'ler hem kablolu hem de kablosuz olarak iki farklı türde mevcuttur.</p>
+<h3 id="baslik-2" tabindex="-1"><strong>Kablolu NIC</strong></h3>
+<p>Kablolu NIC'ler, Ethernet kablosu gibi fiziksel bir bağlantı aracılığıyla ağa bağlanır. Veri aktarımı için RJ-45 konektörü kullanılan bakır kablolar veya daha yüksek hızlarda veri aktarımı sağlayan fiber optik kablolar kullanılabilir. Kablolu bağlantılar, genellikle daha kararlı ve güvenli veri aktarımı sağlar.</p>
+<h3 id="baslik-3" tabindex="-1"><strong>Kablosuz NIC</strong></h3>
+<p>Kablosuz NIC'ler, Wi-Fi teknolojisi aracılığıyla ağa kablosuz bağlantı sağlar. Bu tür NIC'ler, özellikle dizüstü bilgisayarlarda, akıllı telefonlarda ve tabletlerde kullanılır.</p>
+<h2 id="baslik-4" tabindex="-1"><strong>Hub</strong></h2>
+<p>Hub, ağdaki cihazları birbirine bağlamak için kullanılan bir ağ cihazıdır. Çalışma prensibi oldukça basittir; gelen bir veriyi, bağlı olan tüm portlara gönderir ve veri sahibi bilgisayar veriyi kabul eder. Bu da hub'ı, veri iletiminde seçici olmayan bir cihaz yapar. Bu özellik, ağ trafiğinde gereksiz yığılmaya neden olabilir ve güvenlik açısından zayıf kabul edilir. Çünkü hub'a bağlı her cihaz, ağdaki tüm verileri görebilir. Genellikle küçük, basit ve ev içi ağlarında kullanılır.</p>
+<h2 id="baslik-5" tabindex="-1"><strong>Switch</strong></h2>
+<p>Switch, bir ağ içindeki cihazlar arasındaki veri iletimini yöneten bir ağ cihazıdır. Temel olarak, ağdaki her cihaza bağlanır ve bir cihazdan gelen veriyi, yalnızca verinin hedeflediği cihaza iletir. Bu özellik, ağ trafiğini optimize eder ve veri çakışmalarını önler. Switchler, MAC adresleri tabanında çalışır; bu, her cihazın ağdaki benzersiz adresini tanıyıp, veriyi doğru adrese yönlendirir.</p>
+<ul>
+<li>Her portu bir MAC adresine atar ve bu adreslere göre veri iletimi yapar.</li>
+<li>Veriyi yalnızca gerekli portlara göndererek ağ trafiğini azaltır.</li>
+<li>Modern switchler, ağ yönetimini kolaylaştıran çeşitli özellikler (VLAN desteği, QoS ayarları) sunar.</li>
+</ul>
+<h3 id="baslik-6" tabindex="-1"><strong>Switch Türleri:</strong></h3>
+<p><strong>Yönetilmeyen Switch:</strong> Bu anahtarlar basit bir tak ve çalıştır tasarımına sahiptir ve gelişmiş yapılandırma seçenekleri sunmaz. Küçük ağlar veya daha büyük bir ağa genişletme olarak kullanım için uygundurlar.</p>
+<p><strong>Yönetilebilir Switch:</strong> Bu anahtarlar VLAN'lar, QoS ve bağlantı birleştirme gibi gelişmiş yapılandırma seçenekleri sunar. Daha büyük, daha karmaşık ağlar için uygundurlar ve merkezi yönetime izin verirler.</p>
+<p><strong>Akıllı Switch:</strong> Bu anahtarlar yönetilen anahtarlara benzer özelliklere sahiptir ancak genellikle kurulumu ve yönetimi daha kolaydır. Küçük ve orta ölçekli ağlar için uygundurlar.</p>
+<h2 id="baslik-7" tabindex="-1"><strong>Router</strong></h2>
+<ul>
+<li>Router, farklı ağları birbirine bağlayan ve veri paketlerini hedeflerine doğru yönlendiren bir ağ cihazıdır.</li>
+<li>Hem ev hem de iş yerlerinde kullanılan routerlar, birden fazla cihazın internet bağlantısını paylaşmasını sağlar ve ağ trafiğini yönetir.</li>
+<li>Farklı ağlar arasındaki veri akışını kontrol ederek güvenlik sağlar.</li>
+<li>Router, IP adresleri temelinde veri paketlerini en uygun yola yönlendirir. Bu, verilerin internet üzerinde hedeflerine ulaşmasını sağlar.</li>
+<li>Birden fazla cihazın tek bir internet bağlantısını paylaşmasını mümkün kılar. Bu sayede, evinizdeki veya ofisinizdeki tüm cihazlar internete bağlanabilir.</li>
+</ul>
+<h2 id="baslik-8" tabindex="-1"><strong>Modem</strong></h2>
+<ul>
+<li>Modem, "modülatör-demodülatör" sözcüklerinin kısaltmasıdır.</li>
+<li>İnternet sağlayıcısından gelen analog sinyalleri dijital verilere çeviren ve dijital verileri analog sinyallere çeviren bir cihazdır. Bu işlev, bilgisayarların veya diğer ağ cihazlarının internet üzerinden veri alışverişi yapmasını sağlar.</li>
+<li>Modemler, internete erişim için kritik bir role sahiptir. İnternet servis sağlayıcısı (ISP) ile iletişim kurarak internet bağlantısını sağlar.</li>
+<li>Yeni nesil modemler switch, router cihazlarının özelliklerini taşıyabilir.</li>
+</ul>
+<h3 id="baslik-9" tabindex="-1"><strong>Modem Çeşitleri</strong></h3>
+<ul>
+<li><strong>Dial-Up Modemler:</strong> Telefon hattı üzerinden internete bağlanmak için kullanılır. Veri aktarım hızları oldukça düşüktür (genellikle maksimum 56 kbps).</li>
+<li><strong>DSL Modemler:</strong> Yine telefon hattı üzerinden çalışır ancak dial-up modemlere göre çok daha yüksek hızlarda veri aktarımı yapabilir. ADSL (Asymmetric Digital Subscriber Line) ve VDSL (Very High Bitrate Digital Subscriber Line) gibi çeşitleri vardır.</li>
+<li><strong>Kablo Modemler:</strong> Televizyon kablo altyapısını kullanarak internete bağlanır. DSL modemlere kıyasla genellikle daha yüksek hızlarda veri aktarımı sağlar.</li>
+<li><strong>Fiber Optik Modemler:</strong> Fiber optik kablolar üzerinden veri iletimi yapar ve çok yüksek hızlarda internet erişimi sağlar. Ev kullanıcılarından ziyade, genellikle işletmeler veya yüksek hız gerektiren uygulamalar için tercih edilir.</li>
+<li><strong>Kablosuz Modemler:</strong> Mobil ağ teknolojileri (3G, 4G/LTE, 5G) üzerinden internete bağlanır. Taşınabilir internet erişimi için idealdir.</li>
+</ul>
+<h2 id="baslik-10" tabindex="-1"><strong>Access Point (AP)</strong></h2>
+<ul>
+<li>Access Point (AP), kablosuz cihazların kablolu bir ağa bağlanabilmesini sağlar.</li>
+<li>AP'ler, Wi-Fi sinyalini alır ve ethernet üzerinden router'a veya switch'e aktarır. Böylece, kablosuz cihazlar ağa erişim sağlayabilir.</li>
+<li>Genellikle ofislerde ve kamu alanlarında, geniş bir alana Wi-Fi erişimi sağlamak için kullanılır.</li>
+</ul>
+<h2 id="baslik-11" tabindex="-1"><strong>Firewall</strong></h2>
+<ul>
+<li>Firewall, bir ağın içindeki ve dışındaki veri trafik arasında ağ güvenliği sağlayan cihazıdır. Gelen ve giden veri paketlerini izler ve belirli güvenlik kurallarına dayanarak bu paketlere izin verir veya onları engeller. Firewall'lar, izinsiz erişimi önlemek ve ağınızı zararlı trafikten korumak için tasarlanmıştır.</li>
+<li>Ağ trafiğini izler ve güvenlik politikalarına uygun olmayan trafiği engeller.</li>
+<li>Ağa giren ve ağdan çıkan tüm bağlantıları izler, şüpheli aktiviteleri tespit eder ve gerektiğinde müdahale eder.</li>
+<li>Kullanıcıların ve cihazların ağa erişimini kontrol eder.</li>
+</ul>
+<h3 id="baslik-12" tabindex="-1"><strong>Firewall Çeşitleri</strong></h3>
+<ul>
+<li><strong>Paket Filtreleme:</strong> En basit türde bir firewall'dur. Veri paketlerini, IP adresi, port numarası ve protokol gibi bilgilere göre filtreler.</li>
+<li><strong>Durum Denetimli:</strong> Bağlantıların durumunu takip eder ve bu bilgiyi veri paketlerini filtrelemek için kullanır. Daha dinamik ve güvenilir bir koruma sağlar.</li>
+<li><strong>Uygulama Katmanı (Proxy Firewall):</strong> Uygulama seviyesinde trafik kontrolü yapar. Tüm veri akışını inceleyerek daha derinlemesine bir koruma sunar.</li>
+<li><strong>Next-Generation Firewall (NGFW):</strong> Geleneksel firewall özelliklerinin yanı sıra, gelişmiş tehdit önleme, entegre saldırı önleme sistemleri (IPS) ve derin paket inceleme gibi özelliklere sahiptir.</li>
+</ul>
+<h2 id="baslik-13" tabindex="-1">Ağ Kablo Türleri</h2>
+<ul>
+<li>Ağ kabloları, bilgisayarlar, sunucular ve ağ cihazları arasında bağlantı kurulmasını ve veri aktarımını sağlayan ağ elemanlardır.</li>
+<li>Her biri belirli amaçlar için tasarlanmış çeşitli standart ağ  kablosu türleri mevcuttur.</li>
+</ul>
+<h2 id="baslik-14" tabindex="-1">Koaksiyel Kablo</h2>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="Koaksiyel Kablo: büyüt"><img decoding="async" class="loading-image is-loading" alt="Koaksiyel Kablo" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/9a8044d8-66f6-4186-b4ea-e0c238721ec0/coaxial-cable-a88b4944e.webp"></button></span></p>
+<ul>
+<li>Eski bir teknolojidir. Ağ bağlantılarında koaksiyel kablolar, modem bağlantıları dışında nadiren kullanılmaktadır.</li>
+<li>Kablonun iç kısmında bulunan metalik kalkan elektromanyetik dalgalanmaya karşı korumaya yardımcı olur</li>
+<li>Radio Grade (RG) olarak kategorize edilir
+<ul>
+<li>RG-6: Modern kablo TV ve geniş bant kablo modemleri için kullanılır. Uzun mesafelerde yüksek kaliteli sinyal iletimi sağlar, bu nedenle ev ve ofis internet bağlantılarında tercih edilen bir seçenektir.</li>
+<li>RG-8: Erken dönem 10Base5 "Kalın ağ" Ethernet ağlarında kullanılırdı. Kalın ve sağlam yapısı ile büyük mesafelere veri iletimi yapabilme kapasitesine sahiptir, ancak günümüzde daha modern teknolojilerle yer değiştirmiştir.</li>
+<li>RG-58: Erken dönem 10Base2 "İnce ağ" Ethernet ağlarında kullanılır. Daha küçük ve esnek yapısı ile orta mesafelerde veri iletimi için uygun bir seçenektir. Günümüzde bazı amatör radyo ve düşük güçlü uygulamalarda hala kullanılmaktadır.</li>
+<li>RG-59: Genellikle kapalı devre TV (CCTV) ağları için kullanılır. Kısa mesafe video iletiminde etkili bir seçenek olup, güvenlik kamerası sistemlerinde yaygın olarak tercih edilir.</li>
+</ul>
+</li>
+</ul>
+<h3 id="baslik-15" tabindex="-1">Koaksiyel Kablo Konnektörleri</h3>
+<ul>
+<li>
+<p>BNC Konnektör</p>
+<ul>
+<li><span class="lesson-image"><button class="lesson-image-open" aria-label="Koaksiyel Kablo Konnektörleri: büyüt"><img decoding="async" class="loading-image is-loading" alt="Koaksiyel Kablo Konnektörleri" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/9a8044d8-66f6-4186-b4ea-e0c238721ec0/bnc-connector-09e4d8879.webp"></button></span></li>
+<li>Genellikle güvenlik kameraları, video ekipmanları ve bazı ağ bağlantılarında kullanılır.</li>
+</ul>
+</li>
+<li>
+<p>F-Konnektör</p>
+<ul>
+<li><span class="lesson-image"><button class="lesson-image-open" aria-label="Koaksiyel Kablo Konnektörleri: büyüt"><img decoding="async" class="loading-image is-loading" alt="Koaksiyel Kablo Konnektörleri" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/9a8044d8-66f6-4186-b4ea-e0c238721ec0/F-Connector-02ec4b9ea.webp"></button></span></li>
+<li>Kablo TV, uydu alıcıları, modemler gibi geniş bant iletişim cihazlarında tercih edilir.</li>
+</ul>
+</li>
+</ul>
+<h2 id="baslik-16" tabindex="-1">Çift Bükümlü Kablo</h2>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="Çift Bükümlü Kablo: büyüt"><img decoding="async" class="loading-image is-loading" alt="Çift Bükümlü Kablo" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/9a8044d8-66f6-4186-b4ea-e0c238721ec0/twisted-pair-cable-ec47795ab.webp"></button></span></p>
+<p>Çift bükümlü kablo, içerisinde birbirine bükülmüş bakır tel çiftlerinin bulunduğu bir iletim ortamıdır. Bu kablolar, analog ve dijital veri iletiminde yaygın olarak kullanılır ve genellikle yerel alan ağları (LAN) kurulumunda tercih edilir. Çift bükümlü kabloların temel amacı, elektromanyetik parazitlere (EMI) ve dış gürültüye karşı koruma sağlayarak veri iletimini güvenilir bir şekilde gerçekleştirmektir. Kablonun bu özelliği, tel çiftlerinin birbirine bükülmesiyle sağlanır, bu büküm sayesinde bir çift üzerindeki herhangi bir parazit etkisi, çiftin diğer telini etkileyerek bu parazitlerin etkisini azaltır.</p>
+<h3 id="baslik-17" tabindex="-1">Bükümlü Kablo türleri</h3>
+<ul>
+<li>
+<p><strong>Korumasız Bükümlü Çift (UTP)</strong></p>
+<ul>
+<li>UTP kablolar, ek bir koruyucu ekran olmadan sadece izolasyon malzemesi ile çevrili bükümlü tel çiftlerinden oluşur. Bu kablolar, ofis binaları ve evlerde kullanılan en yaygın ağ kablo türüdür.</li>
+</ul>
+</li>
+<li>
+<p><strong>Korumalı Bükümlü Çift (STP)</strong></p>
+<ul>
+<li>STP kablolar, her bir bükümlü çiftin etrafında veya tüm çiftlerin dışında metal bir ekran bulunan yapıdadır. Bu ekran, kablonun elektromanyetik parazit ve gürültüden daha iyi korunmasını sağlar. STP kablolar genellikle, elektromanyetik gürültünün yüksek olduğu sanayi tesisleri gibi ortamlarda veya yüksek hızlı veri iletimi gerektiren uygulamalarda kullanılır.</li>
+</ul>
+</li>
+</ul>
+<h3 id="baslik-18" tabindex="-1">Bükümlü Kablo Standartları</h3>
+<p>Bükümlü kablo standartları, Ethernet ağlarının temelini oluşturan ve farklı iletim hızları, frekans aralıkları ve uygulama alanları için tasarlanmış kablo türlerini tanımlar. Bu standartlar, kablonun kategori (Cat) olarak bilinen sınıflandırmasını içerir. Her kategori, belirli bir maksimum frekans ve iletim hızı sunar. Aşağıda, kablo standartlarının özellikleri yer almaktadır.</p>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="Bükümlü Kablo Standartları: büyüt"><img decoding="async" class="loading-image is-loading" alt="Bükümlü Kablo Standartları" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/9a8044d8-66f6-4186-b4ea-e0c238721ec0/twistedCablePairStandards-5ed5bfa59.webp"></button></span></p>
+<h3 id="baslik-19" tabindex="-1">Çift Bükümlü Kablo Konnektörleri</h3>
+<p><strong>RJ-11</strong></p>
+<ul>
+<li><span class="lesson-image"><button class="lesson-image-open" aria-label="Çift Bükümlü Kablo Konnektörleri: büyüt"><img decoding="async" class="loading-image is-loading" alt="Çift Bükümlü Kablo Konnektörleri" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/9a8044d8-66f6-4186-b4ea-e0c238721ec0/rj11-0feebe456.webp"></button></span></li>
+<li>Telefon bağlantıları için kullanılan 4 pinli bağlantı.</li>
+</ul>
+<p><strong>RJ-45</strong></p>
+<ul>
+<li><span class="lesson-image"><button class="lesson-image-open" aria-label="Çift Bükümlü Kablo Konnektörleri: büyüt"><img decoding="async" class="loading-image is-loading" alt="Çift Bükümlü Kablo Konnektörleri" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/9a8044d8-66f6-4186-b4ea-e0c238721ec0/rj45-6c439aada.webp"></button></span></li>
+<li>Bilgisayarlar arası iletişimde ve bilgisayarların yerel ağa bağlanmasında kullanılan 8 pinli kablo türü</li>
+</ul>
+<p><strong>DB-9</strong></p>
+<ul>
+<li><span class="lesson-image"><button class="lesson-image-open" aria-label="Çift Bükümlü Kablo Konnektörleri: büyüt"><img decoding="async" class="loading-image is-loading" alt="Çift Bükümlü Kablo Konnektörleri" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/9a8044d8-66f6-4186-b4ea-e0c238721ec0/db9-a084e73f8.webp"></button></span></li>
+<li>Ağ cihazlarındaki seri bağlantılar için kullanılan 9 pinli kablo türü.</li>
+</ul>
+<h3 id="baslik-20" tabindex="-1">TIA/EIA 568A &amp; 568B Kablolama Standartları</h3>
+<p>RJ-45 konektörleri için pin düzenini belirleyen endüstri standartlarıdır</p>
+<ul>
+<li>
+<p>İki Standart:</p>
+<ul>
+<li>568A &amp; 568B</li>
+<li>568B daha yenidir ve önerilen standarttır.</li>
+</ul>
+</li>
+<li>
+<p>Her ikisi de kullanılabilir.</p>
+</li>
+<li>
+<p>Diğer bilgisayar ve cihazlar ile uyumlu çalışılabilmesi için geliştirilmiş standartlardır.</p>
+</li>
+<li>
+<p>Kablo içerisindeki kabloların renk sırasına göre pinlenir.</p>
+<ul>
+<li><span class="lesson-image"><button class="lesson-image-open" aria-label="TIA/EIA 568A &amp; 568B Kablolama Standartları: büyüt"><img decoding="async" class="loading-image is-loading" alt="TIA/EIA 568A &amp; 568B Kablolama Standartları" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/9a8044d8-66f6-4186-b4ea-e0c238721ec0/TIA-EIA-568A-and-568B-Wiring-Standards-9a691875d.webp"></button></span></li>
+</ul>
+</li>
+</ul>
+<h4 id="baslik-21" tabindex="-1">Düz  ve Çapraz Bağlantı</h4>
+<h5 id="baslik-22" tabindex="-1">Düz Bağlantı</h5>
+<p>-Düz bağlantı kablosu, her iki uçtaki bağlantı düzeninin aynı olduğu bir kablolama türüdür. Bu, bir uçtaki her pinin, diğer uçtaki aynı numaralı pine doğrudan bağlandığı anlamına gelir (örneğin, 1. pin 1. pine, 2. pin 2. pine vb.). Düz bağlantı kablosu, genellikle farklı türdeki ağ cihazlarını birbirine bağlamak için kullanılır, örneğin bir bilgisayar ve bir switch ya da bir router ve bir switch gibi.</p>
+<ul>
+<li>Bilgisayar ile switch/router bağlantısı</li>
+<li>Router ile switch bağlantısı</li>
+<li>Hub ile switch bağlantısı</li>
+</ul>
+<h5 id="baslik-23" tabindex="-1">Çapraz Bağlantı</h5>
+<ul>
+<li>
+<p>Çapraz bağlantı kablosu, bir uçtaki bazı kabloların diğer uçtaki farklı pinlere bağlandığı bir kablolama türüdür. Bu tür kablolar, genellikle aynı türdeki iki cihazı (örneğin, iki bilgisayarı veya iki switchi) doğrudan birbirine bağlamak için kullanılır.</p>
+<ul>
+<li>
+<p>İki bilgisayarın doğrudan birbirine bağlanması</p>
+</li>
+<li>
+<p>İki switchin veya iki hub'ın birbirine bağlanması</p>
+</li>
+<li>
+<p>Router'ların peer-to-peer bağlantısı</p>
+</li>
+<li>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="Çapraz Bağlantı: büyüt"><img decoding="async" class="loading-image is-loading" alt="Çapraz Bağlantı" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/9a8044d8-66f6-4186-b4ea-e0c238721ec0/twistedCablePairStandards-5ed5bfa59.webp"></button></span></p>
+</li>
+</ul>
+</li>
+</ul>
+<p>Günümüzde birçok modern ağ cihazı, "Auto-MDIX" (Otomatik Orta Segment Bağlantısı Çapraz) özelliği sayesinde hem düz hem de çapraz bağlantı kablosu gereksinimlerini otomatik olarak algılayıp uyum sağlayabilmektedir. Bu, kullanıcıların hangi tip kablonun gerekli olduğunu düşünmek zorunda kalmadan cihazları birbirine bağlamasına olanak tanır. Bu özellikle, çapraz bağlantı kablosunun önemi azalmıştır.</p>
+<h2 id="baslik-24" tabindex="-1">Fiber Optik Kablolama</h2>
+<ul>
+<li><span class="lesson-image"><button class="lesson-image-open" aria-label="Fiber Optik Kablolama: büyüt"><img decoding="async" class="loading-image is-loading" alt="Fiber Optik Kablolama" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/9a8044d8-66f6-4186-b4ea-e0c238721ec0/fiberoptic-cable-ce82871a1.webp"></button></span></li>
+</ul>
+<p>Fiber optik kablo, ışık sinyalleri aracılığıyla yüksek hızda veri iletimi yapabilen bir iletişim ortamıdır. Bu kablolar, çekirdek adı verilen ve ışığı yönlendiren bir merkez bölgeden, bu çekirdeği saran bir kaplama (cladding) ve genellikle dış koruyucu bir kılıftan oluşur. Fiber optik kablolama, veri iletiminde yüksek hız ve uzun mesafelerde düşük sinyal kaybı sağlar, aynı zamanda elektromanyetik parazitten etkilenmez. İki temel fiber optik kablo türü vardır:</p>
+<ul>
+<li>Çok Modlu Fiber (MMF)
+<ul>
+<li>Daha Kısa Mesafeler (LAN / Binadan Binaya)</li>
+<li>2 Kilometreye Kadar</li>
+</ul>
+</li>
+<li>Tek modlu Fiber (SMF)
+<ul>
+<li>Çoklu moddan daha pahalı</li>
+<li>Daha Uzun Mesafeler (WAN / Şehir İçi)</li>
+<li>200 Kilometreye Kadar
+Bilgilendirme Notu: 9-mikron Tek Modlu Fiber 400 Gbps hızında 75 mil yol kat edebilir</li>
+</ul>
+</li>
+</ul>
+<h3 id="baslik-25" tabindex="-1">Fiber Optik Kablo Konnektörleri</h3>
+<p><strong>Lucent Konnektör (LC)</strong></p>
+<ul>
+<li>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="Fiber Optik Kablo Konnektörleri: büyüt"><img decoding="async" class="loading-image is-loading" alt="Fiber Optik Kablo Konnektörleri" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/9a8044d8-66f6-4186-b4ea-e0c238721ec0/lc-connector-bc95bef1a.webp"></button></span></p>
+</li>
+<li>
+<p>MMF &amp; SMF gigabit ve 10-gigabit Ethernet ağlarında yaygın olarak kullanılır.</p>
+</li>
+</ul>
+<p><strong>Subscriber Connector (SC)</strong></p>
+<ul>
+<li>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="Fiber Optik Kablo Konnektörleri: büyüt"><img decoding="async" class="loading-image is-loading" alt="Fiber Optik Kablo Konnektörleri" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/9a8044d8-66f6-4186-b4ea-e0c238721ec0/sc-connector-f2eabc00d.webp"></button></span></p>
+</li>
+<li>
+<p>MMF ve SMF gigabit Ethernet ağlarında yaygın olarak kullanılır.</p>
+</li>
+</ul>
+<p><strong>Mech. Transfer Register Jack (MTRJ)</strong></p>
+<ul>
+<li>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="Fiber Optik Kablo Konnektörleri: büyüt"><img decoding="async" class="loading-image is-loading" alt="Fiber Optik Kablo Konnektörleri" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/9a8044d8-66f6-4186-b4ea-e0c238721ec0/mtrj-connector-86765e8ea.webp"></button></span></p>
+</li>
+<li>
+<p>İki fiber optik kablo barındırır.</p>
+</li>
+<li>
+<p>MMF ağları için tasarlanmıştır.</p>
+</li>
+</ul></div>
+</article>
+<article class="lesson-article"><header class="lesson-heading"><div class="course-kicker">Bölüm 4 / 11</div><h1>Ağ Topolojileri</h1></header><div class="training-markdown"><p>Ağ topolojisi, bir ağdaki cihazların (bilgisayarlar, yazıcılar, sunucular vb.) birbirine bağlanma şeklini ve iletişim kurma yolunu tanımlar. Hem fiziksel bağlantıları (kablolar, Wi-Fi, vb.) hem de mantıksal yapıları (veri akışı, sinyal yolu) içerir.</p>
+<h3 id="baslik-1" tabindex="-1">Star Topoloji</h3>
+<p>Tüm cihazlar merkezi bir noktaya, genellikle bir hub veya switch'e bağlanır. Bu merkezi nokta, ağdaki tüm iletişimin merkezidir.</p>
+<ul>
+<li>Yeni cihazlar kolayca eklenebilir, arızalı cihazlar ağı etkilemeden çıkarılabilir.</li>
+<li>Tek bir cihazın arızalanması, ağın geri kalanını etkilemez.</li>
+<li>Merkezi cihaz arızalandığında, tüm ağ etkilenir.</li>
+<li>Ev ağları, küçük ofislerlerde   kullanılır</li>
+</ul>
+<h3 id="baslik-2" tabindex="-1">Ring Topoloji</h3>
+<p>Halka topolojisinde, her cihaz yalnızca iki komşusuyla bağlantılıdır ve bir halka oluşturacak şekilde dizilirler. Veriler, halka boyunca tek yönde akar.</p>
+<ul>
+<li>Veri paketleri belirli bir yönde ilerler, çarpışmaları azaltır.</li>
+<li>Her cihaz yalnızca iki bağlantıya ihtiyaç duyar.</li>
+<li>Tek bir noktadaki arıza tüm ağı etkileyebilir.</li>
+<li>Ağı genişletmek için halkayı kesmek gerekir, bu da karmaşıklık yaratır.</li>
+<li>Metro ağları ve bazı Lan ağlarında kullanılır.</li>
+</ul>
+<h3 id="baslik-3" tabindex="-1">Bus Topoloji</h3>
+<p>Bus topolojisinde, tüm cihazlar tek bir iletim hattına, genellikle bir koaksiyel kablo üzerine bağlanır. Bu yapı, verilerin her iki yöne de akmasına olanak tanır.</p>
+<ul>
+<li>Tek bir iletim hattı kullanıldığı için kablo maliyeti düşüktür.</li>
+<li>Tüm cihazlar aynı iletim hattını paylaşır.</li>
+<li>Kablo hasar gördüğünde, hatanın kaynağını bulmak zor olabilir.</li>
+<li>Küçük ağlar, geçici veya basit kurulum gerektiren ağlarda tercih edilir.</li>
+</ul>
+<h3 id="baslik-4" tabindex="-1">Tree Topoloji</h3>
+<p>Tree topolojisi, yıldız topolojilerinin bir hiyerarşi içinde birleşimi şeklinde düzenlenir. Bir merkezi kökten dallanarak alt ağlar oluşturulur.</p>
+<ul>
+<li>Yeni dallar eklemek kolaydır.</li>
+<li>Ağ hiyerarşik olduğu için alt ağlar kolayca yönetilebilir.</li>
+<li>Üst düzeydeki cihazların arızalanması, altındaki ağları etkiler.</li>
+<li>Ağ büyüdükçe, kablo ihtiyacı artar.</li>
+<li>Büyük kurumsal ağlar, geniş kampüs ağlarında kullanılır</li>
+</ul>
+<h3 id="baslik-5" tabindex="-1">Mesh Topoloji</h3>
+<p>Mesh topolojide, cihazlar arasında birçok bağlantı yolu vardır. Tam örgüde, her cihaz doğrudan diğer her cihazla bağlantılıdır. Kısmi örgüde ise, bazı cihazlar birden fazla bağlantıya sahiptir, ancak her cihaz her cihazla doğrudan bağlantılı değildir.</p>
+<ul>
+<li>Birden fazla yol arasında seçim yaparak, tek bir noktadaki arıza ağı etkilemez.</li>
+<li>Veriler, en verimli yolu takip ederek hedefine ulaşır.</li>
+<li>Her cihazın birden fazla bağlantısı olması nedeniyle, kablo ve cihaz maliyeti artar.</li>
+<li>Kritik iletişim ağları, veri merkezlerinde kullanılır</li>
+</ul>
+<h3 id="baslik-6" tabindex="-1">Peer to peer (P2P) Topoloji</h3>
+<p>Peer to peer  topolojide, her cihaz diğerleriyle eşit yetkilere sahiptir ve doğrudan iletişim kurabilir. Bu yapı, merkezi bir yönetim veya sunucu gerektirmez.</p>
+<ul>
+<li>Yeni cihazlar kolayca eklenebilir ve ağa entegre edilebilir.</li>
+<li>Merkezi bir sunucuya veya özel donanıma ihtiyaç duymaz.</li>
+<li>Eşler arası ağlarda güvenlik ve yönetim daha karmaşık olabilir.</li>
+<li>Büyük ağlarda, kaynakların eşit dağılımı zorlaşabilir.</li>
+<li>Dosya paylaşımı, blockchain teknolojileri, bazı dağıtık uygulamalarda kullanılır.</li>
+</ul>
+<h3 id="baslik-7" tabindex="-1">Hybrid Topoloji</h3>
+<p>Hibrit topoloji, iki veya daha fazla farklı topolojinin birleşimidir. Bu yapı, farklı topolojilerin avantajlarını birleştirerek karmaşık ihtiyaçlara çözüm sunar.</p>
+<ul>
+<li>Farklı topolojilerin avantajlarından yararlanılabilir.</li>
+<li>İhtiyaçlara göre kolayca genişletilebilir veya özelleştirilebilir.</li>
+<li>Farklı topolojilerin entegrasyonu yönetimi zorlaştırabilir.</li>
+<li>Hibrit yapılar genellikle daha pahalıdır.</li>
+<li>Büyük kurumsal ağlar, karmaşık ağ ihtiyaçları olan kuruluşlar tarafından tercih edilir.</li>
+</ul></div>
+</article>
+<article class="lesson-article"><header class="lesson-heading"><div class="course-kicker">Bölüm 5 / 11</div><h1>İletişim Modları ve Türleri</h1></header><div class="training-markdown"><h2 id="baslik-1" tabindex="-1">İletişim Modları</h2>
+<p>Bilgisayar ağlarında iletişim modları, bilgisayarların ve diğer cihazların birbiriyle nasıl veri alışverişinde bulunduğunu tanımlar. İletim modu üç kategoriye ayrılmıştır:</p>
+<h3 id="baslik-2" tabindex="-1">Simpleks</h3>
+<p>Veri, sadece bir yönde akar. Gönderici, veriyi sürekli olarak alıcıya aktarırken, alıcı sadece veriyi alır ve geriye veri göndermez.Klavye ve Monitör, klavyenin yalnızca kullanıcıdan gelen verileri kabul edebilmesi ve monitörün yalnızca verileri ekranda görüntülemek için kullanılabilmesi nedeniyle simpleks iletişin modunun örnekleridir.</p>
+<h3 id="baslik-3" tabindex="-1">Half Duplex</h3>
+<p>Half dublex iletişim modunda, veriler her iki yönde de aktarılabilir, ancak bu aktarım aynı anda gerçekleşmez. Bir cihaz veri gönderirken, diğer cihaz veriyi alır ve sonra roller değişir. Bu iletişim türü, sınırlı bant genişliğine sahip ortamlarda etkilidir.Telsiz&nbsp;<strong>,</strong>&nbsp;Yarı çift yönlü modun bir örneğidir.&nbsp;</p>
+<h3 id="baslik-4" tabindex="-1">Full Duplex</h3>
+<p>Full duplex iletişim modu, verilerin her iki yönde de aynı anda serbestçe akmasına olanak tanır. Bu, eş zamanlı iletişimi mümkün kılar ve en etkili iletişim modlarından biridir. Telefon görüşmeleri ve internet üzerinden yapılan canlı sohbetler, bu iletişim modunun örneklerindendir.</p>
+<h2 id="baslik-5" tabindex="-1">İletişim Türleri</h2>
+<h3 id="baslik-6" tabindex="-1">Unicast</h3>
+<ul>
+<li>Unicast iletimi, ağ üzerinde tek bir göndericiden tek bir alıcıya veri gönderimi anlamına gelir. Bu, en yaygın kullanılan iletim modudur ve internet üzerindeki çoğu veri iletimi bu şekilde gerçekleşir.</li>
+<li>Bir web sunucusundan bilgisayarınıza bir web sayfası yüklenmesi unicast bir iletimdir.</li>
+</ul>
+<h3 id="baslik-7" tabindex="-1">Multicast</h3>
+<ul>
+<li>Multicast iletimi, tek bir göndericiden belirli bir grup alıcıya veri gönderimi anlamına gelir. Aynı verinin birden fazla alıcıya ulaştırılması gerektiğinde verimli bir yöntemdir.</li>
+<li>Canlı bir video yayını, multicast iletimi kullanılarak aynı anda birçok izleyiciye ulaştırılabilir.</li>
+</ul>
+<h3 id="baslik-8" tabindex="-1">Broadcast</h3>
+<ul>
+<li>Broadcast iletişimi, ağ üzerindeki tek bir göndericiden ağdaki tüm alıcılara veri gönderimi anlamına gelir. Gönderilen verinin ağdaki her cihaza ulaşması gerektiğinde kullanılır.</li>
+<li>Bir ağ cihazı tarafından DHCP isteği gönderimi, genellikle broadcast iletimi kullanılarak yapılır, çünkü bu istek ağdaki tüm cihazlara ulaşmalıdır.</li>
+</ul></div>
+</article>
+<article class="lesson-article"><header class="lesson-heading"><div class="course-kicker">Bölüm 6 / 11</div><h1>Ağ Modelleri</h1></header><div class="training-markdown"><p>Bilgisayar ağ modelleri, bilgisayarların birbiriyle nasıl iletişim kuracağını ve veri alışverişi yapacağını belirleyen kurallar ve protokoller bütünüdür. Bu modeller, ağın nasıl tasarlanacağını, verilerin nasıl paketleneceğini, iletilip alınacağını ve hataların nasıl düzeltilip yönetileceğini tanımlar. Ağ teknolojilerinin karmaşıklığını basitleştirerek bu teknolojileri daha iyi anlaşılması sağlanır.</p>
+<p>Farklı katmanlar halinde düzenlenmiş modeller sayesinde, her bir katmanın işlevselliği bağımsız olarak incelenebilir ve tasarlanabilir. Bu ağ modelleri, farklı üreticiler tarafından geliştirilen ağ cihazları ve yazılımlarının birbiriyle uyumlu şekilde çalışabilmesi için bir standart sağlar. En yaygın iki model OSI (Open Systems Interconnection) ve TCP/IP'dir.</p>
+<h3 id="baslik-1" tabindex="-1">Bilgisayar Ağlarının Temel Bileşenleri</h3>
+<ol>
+<li><strong>Ağ Araçları (Network Devices):</strong> Ağ kartları, modeller, switchler, routerlar gibi cihazlar veri iletimi ve yönlendirilmesi işlevlerini yerine getirir.</li>
+<li><strong>İletim Ortamları (Transmission Media):</strong> Bakır kablolar, fiber optik kablolar ve kablosuz bağlantılar gibi fiziksel veya sanal ortamlar, ağ cihazları arasında veri iletimini sağlar.</li>
+<li><strong>Protokoller (Protocols):</strong> TCP/IP, HTTP, FTP, SMTP gibi protokoller, ağ üzerinden veri iletimi için gerekli kuralları ve standartları belirler.</li>
+<li><strong>Ağ Yazılımları (Network Software):</strong> İşletim sistemleri ve ağ yönetim yazılımları, ağ cihazlarının etkileşimini ve veri akışını yönetir.</li>
+</ol>
+<h3 id="baslik-2" tabindex="-1">Ağ Modellemesi ve Standartlar</h3>
+<p>Ağ modellemesi, ağın nasıl çalıştığını anlamak ve tasarlamak için kullanılan soyut bir yaklaşımdır. Modelleme, ağın farklı yönlerini katmanlar halinde düzenleyerek, karmaşıklığı azaltır ve standartlaştırma sağlar. Bu katmanlar, ağın farklı işlevlerini temsil eder ve birbirleriyle belirlenen kurallar (protokoller) aracılığıyla iletişim kurar.</p>
+<p>Standartlar, ağ cihazlarının ve yazılımlarının birbirleriyle uyumlu bir şekilde çalışabilmesi için gerekli olan teknik özellikleri ve protokolleri belirler. Bu standartlar, farklı üreticilerden gelen cihazların ve yazılımların birlikte çalışabilmesini sağlayarak, ağların genişletilmesi ve entegrasyonu konusunda büyük kolaylıklar sunar.</p>
+<h3 id="baslik-3" tabindex="-1">Ağ Protokolleri ve İletişim</h3>
+<p>Ağ protokolleri, ağ üzerinden veri iletimi sırasında uygulanan kurallar ve standartlardır. Protokoller, veri paketlerinin nasıl oluşturulacağını, adreslendirileceğini, iletilip alınacağını ve hataların nasıl kontrol edileceğini belirler. Bu protokoller, ağın farklı katmanlarında yer alır ve her katman, belirli görevleri yerine getirir.</p>
+<p>Ağ iletişimi, veri paketlerinin bir kaynaktan hedefe doğru yolculuğunu içerir. Bu süreç, verilerin katmanlardan geçirilerek uygun biçimlere dönüştürülmesi, hedefe iletilmesi ve sonunda tekrar orijinal veriye dönüştürülmesi işlemlerini kapsar.</p>
+<h3 id="baslik-4" tabindex="-1">OSI Modeli</h3>
+<p>OSI (Open Systems Interconnection) modeli, uluslararası standartlar kuruluşu olan ISO tarafından geliştirilmiştir. Amaç, farklı sistemlerin birbiriyle uyumlu bir şekilde iletişim kurabilmesini sağlamaktır. OSI modeli yedi katmandan oluşur:</p>
+<ol>
+<li><strong>Fiziksel Katman (Physical Layer):</strong> Donanım düzeyindeki iletişimi, kablolar, kartlar ve diğer fiziksel yapılar üzerinden veri aktarımını sağlar.</li>
+<li><strong>Veri Bağlantı Katmanı (Data Link Layer):</strong> Ağ üzerindeki veri akışını düzenleyerek, verilerin doğru adreslere ulaşmasını sağlar. MAC (Media Access Control) adreslerini kullanır.</li>
+<li><strong>Ağ Katmanı (Network Layer):</strong> Verilerin farklı ağlar arası iletimini yönetir. Bu katmanda IP adresleri ve yönlendirme işlemleri bulunur.</li>
+<li><strong>Taşıma Katmanı (Transport Layer):</strong> Uçtan uca iletişimi yönetir ve veri aktarımının güvenilirliğini sağlar. TCP (Transmission Control Protocol) ve UDP (User Datagram Protocol) bu katmanda yer alır.</li>
+<li><strong>Oturum Katmanı (Session Layer):</strong> İletişim oturumlarını yönetir, bağlantıların başlatılmasını ve sonlandırılmasını kontrol eder.</li>
+<li><strong>Sunum Katmanı (Presentation Layer):</strong> Verilerin ağ üzerinden nasıl temsil edileceğini yönetir. Şifreleme ve sıkıştırma işlemleri bu katmanda gerçekleşir.</li>
+<li><strong>Uygulama Katmanı (Application Layer):</strong> Kullanıcıların ağ üzerindeki uygulamalarla etkileşime geçebilmesini sağlar. E-posta, web tarayıcıları ve diğer uç kullanıcı uygulamaları bu katmanda yer alır.</li>
+</ol>
+<h3 id="baslik-5" tabindex="-1">TCP/IP Modeli</h3>
+<p>TCP/IP modeli, internetin temelini oluşturan ve günümüzde en yaygın kullanılan ağ modelidir. OSI modeline göre daha basit bir yapıya sahiptir ve dört katmandan oluşur:</p>
+<ol>
+<li><strong>Ağ Arayüzü Katmanı (Network Interface Layer):</strong> Fiziksel ve veri bağlantı katmanlarının işlevlerini birleştirir ve donanım üzerinden veri iletimini sağlar.</li>
+<li><strong>İnternet Katmanı (Internet Layer):</strong> Ağ katmanına karşılık gelir ve IP adreslerini kullanarak verilerin yönlendirilmesini sağlar.</li>
+<li><strong>Taşıma Katmanı (Transport Layer):</strong> OSI modelindeki gibi uçtan uca iletişimi yönetir ve TCP ile UDP protokollerini içerir.</li>
+<li><strong>Uygulama Katmanı (Application Layer):</strong> OSI modelindeki oturum, sunum ve uygulama katmanlarının işlevlerini birleştirir. Kullanıcıların ağ uygulamalarıyla etkileşimini sağlar.</li>
+</ol>
+<p>Her iki model de ağ tasarımı ve veri iletişimi konusunda temel prensipleri sağlar, ancak TCP/IP modeli pratikte daha yaygın kullanılmaktadır. OSI modeli ise eğitim ve teorik anlamda ağ kavramlarını anlamada yardımcı olur.</p></div>
+</article>
+<article class="lesson-article"><header class="lesson-heading"><div class="course-kicker">Bölüm 7 / 11</div><h1>OSI Modeli</h1></header><div class="training-markdown"><p><span class="lesson-image"><button class="lesson-image-open" aria-label="Ders görseli: büyüt"><img decoding="async" class="loading-image is-shown" alt="Ders görseli" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/634c04be-ed2c-43a1-99c8-5162bd190d73/osi-encapsulation-DeEncapsulation-2-5d7a355a0.webp"></button></span></p>
+<p>OSI modeli, Uluslararası Standardizasyon Örgütü (ISO) tarafından 1984 yılında geliştirilmiş olup, günümüzde bilgisayarlar arası iletişimin mimari modeli olarak kabul edilmektedir. Bu model, veri iletim ve alımı sürecini yedi katmana ayırarak, her bir katmanın belirli görevleri yerine getirmesini ve birbirleriyle nasıl etkileşime gireceğini tanımlar. OSI modelinin amacı, farklı sistemlerin ve teknolojilerin birbiriyle uyumlu şekilde çalışabilmesi için bir çerçeve sunmaktır.</p>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="Ders görseli: büyüt"><img decoding="async" class="loading-image is-shown" alt="Ders görseli" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/634c04be-ed2c-43a1-99c8-5162bd190d73/osi-model-921d34ed6.webp"></button></span></p>
+<p><strong>Üst Katmanlar:</strong> Kullanıcılar ve programlar, bu katman aracılığıyla birbirleriyle haberleşdiği katmanlardır. Yani üst katmanlar, yazılım tarafından gerçekleştirilen işlemlerdir. Uygulama, sunum, oturum katmanları üst katmandır.</p>
+<p><strong>Alt Katmanlar:</strong> Verinin nasıl taşınacağıyla ilgili katmanlardır. Verinin bir bilgisayardan diğerine fiziksel olarak nasıl aktarılacağıyla ilgilenir. Fiziksel, veri bağlantı, ağ ve taşıma katmanları alt katmandır.</p>
+<h3 id="baslik-1" tabindex="-1">1) Fiziksel katman (Physical Layer)</h3>
+<ul>
+<li>Verinin fiziksel olarak hat üzerinden bitler halinde bir noktadan diğerine taşımak için gerekli olan islevleri kapsar.</li>
+<li>OSI modelinin en alt katmanıdır.</li>
+<li>Kablo, konnektör standartlari bu katmandadır. (UTP, RJ45, RS-232C, V.35 ve diger port standartlar).</li>
+<li>İki veya daha fazla cihazın fiziksel olarak nasıl bağlanabileceğini tanımlanır.</li>
+<li>Ağdaki iki cihaz arasındaki iletim modunun simpleks, half-duplex veya full-duplex mod olacağını tanımlanır.</li>
+<li>Donanım örnekleri ağ bağdaştırıcıları , tekrarlayıcılar, ağ hub'ları vb.'dir.</li>
+</ul>
+<h3 id="baslik-2" tabindex="-1">2) Veri Bağlantı Katmanı (Data Link Layer)</h3>
+<ul>
+<li>Ağ üzerinden bilgisayarlar veya ağ cihazları arasındaki veri aktarımını güvenilir bir şekilde gerçekleştiren katmandır. Verilerin çerçeveleme, adresleme (MAC adresleri ile) ve doğru adrese ulaşmasını ve veri iletiminde oluşabilecek hataların tespit işlemlerini gerçekleştirir.</li>
+<li>Veri göndermek isteyen bir cihazdan gelen veriyi alır. Sonra, bu veriyi çerçevelere bölerek her çerçevenin başına ve sonuna, çerçevenin nereye gitmesi gerektiğini (adresleme) ve çerçevenin doğruluğunu kontrol etmeye yarayan bilgiler (hata kontrolü) ekler. Daha sonra, bu çerçeveler ağ üzerinden alıcı cihaza gönderilir.Alıcı cihazda, Veri Bağlantı Katmanı gelen çerçeveleri alır, hata kontrolü yapar ve veriyi doğru sırayla üst katmana (Ağ Katmanı) iletir. Eğer bir hata tespit edilirse, bu katman hatanın düzeltilmesi için gerekli işlemleri yapar.</li>
+<li>Çerçeveleme: Gönderilen veriyi "çerçeve(frame)" halinde paketler. Veri paketlerinin başlangıç ve bitiş noktalarını belirler, böylece alıcı veriyi doğru bir şekilde algılayabilir.</li>
+<li>Adresleme: Her ağ cihazı, bu katmanda kendine özgü bir fiziksel adres (MAC adresi) kullanır. Veri Bağlantı Katmanı, verinin doğru cihaza ulaşmasını sağlamak için bu adresleri kullanır.</li>
+<li>Hata Kontrolü: Veri iletimi sırasında çeşitli hatalar meydana gelebilir. Veri Bağlantı Katmanı, iletilen çerçevelerdeki hataları tespit edebilir ve bazı durumlarda bu hataları düzeltebilir.</li>
+<li>Akış Kontrolü: Veri akışını kontrol ederek alıcının fazla miktarda veri ile gelmesini önler. Veri gönderimi ve alımı arasında bir denge sağlar.</li>
+</ul>
+<h2 id="baslik-3" tabindex="-1">3) Ağ Katmanı</h2>
+<ul>
+<li>Farklı ağlar arasındaki veri iletimini yönetir.Mantıksal adresleme (IP adresleri), yönlendirme ve paketleme işlemlerinden sorumludur.</li>
+<li>Bir veri paketi gönderildiğinde, Ağ Katmanı, paketin hedefine ulaşmak için takip etmesi gereken yolu belirler. Bu yol, bir dizi ağ geçidi veya yönlendirici(router) üzerinden geçebilir. Her bir geçiş noktasında, Ağ Katmanı, paketin bir sonraki varış noktasını belirler. Bu işlem, paket hedefine ulaşana kadar devam eder.</li>
+<li>Ağ trafiğini yönlendirmek için kullanılan protokollere Ağ katmanı protokolleri denir. Protokol örnekleri IPv4 ve IPv6'dır.</li>
+<li><em>Yönlendirme (Routing):</em> Ağ Katmanı, veri paketlerinin kaynaktan hedefe giden yolu belirler. Bu işlem, çeşitli yönlendirme algoritmaları kullanılarak gerçekleştirilir ve ağın durumuna göre en uygun yolun seçilmesini sağlar.</li>
+<li><em>Adresleme:</em> Her cihazın ağ üzerinde benzersiz bir adresi (IP adresi gibi) vardır. Bu adresleri kullanarak veri paketlerinin doğru hedeflere ulaşmasını sağlar.</li>
+<li><em>Paketleme:</em> Veri, bu katmanda daha küçük birimler olan paketlere bölünür. Her paket, hedef adres gibi önemli kontrol bilgilerini içeren bir başlık eklenir.</li>
+<li><em>Hata Tespiti ve Düzeltme:</em> Paketlerin kaybı veya hatalı iletimi gibi sorunları tespit eder ve üst katmanlara bilgi verir.</li>
+<li>Yönlendiriciler katman 3 cihazlarıdır, bu katmanda belirtilirler ve bir ağlar arası yönlendirme hizmetlerini sağlamak için kullanılırlar.</li>
+</ul>
+<h2 id="baslik-4" tabindex="-1">4) Taşıma Katmanı</h2>
+<ul>
+<li>Taşıma katmanı, uçtan uca veri iletiminin güvenilirliğini, eksizliğini ve verimliliğini sağlar.</li>
+<li>Bu süreçler sırasında, veri akış kontrolü, hata kontrolü ve tıkanıklık kontrolü gibi işlemler yapılır.</li>
+<li>Verileri üst katmandan alır ve bunları segment adı verilen daha küçük birimlere dönüştürür.</li>
+<li>Taşıma Katmanı, üst katmandan(Oturum katmanı) gelen veriyi alır segmentlere böler ve her segmente, hedef bilgileri ve sıra numaraları gibi kontrol bilgileri eklenerek  ağ katmanına iletilir.</li>
+<li>Ağ Katmanından, gelen segmentleri alır, yeniden birleştirir ve üst katmana(Oturum katmanı) iletir.</li>
+<li><strong>Segmentasyon ve yeniden birleştirme:</strong>&nbsp;Taşıma katmanı mesajı üst katmandan aldığında, mesajı birden fazla segmente ayırır ve her segmente, her segmenti benzersiz şekilde tanımlayan bir sıra numarası atanır.&nbsp;Mesaj hedefe ulaştığında, taşıma katmanı mesajı sıra numaralarına göre yeniden birleştirir.</li>
+<li><strong>Bağlantı kontrolü:</strong>&nbsp;Taşıma katmanı iki hizmet sağlar Bağlantı odaklı hizmet ve bağlantısız hizmet.&nbsp;Bağlantısız bir hizmet, her segmenti ayrı bir paket olarak ele alır ve hepsi hedefe ulaşmak için farklı rotalarda seyahat eder.&nbsp;Bağlantı odaklı bir hizmet, paketleri teslim etmeden önce hedef makinedeki taşıma katmanıyla bağlantı kurar.&nbsp;Bağlantı yönelimli hizmette tüm paketler tek bir rotada hareket eder.</li>
+<li><strong>Hata kontrolü:</strong>&nbsp;Taşıma katmanı aynı zamanda Hata kontrolünden de sorumludur.&nbsp;Hata kontrolü tek bağlantı yerine uçtan uca gerçekleştirilir.&nbsp;Gönderici taşıma katmanı, mesajın hedefe hatasız ulaşmasını sağlar.</li>
+</ul>
+<p><strong>Taşıma Katmanı Protokolleri Taşıma Katmanı'nda iki temel protokol kullanılır:</strong></p>
+<ul>
+<li><strong>TCP</strong>
+<ul>
+<li>Güvenilir bir iletişim sağlar. Veri paketlerinin kayıpsız şekilde ulaşmasını garantiler.</li>
+<li>Sistemlerin internet üzerinden iletişim kurmasını sağlayan standart bir protokoldür.</li>
+<li>Veriler TCP bağlantısı üzerinden gönderildiğinde, TCP protokolü verileri segmentler olarak bilinen daha küçük birimlere böler.&nbsp;Her bölüm internet üzerinden birden fazla güzergah kullanarak seyahat eder ve varış noktasına farklı sıralarda ulaşır.&nbsp;Paketleri alıcı uçta doğru sıraya göre yeniden sıralar.</li>
+</ul>
+</li>
+<li><strong>UDP</strong>
+<ul>
+<li>Hızlı, ancak güvenilir olmayan iletişim sağlar. TCP'ye kıyasla daha az kaynak kullanır ancak iletilen verilerin doğru sırayla veya hatalardan arınmış şekilde ulaşmasını garantilemez.</li>
+<li>Bu durumda alıcı paket alındığında herhangi bir bildirim göndermediğinden, gönderen de herhangi bir bildirim beklemediğinden güvenilmez bir aktarım protokolüdür.&nbsp;Bu nedenle, bu bir protokolü güvenilmez hale getirir.</li>
+<li>Video bağlantıları buna örnek verilebilir.</li>
+</ul>
+</li>
+</ul>
+<h2 id="baslik-5" tabindex="-1">5) Oturum Katmanı</h2>
+<p>Oturum katmanı, uygulamalar arasında iletişim oturumlarının yönetilmesinden sorumludur. Bu katman, oturumların başlatılması, yönetilmesi ve sonlandırılması işlevlerini gerçekleştirir.</p>
+<h2 id="baslik-6" tabindex="-1">6) Sunum Katmanı</h2>
+<ul>
+<li>Bu katman, verileri başka bir formata dönüştüren işletim sisteminin bir parçasıdır.</li>
+<li>Veri sıkıştırma ve açma, sifreleme, sifre çözme, ASCII dönüşümü gibi islevlerin yerine getirilmesini kapsar.</li>
+<li><strong>Veri Formatlama ve Dönüştürme:</strong> Sunum Katmanı, verinin farklı sistemler arasında uyumlu hale getirilmesi için gerekli dönüşümleri yapar. Örneğin, bir sistemdeki verinin başka bir sistemde anlaşılır bir formata dönüştürülmesi.</li>
+<li><strong>Veri Sıkıştırma:</strong> Verinin ağ üzerinden daha hızlı iletilmesi için, Sunum Katmanı veriyi sıkıştırır. Bu işlem, ağ trafiğini azaltır ve veri iletim hızını artırır.</li>
+<li><strong>Veri Şifreleme ve Güvenlik:</strong> Verinin güvenli bir şekilde iletilmesi için, Sunum Katmanı şifreleme ve güvenlik protokolleri(ssl vb.) kullanır. Bu, özellikle hassas verilerin iletimi sırasında önemlidir.</li>
+<li><strong>Veri Kodlama ve Çözme:</strong> Verinin anlaşılır bir biçimde kodlanması ve hedefteki sistem tarafından doğru bir şekilde çözülmesi, bu katmanın sorumlulukları arasındadır.</li>
+</ul>
+<h2 id="baslik-7" tabindex="-1">7) Uygulama Katman</h2>
+<p>Uygulama Katmanı, kullanıcıların ağ üzerindeki uygulamalarla etkileşime geçebilmeleri için gerekli olan protokolleri ve arayüzleri içerir. Bu katman, e-posta gönderimi, dosya transferi, uzaktan erişim ve web sayfalarının görüntülenmesi gibi işlevleri gerçekleştiren uygulamalara doğrudan hizmet eder.</p>
+<ul>
+<li>Uygulama katmanı, kullanıcıların ve uygulama işlemlerinin ağ hizmetine erişmesi için bir pencere görevi görür.</li>
+<li>Ağ, kaynak tahsisi vb. gibi konuları ele alır.</li>
+<li>Uygulama katmanı bir uygulama değildir ancak uygulama katmanı işlevlerini yerine getirir.</li>
+<li>Bu katman son kullanıcılara ağ servislerini sağlar.</li>
+<li>Çeşitli protokoller kullanarak iletişimi gerçekleştirir. Bu protokollerden bazıları şunlardır:</li>
+</ul>
+<ul>
+<li><strong>HTTP (Hypertext Transfer Protocol):</strong> Web sayfalarının internet üzerinden iletilmesi ve görüntülenmesi için kullanılır.</li>
+<li><strong>FTP (File Transfer Protocol):</strong> Dosya transferi işlemleri için kullanılan bir protokoldür.</li>
+<li><strong>SMTP (Simple Mail Transfer Protocol):</strong> E-posta gönderimi için kullanılır.</li>
+<li><strong>POP3 (Post Office Protocol version 3) ve IMAP (Internet Message Access Protocol):</strong> E-posta alımı için kullanılan protokollerdir.</li>
+</ul>
+<ul>
+<li>Kullanıcı, bir web tarayıcısı üzerinden bir web sitesine erişmek istediğinde, Uygulama Katmanı HTTP protokolünü kullanarak bu isteği işler. İlgili web sunucusuna bir HTTP isteği gönderilir ve sunucu, istenen web sayfasını HTTP protokolü aracılığıyla kullanıcıya iletilmek üzere hazırlar.</li>
+</ul>
+<h2 id="baslik-8" tabindex="-1">Bir veri paketinin kaynaktan hedefe akışı:</h2>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="Bir veri paketinin kaynaktan hedefe akışı:: büyüt"><img decoding="async" class="loading-image is-shown" alt="Bir veri paketinin kaynaktan hedefe akışı:" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/634c04be-ed2c-43a1-99c8-5162bd190d73/osi-ncapsulation-DeEncapsulation-afade08f0.webp"></button></span></p>
+<ol>
+<li>
+<p>Uygulama Katmanı (Katman 7) : Kullanıcı, bir web sayfası isteğinde bulunur. Bu istek, örneğin bir web tarayıcısı aracılığıyla gerçekleştirilir. Uygulama katmanı, kullanıcının isteğini alır ve bu isteği ağa göndermek üzere uygun bir formata dönüştürür. HTTP, FTP gibi protokoller bu katmanda çalışır.</p>
+</li>
+<li>
+<p>Sunum Katmanı (Katman 6): Bu katman, veriyi ağ üzerinden iletilmek üzere uygun formata dönüştürür (şifreleme, sıkıştırma, dönüştürme). Örneğin, bir metin dosyasının UTF-8 formatına dönüştürülmesi.</p>
+</li>
+<li>
+<p>Oturum Katmanı (Katman 5): Oturum katmanı, uygulamalar arasında iletişim oturumlarını yönetir. Bu, veri alışverişinin başlangıcını, yönetimini ve sonlandırılmasını içerir.</p>
+</li>
+<li>
+<p>Taşıma Katmanı (Katman 4): Taşıma katmanı, veriyi segmentlere bölerek hedefe güvenli bir şekilde ulaşmasını sağlar. TCP veya UDP gibi protokoller bu katmanda çalışır ve uçtan uca iletişimi yönetir.</p>
+</li>
+<li>
+<p>Ağ Katmanı (Katman 3): Ağ katmanı, veri paketlerini kaynaktan hedefe yönlendirir. IP adresleri ve yönlendirme protokolleri bu katmanda kullanılır. Bu katman, verinin hangi yol üzerinden iletilmesi gerektiğine karar verir.</p>
+</li>
+<li>
+<p>Veri Bağlantı Katmanı (Katman 2): Veri bağlantı katmanı, veriyi fiziksel ağ üzerinde çerçeveler halinde iletilmek üzere hazırlar. MAC adresleri bu katmanda kullanılır ve hata tespiti gibi işlevleri yerine getirir.</p>
+</li>
+<li>
+<p>Fiziksel Katman (Katman 1): Fiziksel katman, veriyi elektriksel, optik veya radyo sinyalleri olarak ağ üzerinden iletilmek üzere dönüştürür. Bu katman, verinin gerçek ağ kablosu, fiber optik veya kablosuz ağ aracılığıyla iletiminden sorumludur.</p>
+</li>
+</ol>
+<p>Hedef sisteme veri paketi ulaştığında, yukarıdaki adımların tersi sırayla işlenir. Fiziksel katmandan başlayarak, uygulama katmanına kadar her katmanda gerekli işlemler uygulanır.</p></div>
+</article>
+<article class="lesson-article"><header class="lesson-heading"><div class="course-kicker">Bölüm 8 / 11</div><h1>TCP/IP Modeli</h1></header><div class="training-markdown"><ul>
+<li>TCP/IP modeli, ağ iletişimi için temel bir çerçeve sağlayan ve internetin temelini oluşturan bir modeldir.</li>
+<li>"Transmission Control Protocol/Internet Protocol" kelimelerinin kısaltmasıdır ve OSI modeline benzer şekilde, ağ üzerindeki veri iletim sürecini katmanlar halinde düzenler.</li>
+<li>OSI modelinden önce geliştirilmiştir. Daha basitleştirilmiş bir yapıya sahiptir ve dört katmandan oluşur. Bu katmanlar, uygulama, taşıma, internet ve ağ erişim katmanlarıdır.</li>
+<li>Her katman, ağ iletişiminin farklı bir yönünü ele alır ve bir üst katmana hizmetler sağlar.</li>
+<li>TCP/IP, adını iki ana protokolden alır: TCP (Transmission Control Protocol) ve IP (Internet Protocol), sırasıyla Taşıma ve İnternet katmanlarının temel protokolleridir.</li>
+</ul>
+<ul>
+<li>TCP/IP Protokolünde veri akışı:</li>
+<li><span class="lesson-image"><button class="lesson-image-open" aria-label="Ders görseli: büyüt"><img decoding="async" class="loading-image is-shown" alt="Ders görseli" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/e46b2dee-f6fa-44de-86f2-a1e0c105d4e2/tcp-data-flow-76501ca5b.webp"></button></span></li>
+</ul>
+<h2 id="baslik-1" tabindex="-1">Uygulama katmanı</h2>
+<ul>
+<li>Uygulama katmanı, TCP/IP modelinde en üstteki katmandır.</li>
+<li>Son kullanıcının ağ üzerindeki uygulamalarla etkileşime geçebilmesi için gerekli olan arayüzleri ve protokolleri sağlar. Web tarayıcıları, e-posta istemcileri ve çevrimiçi oyunlar gibi uygulamalar, Uygulama Katmanı'ndaki protokoller sayesinde çalışır.</li>
+</ul>
+<h3 id="baslik-2" tabindex="-1">Uygulama katmanında kullanılan bazı protokoller:</h3>
+<ul>
+<li><strong>HTTP/HTTPS:</strong>&nbsp;Hyper Text Transfer Protokol(HTTP) ve Secure Hyper Text Transfer Protokol (HTTPS) internetin temelini oluşturur. İnternet tarayıcıları ve sunucular arasındaki iletişimi yönetmek için kullanılır. HTTPS, HTTP-Secure anlamına gelir. HTTP ile kriptolama protokolü olan SSL (Secure Socket Layerı) birleşimidir. Oturum açma,kimlik doğrulama gibi işlemlerin gerektiği durumlarda iletişimi şifreleyerek iletişimin güvenliğini sağlar.</li>
+<li><strong>SNMP:</strong>&nbsp; Simple Network Management Protocol(SNMP), &nbsp;TCP/IP protokol paketini kullanarak ağ cihazlarını(router,switch vb.) yönetmek için kullanılan bir çerçevedir.</li>
+<li><strong>SMTP:</strong> Simple Mail Transfer Protocol(SMTP), e-posta mesajları göndermek ve almak için kullanılan bir iletişim protokolüdür</li>
+<li><strong>DNS:</strong> İnternete bir bilgisayarı yada internet sitesini bağlantısını benzersiz bir şekilde tanımlamak için bir IP adresi kullanılır. Bu karmaşık IP adresi yerine adlandırılır. Domain Name System(DNS) de alan adlarını IP adreslerine çevirerek internet kaynaklarına erişebilmesini sağlar.</li>
+<li><strong>TELNET:</strong> Telecommunication Network(TELNET) Yerel bilgisayar ile uzak bilgisayar arasında terminal bağlantısı kurulmasını sağlar.</li>
+<li><strong>SSH:</strong> Secure Shell(SSH) ağ cihazlarına ve sunucularına erişmek için kullanılır. SSH TELNET protokolü temel farkı trafiği her iki yönde de şifreleyerek veri güvenliğini sağlar.</li>
+<li><strong>FTP:</strong>&nbsp;File Transfer Protocol(FTP), dosyaları bir bilgisayardan başka bir bilgisayara aktarmak için kullanılır.</li>
+</ul>
+<h2 id="baslik-3" tabindex="-1">Taşıma katmanı</h2>
+<ul>
+<li>Uçtan uca iletişiminden sorumludur. Veri akışını kontrol eder ve veri paketlerinin sıralı bir şekilde iletildiği katmandır.</li>
+<li>İki ana protokol kullanılır:</li>
+</ul>
+<h3 id="baslik-4" tabindex="-1">Transmission Control Protocol(TCP)</h3>
+<p>Bir TCP paketi, header(başlık) ve data(veri) olmak üzere iki ana bölümden oluşur.</p>
+<p>TCP Segment Formatı</p>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="Transmission Control Protocol(TCP): büyüt"><img decoding="async" class="loading-image is-shown" alt="Transmission Control Protocol(TCP)" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/e46b2dee-f6fa-44de-86f2-a1e0c105d4e2/tcpsegment-b8f04ce25.webp"></button></span></p>
+<p><strong>Header(Başlık):</strong> TCP paketi başlangıcında yer alır ve en az 20 bayttan oluşur. Başlık, veri iletimini kontrol etmek ve yönetmek için gerekli birçok kontrol bilgisini içerir.</p>
+<ul>
+<li><strong>Source(Kaynak) Port:</strong> İletişimi başlatan istemci cihazın kullandığı port numarasıdır. Source port numarası, gönderen cihazın hangi uygulamasının veri gönderdiğini belirtir.</li>
+<li><strong>Destination(Hedef) Port:</strong> : İletişimin hedefindeki bilgisayarın kullandığı port numarasıdır. Hedef port numarası, alıcı cihazdaki hedef uygulamanın tanımlayıcısıdır. Örneğin, web sunucuları - genellikle HTTP için 80, HTTPS için 443 port numaralarını kullanır.</li>
+<li><strong>Sequence Number(Sıra Numarası)</strong>: Segmentin akışındaki sırasını belirler, verilerin doğru sırada yeniden birleştirilmesini sağlar.</li>
+<li><strong>Acknowledgment Number (Onaylama Numarası):</strong> Alınan segmentin sıra numarasını onaylar.</li>
+<li><strong>Header Length(Başlık Uzunluğu):</strong> Başlığın uzunluğunu belirtir ve genellikle 20-60 bayt arasındadır.</li>
+<li><strong>Flags(Bayraklar):</strong> Bağlantının kurulması, yönetilmesi ve sonlandırılması için kullanılan kontrol sinyallerini içerir. Örneğin, SYN, ACK, FIN.</li>
+<li><strong>Window Size(Pencere Boyutu):</strong> Alıcı tarafın alabileceği veri miktarını belirler, ağ tıkanıklığını önlemeye yardımcı olur.</li>
+<li><strong>Checksum(Hata Sınama Biti)</strong>: Veri paketin hata kontrolünü sağlar.</li>
+<li><strong>Urgent Pointer(Acil İşaretçisi):</strong> Acil verilerin varlığını ve sıralamasını belirtir.</li>
+</ul>
+<p><strong>Data(Veri):</strong> Başlıktan sonra gelen bölüm, uygulama katmanından gelen asıl verileri içerir. Bu bölümün boyutu, ağın MTU (Maximum Transmission Unit) değerine ve başlığın uzunluğuna bağlı olarak değişebilir.</p>
+<p>Ağ üzerinde iki cihaz arasında güvenilir bir bağlantı kurulmasını sağlayan bir süreçtir. Bu işlem, veri iletiminin doğru ve güvenilir bir şekilde gerçekleşmesini garantiler.Hatalı veya eksik paketleri algılayıp yeniden ilettiği için güvenilir bir protokoldür.<br>
+Gönderim sonunda TCP, mesajın tamamını segment olarak bilinen daha küçük birimlere böler ve her segment, çerçevelerin orijinal bir mesaj oluşturacak şekilde yeniden düzenlenmesi için gereken bir sıra numarası içerir. Alıcı tarafta TCP tüm veri paketlerini toplar ve sıra numaralarına göre yeniden sıralar.</p>
+<h4 id="baslik-5" tabindex="-1">TCP Three-Way Handshake</h4>
+<p>Three-Way Handshake, TCP/IP protokolü kullanılarak bir ağ üzerinde iki cihaz arasında güvenilir bir bağlantı kurulmasını sağlayan bir süreçtir. Bu işlem, veri iletiminin her iki uçta da doğru ve güvenilir bir şekilde gerçekleşmesini garantiler. Three-Way Handshake işlemi üç ana adımdan oluşur:</p>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="TCP Three-Way Handshake: büyüt"><img decoding="async" class="loading-image is-loading" alt="TCP Three-Way Handshake" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/e46b2dee-f6fa-44de-86f2-a1e0c105d4e2/tcp-three-way-handshake-ef54efadc.webp"></button></span></p>
+<ul>
+<li><strong>1.Adım: SYN (Synchronize Sequence Numbers)</strong><br>
+İstemci, sunucuya bir SYN paketi göndererek bağlantı isteği gönderir. Bu paket, bağlantının kurulması için gerekli olan parametreleri içerir ve istemcinin başlangıç dizilim numarasını (sequence number) taşır. Bu numara, gönderilen her paketin sırasını belirlemek için kullanılır ve veri iletimindeki bütünlüğü sağlar.</li>
+<li><strong>2.Adım: SYN-ACK (Synchronize-Acknowledgment)</strong><br>
+Sunucu, istemcinin SYN paketini alır ve bağlantı kurma isteğini kabul ederse, bir SYN-ACK paketi geri gönderir. Bu paket, sunucunun kendi başlangıç dizilim numarasını ve istemcinin dizilim numarasının bir sonraki değerini onaylayan bir onaylama (acknowledgment) numarasını içerir.</li>
+<li><strong>3.Adım: ACK (Acknowledgment)</strong><br>
+İstemci, sunucunun SYN-ACK paketini alır ve bu paketi bir ACK (acknowledgment) paketi ile yanıtlar. Bu ACK paketi, sunucunun SYN-ACK paketinde belirtilen dizilim numarasının bir sonraki değerini onaylar.</li>
+</ul>
+<h3 id="baslik-6" tabindex="-1">User Datagram Protokolü (UDP)</h3>
+<ul>
+<li>Uygulamaların veri aktarımında kullandığı protokollerden biridir.</li>
+<li>Paketlerini taşımak için önceden bir bağlantı kurulmasına gerek duyulmaz.</li>
+<li>Verinin karşı tarafa iletilip iletilmediği kontrol edilmez.</li>
+<li>Kaybolan verinin tekrar gönderilmesi, akış kontrolü yoktur.</li>
+<li>Genel olarak ses ve video gönderiminde kullanılır</li>
+</ul>
+<h5 id="baslik-7" tabindex="-1">UDP Segment Formatı</h5>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="UDP Segment Formatı: büyüt"><img decoding="async" class="loading-image is-loading" alt="UDP Segment Formatı" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/e46b2dee-f6fa-44de-86f2-a1e0c105d4e2/udpsegment-1b32f5f43.webp"></button></span></p>
+<div class="markdown-table" tabindex="0" role="region" aria-label="Ders tablosu"><table><thead><tr><th>Başlık</th><th>Açıklama</th></tr></thead><tbody><tr><td>Source(Kaynak) Port</td><td>İletişimi başlatan istemci cihazın kullandığı port numarasıdır. Source port numarası, gönderen cihazın hangi uygulamasının veri gönderdiğini belirtir.</td></tr><tr><td>Destination(Hedef) Port</td><td>İletişimin hedefindeki bilgisayarın kullandığı port numarasıdır.</td></tr><tr><td>Length(Uzunluk)</td><td>Bayt cinsinden toplam bayt sayısını tanımlar.</td></tr><tr><td>Checksum(Hata Sınama Biti)</td><td>Opsiyona bağlı hata kontrolünü sağlar.</td></tr></tbody></table></div>
+<h2 id="baslik-8" tabindex="-1">İnternet Katmanı</h2>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="İnternet Katmanı: büyüt"><img decoding="async" class="loading-image is-loading" alt="İnternet Katmanı" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/e46b2dee-f6fa-44de-86f2-a1e0c105d4e2/iplayer-e6604dcf4.webp"></button></span></p>
+<ul>
+<li>İnternet'in omurgasını oluşturur ve global veri iletiminin temelini sağlar.</li>
+<li>Bir üst katmandan gelen segmentleri alıcıya, uygun yoldan hatasız ulaştırılması sağlayan katmandır.</li>
+<li>Internet Protocol(IP) bu katmanın en önemli protokolüdür ve bu katman internet protokolü olarakda bilinir.</li>
+</ul>
+<h3 id="baslik-9" tabindex="-1">Internet Protocol (IP) Protokolü:</h3>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="Internet Protocol (IP) Protokolü:: büyüt"><img decoding="async" class="loading-image is-loading" alt="Internet Protocol (IP) Protokolü:" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/e46b2dee-f6fa-44de-86f2-a1e0c105d4e2/ipencap-fda5fc6c1.webp"></button></span></p>
+<ul>
+<li>Her cihaz, IP adresi aracılığıyla tanımlanır. Bu adresleme, internet üzerindeki her cihazın benzersiz bir şekilde tanımlanmasını ve ulaşılabilir olmasını sağlar.</li>
+<li>Linux işletim sistemine sahip bilgisayara  "ifconfig" komut  ile bilgisayara atanan IP adresi görülebilir</li>
+</ul>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="Internet Protocol (IP) Protokolü:: büyüt"><img decoding="async" class="loading-image is-loading" alt="Internet Protocol (IP) Protokolü:" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/e46b2dee-f6fa-44de-86f2-a1e0c105d4e2/ifconfig-1b09f1b3f.webp"></button></span></p>
+<ul>
+<li>Veri paketleri, kaynak ve hedef IP adresleri kullanılarak, ağ üzerinde en uygun yol üzerinden yönlendirilir. Bu işlem, çeşitli yönlendirme protokolleri (RIP, OSPF, BGP) tarafından gerçekleştirilir.</li>
+<li>Taşıma katmanından gelen pakete IP başlığı ekleyerek adresleme yapar.</li>
+<li><strong>IP Adresleme:</strong>&nbsp;Bu protokol, IP adresleri olarak bilinen mantıksal ana bilgisayar adreslerini uygular.&nbsp;IP adresleri internet ve daha üst katmanlar tarafından cihazı tanımlamak ve ağlar arası yönlendirme sağlamak için kullanılır.</li>
+<li><strong>Host-to-host iletişimi:</strong>&nbsp;Verilerin iletileceği yolu belirler.</li>
+<li><strong>Veri Kapsülleme ve Biçimlendirme:</strong>&nbsp;Bir IP protokolü, taşıma katmanı protokolünden gelen verileri kabul eder.&nbsp;Bir IP protokolü, verilerin güvenli bir şekilde gönderilip alınmasını sağlar ve verileri, IP datagramı olarak bilinen mesaja kapsüller.</li>
+<li><strong>Parçalanma ve Yeniden Birleştirme:</strong>&nbsp;Veri bağlantısı katmanı protokolü tarafından IP datagramının boyutuna uygulanan sınır, Maksimum İletim birimi (MTU) olarak bilinir.&nbsp;IP datagramının boyutu MTU biriminden büyükse, IP protokolü datagramı yerel ağ üzerinde seyahat edebilmeleri için daha küçük birimlere böler.&nbsp;Parçalama gönderici veya ara yönlendirici tarafından yapılabilir.&nbsp;Alıcı tarafında tüm parçalar orijinal bir mesaj oluşturacak şekilde yeniden birleştirilir.</li>
+<li><strong>Yönlendirme:</strong>&nbsp;IP datagramının LAN, MAN, WAN gibi aynı yerel ağ üzerinden gönderilmesine doğrudan dağıtım denir.&nbsp;Kaynak ve hedef uzak ağda olduğunda IP datagramı dolaylı olarak gönderilir.&nbsp;Bu, IP datagramının yönlendiriciler gibi çeşitli cihazlar aracılığıyla yönlendirilmesiyle gerçekleştirilebilir.</li>
+</ul>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="Internet Protocol (IP) Protokolü:: büyüt"><img decoding="async" class="loading-image is-loading" alt="Internet Protocol (IP) Protokolü:" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/e46b2dee-f6fa-44de-86f2-a1e0c105d4e2/iprouting-fabbe7be8.webp"></button></span></p>
+<ul>
+<li>Yukarıdaki görselde IP adresi ile router cihazları paket yönlendirmesi ile hedefe ulaşması gösterilmektedir.</li>
+</ul>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="Internet Protocol (IP) Protokolü:: büyüt"><img decoding="async" class="loading-image is-loading" alt="Internet Protocol (IP) Protokolü:" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/e46b2dee-f6fa-44de-86f2-a1e0c105d4e2/iplayerdatagram-3c2b41a1b.webp"></button></span></p>
+<ul>
+<li>Yukarıdaki görselde, bir üst katmandan(taşıma katmanı) gelen bir TCP segmentine  IP Başlığı eklendiğindeki hali verilmiştir.</li>
+</ul>
+<h4 id="baslik-10" tabindex="-1">IP Datagram Formatı:</h4>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="IP Datagram Formatı:: büyüt"><img decoding="async" class="loading-image is-loading" alt="IP Datagram Formatı:" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/e46b2dee-f6fa-44de-86f2-a1e0c105d4e2/ipsegment-511c069cc.webp"></button></span></p>
+<div class="markdown-table" tabindex="0" role="region" aria-label="Ders tablosu"><table><thead><tr><th>Alan</th><th>Açıklama</th></tr></thead><tbody><tr><td>Version</td><td>IP sürümünü tanımlar.IPv4, IPv6 vs.</td></tr><tr><td>Internet Header Length (IHL)</td><td>Datagram başlığının gerçek uzunluğunu gösterir</td></tr><tr><td>Type Of Service (TOS)</td><td>Paketlerin ağda nasıl önceliklendirileceğini ve işleneceğini belirtir. Düşük gecikme, yüksek bant genişliği, yüksek güvenilirlik veya düşük maliyet gibi seçenekler içerir. Günümüzde DSCP ve ECN alanları için kullanılır.</td></tr><tr><td>Total Length (TL)</td><td>Datagramının bayt cinsinden toplam uzunluğunu belirtir.</td></tr><tr><td>Identification</td><td>Veri parçaların her biri için 16 bitlik değer içerir. Alıcı tarafından veriyi yeniden birleştirmek için kullanılır.</td></tr><tr><td>Flags</td><td>8 Byte'lik birimler halinde parçalarin (fragment) datagram içindeki konumunu gösterir. DF (Don't Fragment) yönlendiricilerden datagrami parçalara bölmemesini buyuran 1 bitlik bir istek alandir. Alicinin parçalar (fragment) birlestiremedigi durumlarda gereklidir. MF (More Fragment): Bir datagramin son parçasi disindaki tüm par-çalarinda MF = 1' dir.</td></tr><tr><td>Fragment Offset</td><td>Bir mesajın parçalanması meydana geldiğinde, bu alan, genel mesajda bu parçadaki verilerin gittiği ofseti veya konumu belirtir</td></tr><tr><td>Time To Live (TTL)</td><td>Datagramın ağda ne kadar süre dolaşmasına izin verildiğini belirtir. Her yönlendirici, TTL alanının değerini iletmeden önce azaltır (bir azaltır). TTL alanı sıfıra düşerse yok edilir</td></tr><tr><td>Protocol</td><td>Bir datagramın hangi üst katman protokolüne ait olduğunu belirtir(TCP,UDP,ICMP). Alıcı IP katmanı bu lana bakarak paketi bir üstünde bulunan protokolerden hangisine ileteceğini anlar</td></tr><tr><td>Header Checksum</td><td>Datagram başlığında bir bozulma olup olmadığını belirlemeye yara</td></tr><tr><td>Source Address</td><td>Gönderici internet adresi (IP)</td></tr><tr><td>Destination Address</td><td>Alıcı internet adresi (IP)</td></tr><tr><td>Options</td><td>Opsiyonel olarak farklı amaçlar için kullanılır; güvenlik, hata raporlarma vs.</td></tr><tr><td>Data</td><td>Bir üst katmandan(taşıma katması) gelen veridir</td></tr></tbody></table></div>
+<h3 id="baslik-11" tabindex="-1">Internet Control Message Protocol (ICMP)  Protokolü</h3>
+<ul>
+<li>Kontrol amaçlı bir protokoldur.</li>
+<li>ICMP mesajları IP protokolü üzerinden gönderilir.</li>
+<li>Alıcı cihazın aktif olmaması veya ağ tıkanıklığı gibi olağandışı koşullar nedeniyle verileri iletimiyorsa, göndericiye veri biriminin teslim edilemediğini bildirmek için ICMP protokolü kullanılır.</li>
+<li>Bir ICMP protokolü temel olarak iki terim kullanır:
+<ul>
+<li><strong>ICMP Testi:</strong>&nbsp;ICMP Testi hedefin ulaşılabilir olup olmadığını test etmek için kullanılır.</li>
+<li><strong>ICMP Yanıtı:</strong>&nbsp;ICMP Yanıtı, hedef cihazın yanıt verip vermediğini kontrol etmek için kullanılır.</li>
+</ul>
+</li>
+<li>ICMP protokolünün temel sorumluluğu sorunları düzeltmek değil rapor etmektir.&nbsp;Düzeltmenin sorumluluğu gönderene aittir.</li>
+<li>Bir IP adresini veya domain adresini test etmek için ping komutu kullanılır.</li>
+</ul>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="Internet Control Message Protocol (ICMP)  Protokolü: büyüt"><img decoding="async" class="loading-image is-loading" alt="Internet Control Message Protocol (ICMP)  Protokolü" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/e46b2dee-f6fa-44de-86f2-a1e0c105d4e2/ping-be9de99d9.webp"></button></span></p>
+<p>İlk Satır: Ping komutunun hedefi ve gönderilen veri boyutunu gösterir.
+Sonraki Satırlar: Her bir Echo Reply için bilgi içerir:
+* Byte miktarı: Alınan yanıtın boyutu.
+* ICMP_seq: Paket sıra numarası.
+* TTL (Time To Live): Paketin ağ üzerinde yaşayabileceği maksimum süre/hop sayısı.
+* Time: Hedeften yanıtın alınma süresi (milisaniye cinsinden).</p>
+<p>İstatistikler:<br>
+* Gönderilen ve alınan paket sayısı, paket kaybı yüzdesi ve toplam süre.
+* Round Trip Time (RTT): Min, ortalama, maksimum ve standart sapma değerleri. Bu değerler, ağ gecikmesi hakkında bilgi verir.</p>
+<p>Çıktının Önemi:
+* Paket Kaybı (%): Ağın güvenilirliği hakkında bilgi verir. Yüksek paket kaybı, ağ problemlerini gösterebilir.
+* Zaman (ms): Gecikme süresi veya törelansını ifade eder. Düşük süreler, daha iyi ağ performansını işaret eder.
+* TTL Değeri: Paketin ağda ne kadar süre dolaştığına dair fikir verir. Düşük TTL değerleri, paketin uzak bir hedefe ulaştığını gösterebilir.</p>
+<h3 id="baslik-12" tabindex="-1">Adress (ARP) Protokolü</h3>
+<ul>
+<li><strong>ARP, Adres Çözümleme Protokolü</strong>&nbsp;anlamına gelir&nbsp;.</li>
+<li>ARP, IP adresinden fiziksel adresi bulmak için kullanılan bir ağ katmanı protokolüdür.</li>
+<li><strong>İki terim esas olarak ARP Protokolü ile ilişkilidir:</strong>
+<ul>
+<li><strong>ARP isteği:</strong>&nbsp;Gönderici cihazın fiziksel adresini bilmek istediğinde ARP isteğini ağa yayınlar.</li>
+<li><strong>ARP yanıtı:</strong>&nbsp;Ağa bağlı her cihaz ARP isteğini kabul eder ve isteği işler, ancak yalnızca alıcı IP adresini tanır ve fiziksel adresini ARP yanıtı biçiminde geri gönderir.&nbsp;Alıcı, fiziksel adresi hem önbelleğe hem de datagram başlığına ekler.</li>
+</ul>
+</li>
+</ul>
+<p>Adres Çözümleme Protokolü (ARP)</p>
+<ul>
+<li>IP adresini MAC Adresi yardımı ile çözer</li>
+<li>Bir IP adresi için bir ana bilgisayarın donanım adresini bulur (ve RARP için tersi).</li>
+</ul>
+<p>ARP Command: arp -a</p>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="Adress (ARP) Protokolü: büyüt"><img decoding="async" class="loading-image is-loading" alt="Adress (ARP) Protokolü" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/e46b2dee-f6fa-44de-86f2-a1e0c105d4e2/arp-a-f29ff8b02.webp"></button></span></p>
+<h2 id="baslik-13" tabindex="-1">Ağ Erişim Katmanı (Network Access Layer)</h2>
+<ul>
+<li>OSI referans modelinde tanımlanan Fiziksel katman ile Veri Bağlantısı katmanlarını kapsar.</li>
+<li>Verilerin ağ üzerinden fiziksel olarak nasıl gönderilmesi gerektiğini tanımlar.</li>
+<li>Bu katman esas olarak aynı ağdaki iki cihaz arasında veri aktarımından sorumludur.</li>
+<li>Bu katman tarafından gerçekleştirilen işlevler, IP datagramının ağ tarafından iletilen çerçevelere kapsüllenmesi ve IP adreslerinin fiziksel adreslerle eşleştirilmesidir.</li>
+<li>Bu katmanın kullandığı protokoller ethernet, token ring, FDDI, X.25, çerçeve rölesidir.</li>
+</ul>
+<p>Ağ Erişim Katmanı, veri paketlerinin fiziksel ve lojistik ağ yapıları üzerinden nasıl iletilip alınacağını tanımlar. Bu katman, cihazların birbiriyle iletişim kurabilmesi için gerekli donanım adresleme mekanizmalarını içerir.</p>
+<p><strong>Donanım Adresleme:</strong> Her ağ cihazı, genellikle bir MAC adresi ile tanımlanır. Bu adresleme, ağ üzerindeki cihazların birbirini tanıması ve veri iletimi için gerekli olan fiziksel adresleri sağlar.</p>
+<p><strong>Veri Çerçeveleme (Framing):</strong> Ağ Erişim Katmanı, İnternet katmanından gelen paketleri (IP Datagram) bir bütün olarak devralır ve bunların başına/sonuna fiziksel iletim bilgilerini ekleyerek çerçeveleme işlemini gerçekleştirir. Bu süreç, verinin fiziksel hat üzerinden akarken alıcı tarafından nerede başlayıp nerede bittiğinin (start/stop bits) anlaşılmasını ve doğru hedefe (MAC adresi) ulaştırılmasını sağlar.</p></div>
+</article>
+<article class="lesson-article"><header class="lesson-heading"><div class="course-kicker">Bölüm 9 / 11</div><h1>Protokoller ve Port</h1></header><div class="training-markdown"><h2 id="baslik-1" tabindex="-1">Protokoller</h2>
+<ul>
+<li>Bilgisayarlar birbirleriyle ağ protokolleri ile iletişim kurar.</li>
+<li>Protokoller, makinelerin nasıl veri alışverişi yapacağını düzenleyen kurallardır ve
+etkili iletişim sağlar.</li>
+<li>Bir işletim sisteminde (OS), bir protokol bir süreç veya hizmet olarak çalışabilir.</li>
+</ul>
+<h2 id="baslik-2" tabindex="-1">Port</h2>
+<ul>
+<li>Bağlantı noktaları, bir protokol işlemine veya hizmetine benzersiz bir bağlantı noktası numarası bağlayan mantıksal yapılardır.</li>
+<li>Bilgisayarlar, ağ uygulamalarının çoklu görevi nedeniyle bağlantı noktalarına ihtiyaç duyar.</li>
+<li>Bir bilgisayarın yalnızca bir IP adresi olabileceğinden, üzerinde çalışan ağ protokollerini ve hizmetlerini ayırt etmek için bağlantı noktalarına ihtiyaç duyar.</li>
+<li>TCP/IP'nin 65.536 bağlantı noktası vardır</li>
+<li>0'dan 1023'e kadar olan port numaraları iyi bilinen portlar olarak tanımlanır. Bu portlar, IANA (Internet Assigned Numbers Authority) tarafından yönetilir ve tanımlanır.Bazı önemli rezerve edilen portlar:</li>
+</ul>
+<div class="markdown-table" tabindex="0" role="region" aria-label="Ders tablosu"><table><thead><tr><th>Servis, Protokol veya Uygulama</th><th>Port Numarası</th><th>TCP/UDP</th></tr></thead><tbody><tr><td>FTP (File Transfer Protocol)</td><td>20, 21</td><td>TCP</td></tr><tr><td>Secure FTP (SFTP)</td><td>22</td><td>TCP</td></tr><tr><td>SSH (Secure Shell Protocol)</td><td>22</td><td>TCP</td></tr><tr><td>Telnet</td><td>23</td><td>TCP</td></tr><tr><td>SMTP (Simple Mail Transfer Protocol)</td><td>25</td><td>TCP</td></tr><tr><td>DNS (Domain Name System)</td><td>53</td><td>UDP</td></tr><tr><td>DHCP (Dynamic Host Configuration Protocol)</td><td>67, 68</td><td>UDP</td></tr><tr><td>TFTP (Trivial File Transfer Protocol)</td><td>69</td><td>UDP</td></tr><tr><td>HTTP (Hypertext Transfer Protocol)</td><td>80</td><td>TCP</td></tr><tr><td>POP3 (Post Office Protocol version 3)</td><td>110</td><td>TCP</td></tr><tr><td>NTP (Network Time Protocol)</td><td>123</td><td>UDP</td></tr><tr><td>IMAP4 (Internet Message Access Protocol version 4)</td><td>143</td><td>TCP</td></tr><tr><td>SNMP (Simple Network Management Protocol)</td><td>161</td><td>UDP</td></tr><tr><td>LDAP (Lightweight Directory Access Protocol)</td><td>389</td><td>TCP</td></tr><tr><td>HTTPS (Hypertext Transfer Protocol Secure)</td><td>443</td><td>TCP</td></tr><tr><td>Server Message Block (SMB)</td><td>445</td><td>TCP</td></tr><tr><td>LDAPS (Lightweight Directory Access Protocol Secure)</td><td>636</td><td>TCP</td></tr><tr><td>RDP (Remote Desktop Protocol)</td><td>3389</td><td>TCP</td></tr><tr><td>ITU Telecommunication Standardization Sector A/V Recommendation (H.323)</td><td>1720</td><td>TCP</td></tr><tr><td>Session Initiation Protocol (SIP)</td><td>5060, 5061</td><td>TCP</td></tr></tbody></table></div>
+<h2 id="baslik-3" tabindex="-1">Domain Name System (DNS)</h2>
+<ul>
+<li>Bir alan adını karşılık gelen IP adresine çözümlemek için kullanılan protokoldür.
+<ul>
+<li>hackviser.com → 162.0.232.236</li>
+</ul>
+</li>
+<li>Varsayılan olarak UDP 53 numaralı port kullanılır. Ancak, bölge transferleri veya daha büyük yanıtlar gibi özel durumlarda TCP 53 numaralı port kullanılır.</li>
+<li><strong>nslookup</strong> aracı kullanarak DNS sorgusu yapılabilir.
+<ul>
+<li>Komut İstemcisine veya Terminal'e <code>nslookup [alan adı veya IP adresi]</code> yazın.</li>
+<li>Örneğin: <code>nslookup google.com</code></li>
+</ul>
+</li>
+</ul>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="Domain Name System (DNS): büyüt"><img decoding="async" class="loading-image is-loading" alt="Domain Name System (DNS)" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/f60b4557-1fcf-4e99-add2-501e8f493064/nslookup-454e95e9e.webp"></button></span></p>
+<h2 id="baslik-4" tabindex="-1">Simple Network Management Protocol (SNMP)</h2>
+<ul>
+<li>Ağ cihazlarını izlemek ve yönetmek için kullanılan protokoldür</li>
+<li>Yöneticilerin ağ cihazlarını ve trafiğini izlemelerini ve yönetmelerini sağlar. Ağ cihazlarının durumları bellek, CPU, bant genişliği bilgiler iletmesine izin verir:</li>
+<li>Varsayılan olarak TCP bağlantı noktası 161'i kullanır</li>
+</ul>
+<h2 id="baslik-5" tabindex="-1">Lightweight Directory Access Protocol (LDAP)</h2>
+<ul>
+<li>Dizin hizmeti sistemlerine erişmek ve bunları sorgulamak için bir araç sağlayan protokoldür
+<ul>
+<li>Kullanıcı adları, Parolalar, Bilgisayar Hesapları, vb.</li>
+</ul>
+</li>
+<li>Tipik olarak Unix/Linux tabanlı veya Microsoft Active Directory tabanlı olarak çalışır.</li>
+<li>Varsayılan olarak TCP 389 kullanır</li>
+</ul>
+<h2 id="baslik-6" tabindex="-1">LDAP Secure (LDAPS)</h2>
+<ul>
+<li>LDAP ağ trafiğini şifrelemek için SSL kullanan güvenli bir LDAP sürümüdür.</li>
+<li>Varsayılan olarak TCP bağlantı noktası 636'yı kullanır</li>
+</ul>
+<h2 id="baslik-7" tabindex="-1">Server Message Block (SMB)</h2>
+<ul>
+<li>Microsoft ortamlarında yaygın olarak kullanılan ağ ve dosya paylaşım protokolüdür</li>
+<li>Sistemlerin dosyalarını ve yazıcılarını diğer sistemlerle paylaşmasını sağlar</li>
+<li>Varsayılan olarak TCP bağlantı noktası 445'i kullanır</li>
+</ul>
+<h2 id="baslik-8" tabindex="-1">Telnet</h2>
+<ul>
+<li>Uzak bir ana bilgisayara "güvensiz" bir şekilde bağlanmak için kullanılan eski protokoldür</li>
+<li>Veriler açık metin olarak aktarılır, bu nedenle güvensiz olarak kabul edilir</li>
+<li>Günümüzde öncelikle yönlendiriciler gibi yönetilen ağ cihazlarına seri bağlantı üzerinden erişmek için kullanılır</li>
+<li>Varsayılan olarak TCP Bağlantı Noktası 23'ü kullanır</li>
+</ul>
+<h2 id="baslik-9" tabindex="-1">Secure Shell (SSH)</h2>
+<ul>
+<li>Uzak bir ana bilgisayara güvenli bir şekilde bağlanmak için kullanılan bir kriptografik protokoldür</li>
+<li>Bir terminal konsolu kullanır</li>
+<li>Verileri açık anahtar altyapısı (PKI) ile şifreleyerek güvenli hale getirir</li>
+<li>Varsayılan olarak TCP bağlantı noktası 22'yi kullanır</li>
+</ul>
+<h2 id="baslik-10" tabindex="-1">Remote Desktop Protocol (RDP)</h2>
+<ul>
+<li>Kullanıcıların bir bilgisayara uzaktan bağlanmasına, görüntülemesine ve kontrol etmesine olanak tanıyan bir Microsoft protokolüdür</li>
+<li>Uzak bilgisayardan Windows masaüstüne erişim sağlar .</li>
+<li>Microsoft işletim sisteminde yerleşiktir.</li>
+<li>Varsayılan olarak TCP bağlantı noktası 3389'u kullanır</li>
+</ul>
+<h2 id="baslik-11" tabindex="-1">File Transfer Protocol (FTP)</h2>
+<ul>
+<li>Bilgisayar arasında dosya aktarmak için kullanılan protokoldür</li>
+<li>Yapılandırmaya göre kullanıcı adı ve parola ile kimlik doğrulaması yapabilir veya <strong>anonim</strong> girişleri kullanabilir.</li>
+<li>Veriler açık metin olarak aktarılır, bu nedenle güvensiz kabul edilir</li>
+<li>Dosyaları ve klasörleri görüntüleme, listeleme, ekleme, silme işlemleri yapılabilir.</li>
+<li>Varsayılan olarak veri Transferleri için 20, kontrol için 21 portunu kullanır.</li>
+</ul>
+<h2 id="baslik-12" tabindex="-1">Secure File Transfer Protocol (SFTP)</h2>
+<ul>
+<li>SSH üzerinden şifreli bir şekilde dosya aktarımı sağlar</li>
+<li>Varsayılan olarak TCP bağlantı noktası 22'yi kullanır (SSH ile aynı bağlantı noktası)</li>
+</ul>
+<h2 id="baslik-13" tabindex="-1">Simple Mail Transfer Protocol (SMTP)</h2>
+<ul>
+<li>E-postaları bir e-posta istemcisinden hedef e-posta sunucusuna iletmek için kullanılan e-posta protokolüdür.</li>
+<li>Varsayılan olarak TCP Bağlantı Noktası 25'i kullanır</li>
+</ul>
+<h2 id="baslik-14" tabindex="-1">Post Office Protocol Version 3 (POP3)</h2>
+<ul>
+<li>Bir e-posta sunucusundan e-postaları almak için kullanılan e-posta protokolüdür</li>
+<li>Varsayılan olarak TCP Bağlantı Noktası 110'u kullanır</li>
+</ul>
+<h2 id="baslik-15" tabindex="-1">Internet Message Access Protocol (IMAP)</h2>
+<ul>
+<li>POP3'ün yerini alan bir başka e-posta protokolüdür</li>
+<li>Kullanıcıların sunuculardaki e-postalara erişmesine ve e-postayı sunucuda okumasına ya da istemci makineye indirmesine olanak tanır</li>
+<li>Varsayılan olarak TCP bağlantı noktası 143'ü kullanır</li>
+</ul>
+<h2 id="baslik-16" tabindex="-1">Hypertext Transfer Protocol (HTTP)</h2>
+<ul>
+<li>World Wide Web (WWW) için tarama hizmetleri sağlayan protokoldür</li>
+<li>Bir internet  sayfasının içeriğini bir web sunucusundan alır.</li>
+<li>İstekler hiper metin işaretleme dilinde (HTML) yapılır ve tarayıcınıza bu formatta döndürülür</li>
+<li>Veriler düz metin olarak gönderilir</li>
+<li>Varsayılan olarak TCP Bağlantı Noktası 80'i kullanır</li>
+</ul>
+<h2 id="baslik-17" tabindex="-1">HTTP Secure (HTTPS)s</h2>
+<ul>
+<li>HTTP içeriğini şifrelemek için SSL/TLS kullanan güvenli bir HTTP sürümüdür.</li>
+<li>Açık Anahtar Altyapısı (PKI) kullanır</li>
+<li>Varsayılan olarak TCP Bağlantı Noktası 443'ü kullanır</li>
+</ul></div>
+</article>
+<article class="lesson-article"><header class="lesson-heading"><div class="course-kicker">Bölüm 10 / 11</div><h1>IP ve MAC</h1></header><div class="training-markdown"><ul>
+<li>Ağ bağdaştırıcı kartının(NIC) fiziksel adresidir ve benzersizdir.</li>
+<li>Altı bayt 48 bit 'den oluşur.</li>
+<li>İlk üç bayt (24 bit) IEEE tarafından üreticiye atanır ve cihazın hangi üretici olduğu mac adresine bakılarak anlaşılabilir</li>
+<li>Örnek bir MAC adresi :  00:21:70:6f:06<span></span> 00-21-70-6F-06-F2</li>
+<li>FF:FF:FF:FF:FF<span></span> adresi tüm cihazlara yayın yapmak (broadcast) için kullanılır.</li>
+</ul>
+<h2 id="baslik-1" tabindex="-1">Internet Protocol(IP)</h2>
+<ul>
+<li>IP Adresi, ağ üzerindeki bir cihazı benzersiz bir şekilde tanımlamak için kullanılan mantıksal bir adrestir.</li>
+<li>IP sürüm 4 (IPv4 ve IP sürüm 6 (IPv6) olarak iki Versiyon vardır:</li>
+</ul>
+<h2 id="baslik-2" tabindex="-1">IPv4</h2>
+<div class="markdown-table" tabindex="0" role="region" aria-label="Ders tablosu"><table><thead><tr><th>Gösterim</th><th>1.Oktet (8 Bit)</th><th>2.Oktet (8 Bit)</th><th>3.Oktet (8 Bit)</th><th>4.Oktet (8 Bit)</th></tr></thead><tbody><tr><td><strong>Ondalık</strong></td><td>192.</td><td>168.</td><td>1.</td><td>10</td></tr><tr><td><strong>Binary</strong></td><td>11000000</td><td>10101000</td><td>00000001</td><td>00001010</td></tr></tbody></table></div>
+<ul>
+<li>
+<p>32 ikili bitten oluşmaktadır ve her biri Dört oktete bölünmüştür.</p>
+</li>
+<li>
+<p>Her oktet ondalık sayıya dönüştürülür ve bir nokta ile ayrılır. Örnek IP adresi: 192.168.1.10</p>
+</li>
+<li>
+<p>Her bir alan bir biti ifade eder ve her bir oktet 8 bitten oluşur.</p>
+</li>
+<li>
+<p>Her bir bit yer sağdan sola doğru 2 nin kuveti artan şeklinde gösterilir.</p>
+</li>
+</ul>
+<p>Oktedi 192 olan bir IP adresini binary (ikili) forma çevirmek için, en soldan başlayarak uygun sayıda 1 eklenir. Eklenen her 1, bitin temsil ettiği 2'nin kuvveti olan bir değere karşılık gelir. Ardından, 1 eklenen değerler toplanarak kontrol edilir.</p>
+<div class="markdown-table" tabindex="0" role="region" aria-label="Ders tablosu"><table><thead><tr><th>2⁷</th><th>2⁶</th><th>2⁵</th><th>2⁴</th><th>2³</th><th>2²</th><th>2¹</th><th>2⁰</th><th></th></tr></thead><tbody><tr><td>128</td><td>64</td><td>32</td><td>16</td><td>8</td><td>4</td><td>2</td><td>1</td><td></td></tr><tr><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>128 + 64 = 192</td></tr></tbody></table></div>
+<p>Bir IP adresi iki bölüme ayrılır:</p>
+<ul>
+<li><strong>Ağ Adresi</strong>
+<ul>
+<li>Her ağı benzersiz bir şekilde tanımlar</li>
+<li>Muhasebe birimini için oluşturulan bir ağ örnek verilebilir.</li>
+</ul>
+</li>
+<li><strong>Host Adresi</strong>
+<ul>
+<li>Ağdaki her makineyi benzersiz bir şekilde tanımlar</li>
+<li>Muhasebe biriminde bulunan bir bilgisayarı örnek verebiliriz.</li>
+</ul>
+</li>
+</ul>
+<h2 id="baslik-3" tabindex="-1">IPv4 Adres Bileşenleri</h2>
+<ul>
+<li>Bir ağdaki her cihaza bir IP adresi, alt ağ maskesi ve varsayılan ağ geçidi atanır:</li>
+<li><strong>IP Adresi:</strong> Bir ağdaki her cihaza atanan benzersiz mantıksal adres.</li>
+<li><strong>Alt Ağ Maskesi(Subnet Mask):</strong> Alt Ağ Maskesi, bir cihazın hangi alt ağda olduğunu belirlemek için kullanılan bir değerdir. IP adresinin ağ kısmını ve cihazın kendisini belirler. Bu maskenin uzunluğu, belirli bir IP adresinin ağ kısmının ne kadar olduğunu belirtir. Örneğin, 255.255.255.0 (IPv4) alt ağ maskesi, son 8 bitin cihazı tanımladığını ve önceki 24 bitin ağ kısmını tanımladığını gösterir.</li>
+<li><strong>Varsayılan Ağ Geçidi(Default Gateway):</strong> Varsayılan Ağ Geçidi, yerel ağdaki cihazların diğer ağlarla iletişim kurmasını sağlayan bir ağ yönlendiricisinin IP adresidir. Bir cihaz, bir başka ağdaki bir cihaza veri göndermek istediğinde, bu veri önce varsayılan ağ geçidine iletilir ve ardından hedef ağdaki cihaza yönlendirilir. Bu, cihazın dış ağlarla iletişim kurmasını sağlar.</li>
+</ul>
+<p>Windows bilgisayarlarda <code>ipconfig</code>(Internet Protocol Configuration), linux tabanlı işletimsistemlerinde <code>ifconfig</code> (Interface Config) komutu ile bilgisayarınıza atana IP, alt ağ maskesi ve Varsayılan ağ geçidi bilgileri görülür.</p>
+<ul>
+<li>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="IPv4 Adres Bileşenleri: büyüt"><img decoding="async" class="loading-image is-shown" alt="IPv4 Adres Bileşenleri" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/b52f2876-694a-4328-878d-4a18e6267c03/ifconfig-8c9f23ab3.webp"></button></span></p>
+</li>
+<li>
+<p><span class="lesson-image"><button class="lesson-image-open" aria-label="IPv4 Adres Bileşenleri: büyüt"><img decoding="async" class="loading-image is-shown" alt="IPv4 Adres Bileşenleri" loading="lazy" src="https://storage.hackviser.com/file/hackviser-prod/trainings/sections/images/b52f2876-694a-4328-878d-4a18e6267c03/ifconfig-2-17af1c9d0.webp"></button></span></p>
+</li>
+</ul>
+<h2 id="baslik-4" tabindex="-1">IPV4 Adress Sınıfları</h2>
+<p>Ağ adreslerine göre ve büyüklüklerine göre IP adresi sınıflara ayrılmıştır.</p>
+<div class="markdown-table" tabindex="0" role="region" aria-label="Ders tablosu"><table><thead><tr><th>Sınıf</th><th>Ağ Bitleri</th><th>Host Bitleri</th><th>Adres  Aralığı</th></tr></thead><tbody><tr><td><strong>A</strong></td><td>8</td><td>24</td><td>1.0.0.0 - 126.255.255.255</td></tr><tr><td><strong>B</strong></td><td>16</td><td>16</td><td>128.0.0.0 - 191.255.255.255</td></tr><tr><td><strong>C</strong></td><td>24</td><td>8</td><td>192.0.0.0 - 223.255.255.255</td></tr></tbody></table></div>
+<ul>
+<li>Ağ bitleri o ağı gösterirken , host bitleri o ağdaki bilgisayarların gösterir.</li>
+</ul>
+<h2 id="baslik-5" tabindex="-1">Alt Ağlar(Subnet)</h2>
+<p>Alt ağlar, büyük bir ağı daha küçük ve daha yönetilebilir parçalara bölmek için kullanılan bir ağ tasarımı konseptidir. Ana ağdaki cihazları mantıksal olarak gruplayarak, ağ trafiğini daha iyi yönetmeyi ve ağ güvenliğini artırmayı sağlarlar.</p>
+<p>Alt ağlar genellikle ağdaki cihaz sayısını azaltmak, ağ trafiğini yerel seviyede tutmak ve ağ yönetimini kolaylaştırmak amacıyla kullanılır. Ayrıca, alt ağlar, ağdaki farklı departmanlar veya işlevler arasında güvenlik duvarları oluşturarak ağ güvenliğini artırabilirler.</p>
+<p>Alt ağlar, alt ağ maskesi (subnet mask) adı verilen bir değerle tanımlanır. Alt ağ maskesi, bir IP adresinin ağ kısmını ve cihaz kısmını ayırt etmek için kullanılır. Örneğin, 255.255.255.0  alt ağ maskesi, son 8 bitin cihazı tanımladığını ve önceki 24 bitin ağı tanımladığını belirtir.</p>
+<p>Bu şekilde, alt ağlar, ağ yöneticilerine ağlarını daha iyi organize etme ve yönetme esnekliği sağlar ve ağdaki performansı ve güvenliği artırır.</p>
+<h3 id="baslik-6" tabindex="-1">Alt Ağlarda  CIDR(Classless Inter-Domain Routing) Gösterimi</h3>
+<p>Alt Ağ Maskesinin ne olduğunu belirtmenin kısa yoludur.</p>
+<ul>
+<li>192.168.1.0 /24  şeklinde gösterilir. IP adresi 192.168.1.0 olduğunu gösterirken  ve alt ağ adresi adresinin 255.255.255.0 olduğunu gösterir</li>
+<li>/24 = 11111111.11111111.11111111.00000000</li>
+<li>/24 = 255.255.255.0</li>
+</ul>
+<h3 id="baslik-7" tabindex="-1">Hosts</h3>
+<p>Bir ağda kaç bilgisayar olduğunu bulmak için host bitleri sayısı 2 nin üssünün 2 eksiği formülü ile bulunur.</p>
+<ul>
+<li>Bir ağda, ağ adresini tanımlamak için ve tüm cihazların yayın yapabildiği yayın adresi vardır.</li>
+<li>İki çıkarıyoruz ağ adresi ve yayın adresi içerir.</li>
+</ul>
+<p>192.168.1.0 /24   adresi için kaç tane bilgisayar  IP adresi verilebileceği gösterilmiştir.</p>
+<p><strong>Ağ Bitleri:</strong> 11111111.11111111.11111111.00000000 / 24
+<strong>Host Bitleri:</strong> 00000000.00000000.00000000.11111111</p>
+<p>2⁸-2  = <strong>254</strong>  adet bilgisayar bu ağda adreslenebilir.</p>
+<h2 id="baslik-8" tabindex="-1">Genel ve Özel IP Adresleri</h2>
+<h4 id="baslik-9" tabindex="-1">Genel IP Adresleri</h4>
+<ul>
+<li>Genel IP adresleri, internet üzerindeki cihazların birbirleriyle iletişim kurması için kullanılan, genellikle İnternet Servis Sağlayıcıları (ISS) tarafından atanmış olan benzersiz global IP adresleridir.</li>
+<li>İnternet üzerindeki herhangi bir cihaz tarafından erişilebilir ve tanınabilir.</li>
+<li>Bu adreslerin ataması, küresel bir IP adresi havuzundan yapılmaktadır ve uluslar arası kuruluşlar tarafından yönetilmektedir.</li>
+<li>Genel IP adresleri, internete doğrudan erişilebilir ve genellikle halka açık sunucular, web siteleri, e-posta sunucuları vb. için kullanılır.</li>
+</ul>
+<h4 id="baslik-10" tabindex="-1">Özel IP Adresleri</h4>
+<ul>
+<li>Özel IP adresleri, yerel ağlarda kullanılan ve internet üzerinde kullanılmayan, benzersiz IP adresleridir.</li>
+<li>Özel IP adresleri, RFC 1918 standartlarına uygun olarak belirlenmiş özel adres aralıklarından atanır.</li>
+<li>Bu adresler, LAN (Yerel Ağ) veya ev ağlarında kullanılır ve internete doğrudan erişilemez.</li>
+<li>Özel IP adresleri, NAT (Network Address Translation) kullanılarak internete erişim sağlayan cihazlar (örneğin, ev yönlendiricileri) tarafından genel IP adresleriyle çevrilir</li>
+</ul>
+<div class="markdown-table" tabindex="0" role="region" aria-label="Ders tablosu"><table><thead><tr><th>Tür</th><th>Başlangıç IP Adresi</th><th>Bitiş IP Adresi</th><th>Alt Ağ Maskesi</th></tr></thead><tbody><tr><td>Genel</td><td>0.0.0.0</td><td>126.255.255.255</td><td>0.0.0.0/1</td></tr><tr><td></td><td>128.0.0.0</td><td>191.255.255.255</td><td>128.0.0.0/2</td></tr><tr><td></td><td>192.0.0.0</td><td>223.255.255.255</td><td>192.0.0.0/3</td></tr><tr><td></td><td>224.0.0.0</td><td>239.255.255.255</td><td>224.0.0.0/4</td></tr><tr><td></td><td>240.0.0.0</td><td>255.255.255.254</td><td>240.0.0.0/4</td></tr><tr><td>Özel</td><td>10.0.0.0</td><td>10.255.255.255</td><td>10.0.0.0/8</td></tr><tr><td></td><td>172.16.0.0</td><td>172.31.255.255</td><td>172.16.0.0/12</td></tr><tr><td></td><td>192.168.0.0</td><td>192.168.255.255</td><td>192.168.0.0/16</td></tr><tr><td></td><td>169.254.0.0</td><td>169.254.255.255</td><td>169.254.0.0/16</td></tr></tbody></table></div>
+<p><strong>Geri Döngü Adresi - The Loopback Address</strong></p>
+<p>Genellikle 127.0.0.1 şeklinde ifade edilen ve bilgisayar ağlarında kullanılan bir IP adresidir. Bu adres, bilgisayarın kendi ağ kartına yönlendirilen verilerin dönüp geri geldiği sanal bir adresdir. Loopback adresi, bir bilgisayarın kendi kendine iletişim kurması ve ağ uygulamalarını test etmesi için kullanılır.</p>
+<p>Bir web geliştiricisi, yerel olarak bir web sunucusu çalıştırıyorsa ve bu sunucuya tarayıcıdan erişmek istiyorsa, web tarayıcısında <a href="http://127.0.0.1" target="_blank" rel="noopener noreferrer">http://127.0.0.1</a> veya <a href="http://localhost" target="_blank" rel="noopener noreferrer">http://localhost</a> adresini kullanabilir. Bu adresler, bilgisayarın kendi kendine dönük iletişimini sağlar ve böylece geliştirici, web uygulamasını yerel makinesinde test edebilir.</p></div>
+</article>
+<article class="lesson-article"><header class="lesson-heading"><div class="course-kicker">Bölüm 11 / 11</div><h1>IP Subneting</h1></header><div class="training-markdown"><ul>
+<li>IP Subneting, IP (Internet Protocol) adreslerini daha küçük alt ağlara bölme işlemidir. Bu, ağ yöneticilerinin daha etkili bir şekilde IP adreslerini tahsis etmelerini ve ağ trafiğini yönetmelerini sağlar.</li>
+<li>IP adreslerini mantıksal olarak gruplandırarak ağ trafiğini yönlendirme ve ağ segmentasyonunu kolaylaştırır.</li>
+<li>A, B veya C sınıfı bir ağdan daha fazla alt ağ (alt ağ) oluşturmak için host bitlerinden ödünç alınarak alt ağlar oluşturulur.</li>
+<li>Host bitinden ödünç alındığında yeni alt ağlar oluşur ve ağda kullanılabilecek IP adresi sayısı azalır.</li>
+<li>Her alt ağ, kendi IP adres aralığına ve alt ağ maskesine sahiptir.</li>
+<li>Alt ağın ilk adresi (network adresi), son adresi (broadcast adresi), ve kullanılabilir ilk ve son IP adresleri belirlenir.</li>
+</ul>
+<h2 id="baslik-1" tabindex="-1">FLSM ve  VLSM</h2>
+<h3 id="baslik-2" tabindex="-1">FLSM (Fixed Length Subnet Masking)</h3>
+<p>FLSM, tüm subnetlerin aynı boyutta olacağı şekilde bir IP adres alanını bölme yöntemidir. Bu yaklaşım, basit ve düzenli olması sebebiyle yönetimi kolaylaştırır, ancak IP adreslerinin verimsiz kullanımına yol açabilir.</p>
+<p><strong>Örnek:</strong>
+192.168.1.0/24 ağ adresini 4 eşit host sayılı alt ağ bölmek için aşağıdaki adımlar uygulanır.</p>
+<p><strong>1.Alt ağ maskesi Bulma</strong></p>
+<ul>
+<li>Dört eşit subnete bölebilmek için 2 adet bit  (2^2=4 ) ödünç alınır.
+<ul>
+<li>
+<p>Bölünmeden önce  Ağ adresinin alt ağ maskesi</p>
+<ul>
+<li>CIDR:  /24</li>
+<li>Binay: 11111111.11111111.11111111.00000000</li>
+<li>Ondalık gösterim: 255.255.255.0</li>
+</ul>
+</li>
+<li>
+<p>2 adet  ödünç bit alındığında yeni alt ağ maskesi:</p>
+<ul>
+<li>CIDR:  /26</li>
+<li>Binay: 11111111.11111111.11111111.<strong>11</strong>000000</li>
+<li>Ondalık gösterim: 255.255.255.192</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p>Ödünç alınan oktet ile ağların ağ adresleri bulunur</p>
+<p><strong>2.Ağ adresleri Hesaplama</strong></p>
+<div class="markdown-table" tabindex="0" role="region" aria-label="Ders tablosu"><table><thead><tr><th></th><th>2⁷</th><th>2⁶</th><th>2⁵</th><th>2⁴</th><th>2³</th><th>2²</th><th>2¹</th><th>2⁰</th><th>Alt Ağın Başlangıç Adresi</th></tr></thead><tbody><tr><td></td><td><strong>1</strong></td><td><strong>1</strong></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td></td></tr><tr><td>192.168.1.</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>192.168.1.</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>64</td></tr><tr><td>192.168.1.</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>128</td></tr><tr><td>192.168.1.</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>192</td></tr></tbody></table></div>
+<p><strong>Ağ adresleri</strong></p>
+<div class="markdown-table" tabindex="0" role="region" aria-label="Ders tablosu"><table><thead><tr><th style="text-align: left;">Alt Ağlar</th><th style="text-align: left;">Ağ Adresi</th><th style="text-align: left;">Kullanılabilir Host Aralığı</th><th style="text-align: left;">Broadcast Adresi</th></tr></thead><tbody><tr><td style="text-align: left;"><strong>1.</strong></td><td style="text-align: left;">192.168.1.0/26</td><td style="text-align: left;">192.168.1.1 - 192.168.1.62</td><td style="text-align: left;">192.168.1.63</td></tr><tr><td style="text-align: left;"><strong>2.</strong></td><td style="text-align: left;">192.168.1.64/26</td><td style="text-align: left;">192.168.1.65 - 192.168.1.126</td><td style="text-align: left;">192.168.1.127</td></tr><tr><td style="text-align: left;"><strong>3.</strong></td><td style="text-align: left;">192.168.1.128/26</td><td style="text-align: left;">192.168.1.129 - 192.168.1.190</td><td style="text-align: left;">192.168.1.191</td></tr><tr><td style="text-align: left;"><strong>4.</strong></td><td style="text-align: left;">192.168.1.192/26</td><td style="text-align: left;">192.168.1.193 - 192.168.1.254</td><td style="text-align: left;">192.168.1.255</td></tr></tbody></table></div>
+<h2 id="baslik-3" tabindex="-1">VLSM (Variable Length Subnet Masking)</h2>
+<p>VLSM, subnetlerin farklı boyutlarda olabileceği bir IP adresi bölme yöntemidir. Bu yaklaşım, IP adreslerinin daha verimli kullanımını sağlar çünkü her subnetin ihtiyaç duyduğu adres sayısına göre ayarlanabilir.</p>
+<p><strong>Örnek</strong></p>
+<ol>
+<li>Alt ağ : 50 cihaz</li>
+<li>Alt Ağ : 30 cihaz</li>
+<li>Alt Ağ : 10 cihaz</li>
+<li>Alt Ağ : 2 cihaz</li>
+</ol>
+<p>192.168.1.0/24 ağ adresi için oluşturulacak alt ağlar ve bu ağlarda kullanılacak cihaz sayılarına göre alt ağlara bölmek için aşağıdaki adımlar uygulanır.</p>
+<p><strong>1.Alt ağ maskelerini Bulma</strong>:</p>
+<ul>
+<li>
+<p>Cihaz sayısına göre host biti bulunur ve host bitinin haricinde kalan bitler alt ağ maskesini verir.</p>
+</li>
+<li>
+<p>Adreslenebilir host veya cihaz sayısını bulabilmek için <code>2^n-2</code> formülü kullanılır. Buradaki n host bitini ifade eder.</p>
+<p><strong>1. Ağ -  50 cihaz</strong></p>
+<ul>
+<li>2⁶ - 2 = 62</li>
+<li>6 bitlik bir host biti alınılarak yeterli sayıda IP oluşturulur.</li>
+<li>Host : 00000000.00000000.00000000.00111111</li>
+<li>Alt Ağ Maskesi: 11111111.11111111.11111111.11000000 (/26)</li>
+</ul>
+<p><strong>2. Ağ -  30 cihaz</strong></p>
+<ul>
+<li>2⁵ - 2 = 30</li>
+<li>5 bitlik bir host biti alınılarak yeterli sayıda IP oluşturulur.</li>
+<li>Host : 00000000.00000000.00000000.00011111</li>
+<li>Alt Ağ Maskesi: 11111111.11111111.11111111.11100000 (/27)</li>
+</ul>
+<p><strong>3. Ağ -  10 cihaz</strong></p>
+<ul>
+<li>2⁴ - 2 = 14</li>
+<li>4 bitlik bir host biti alınılarak yeterli sayıda IP oluşturulur.</li>
+<li>Host : 00000000.00000000.00000000.00001111</li>
+<li>Alt Ağ Maskesi: 11111111.11111111.11111111.11110000 (/28)</li>
+</ul>
+<p><strong>4. Ağ -  2 cihaz</strong></p>
+<ul>
+<li>2² - 2 = 2</li>
+<li>2 bitlik bir host biti alınılarak yeterli sayıda IP oluşturulur.</li>
+<li>Host : 00000000.00000000.00000000.00000011</li>
+<li>Alt Ağ Maskesi: 11111111.11111111.11111111.11111100 (/30)</li>
+</ul>
+</li>
+</ul>
+<p><strong>2.Ağ adresleri Hesaplama</strong></p>
+<p>VLSM'de, alt ağlar başlangıçta en küçükten sıralanır ve adres oluşturulur.
+Diğer ağların başlangıç adresi alt ağ maskesine ve önceki  ağın bitiş adresine göre belirlenir.</p>
+<p><code>Bir önceki ağın host bitleri + 1 formülü ile ağın başlangıç adresi belirlenir </code></p>
+<p>Son Okted</p>
+<div class="markdown-table" tabindex="0" role="region" aria-label="Ders tablosu"><table><thead><tr><th></th><th>2⁷</th><th>2⁶</th><th>2⁵</th><th>2⁴</th><th>2³</th><th>2²</th><th>2¹</th><th>2⁰</th><th>Ağ Adresi</th></tr></thead><tbody><tr><td>1.Ağ</td><td><strong>1</strong></td><td><strong>1</strong></td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>192.168.1.<strong>0</strong>\26</td></tr><tr><td>2.Ağ</td><td><strong>1</strong></td><td><strong>1</strong></td><td><strong>1</strong></td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>192.168.1.<strong>64</strong>\27</td></tr><tr><td>3.Ağ</td><td><strong>1</strong></td><td><strong>1</strong></td><td><strong>1</strong></td><td><strong>1</strong></td><td>X</td><td>X</td><td>X</td><td>X</td><td>192.168.1.<strong>96</strong>\28</td></tr><tr><td>4.Ağ</td><td><strong>1</strong></td><td><strong>1</strong></td><td><strong>1</strong></td><td><strong>1</strong></td><td><strong>1</strong></td><td><strong>1</strong></td><td>X</td><td>X</td><td>192.168.1.<strong>112</strong>\30</td></tr></tbody></table></div></div>
+</article>
+
+    <script src="../assets/app.js"></script>
+</body>
+</html>
