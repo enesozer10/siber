@@ -10,13 +10,20 @@
     <nav id="menu"></nav>
 
     <main class="ana">
-        <h1 id="dersler">Dersler</h1>
-        <ol id="ders-listesi" class="ders-listesi"></ol>
+        <div class="arama" id="ara">
+            <input id="ara-kutu" type="search" placeholder="Ara: kelime veya başlık (örn. tcp, subnet, osi)" autocomplete="off">
+            <div id="ara-sonuc" hidden></div>
+        </div>
 
-        <section id="notlar-bolumu" hidden>
-            <h1 id="notlar">Notlarım</h1>
-            <ol id="not-listesi" class="ders-listesi"></ol>
-        </section>
+        <div id="liste-alani">
+            <h1 id="dersler">Dersler</h1>
+            <ol id="ders-listesi" class="ders-listesi"></ol>
+
+            <section id="notlar-bolumu" hidden>
+                <h1 id="notlar">Notlarım</h1>
+                <ol id="not-listesi" class="ders-listesi"></ol>
+            </section>
+        </div>
     </main>
 
     <script src="assets/app.js"></script>

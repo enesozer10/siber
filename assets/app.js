@@ -18,6 +18,7 @@ const dersler = [
   { ad: "Metasploit ile Framework Kullanımı", dosya: "metasploit-ile-framework-kullanimi.html" }
 ];
 
+
 // Kendi notların için (notlarim/ klasörüne koy). Boşsa hiç görünmez.
 const notlar = [
   // { ad: "Komut Listem", dosya: "komutlar.html" },
@@ -50,6 +51,7 @@ if (!menu) {
 menu.innerHTML =
   `<button id="sb-ac" aria-label="Menüyü aç">☰</button>` +
   `<a class="marka" href="${kok}index.html">Siber Güvenlik</a>` +
+  `<a class="ust-link ara-link" href="${kok}index.html#ara">Ara</a>` +
   `<a class="ust-link" href="${kok}index.html#dersler">Dersler</a>` +
   (notlar.length ? `<a class="ust-link" href="${kok}index.html#notlar">Notlarım</a>` : "");
 
@@ -152,18 +154,6 @@ function anaListeCiz() {
   if (nb) nb.hidden = notlar.length === 0;
 }
 
-/* ---------- Her dersin kaç bölümlü olduğunu dosyadan say ---------- */
-async function bolumSayisi(klasor, dosya) {
-  try {
-    const r = await fetch(kok + klasor + "/" + dosya);
-    if (!r.ok) return null;
-    const t = await r.text();
-    return (t.match(/<article[^>]*lesson-article/g) || []).length;
-  } catch (e) {
-    return null;
-  }
-}
-
 /* ---------- En üste dön ---------- */
 const yukari = document.createElement("button");
 yukari.id = "yukari";
@@ -183,9 +173,233 @@ if (makaleler.length) {
 }
 anaListeCiz();
 
-Promise.all([
+/* =====================================================================
+   ARAMA
+   ===================================================================== */
+
+/* Türkçe harfleri sadeleştir (ağ = ag, IP = ip). Uzunluğu değiştirmez. */
+const KATLA = { "İ": "i", "I": "i", "ı": "i", "Ş": "s", "ş": "s", "Ğ": "g", "ğ": "g",
+                "Ü": "u", "ü": "u", "Ö": "o", "ö": "o", "Ç": "c", "ç": "c", "â": "a", "î": "i", "û": "u" };
+const fold = t => t.replace(/[İIıŞşĞğÜüÖöÇçâîû]/g, c => KATLA[c]).toLowerCase();
+
+/* Tam kelime: kelimenin önünde ve arkasında harf/rakam olmamalı */
+const kelimeRe = k => new RegExp("(?<![a-z0-9])" + k + "(?![a-z0-9])", "g");
+
+function aralikBul(f, res) {
+  const r = [];
+  res.forEach(re => {
+    re.lastIndex = 0;
+    let m;
+    while ((m = re.exec(f))) r.push([m.index, m.index + m[0].length]);
+  });
+  r.sort((x, y) => x[0] - y[0]);
+  const out = [];
+  r.forEach(x => {
+    const son = out[out.length - 1];
+    if (son && x[0] <= son[1]) son[1] = Math.max(son[1], x[1]);
+    else out.push(x);
+  });
+  return out;
+}
+
+function isaretliHtml(metin, res) {
+  const f = fold(metin);
+  if (f.length !== metin.length) return esc(metin);
+  let html = "", son = 0;
+  aralikBul(f, res).forEach(([a, b]) => {
+    html += esc(metin.slice(son, a)) + "<mark>" + esc(metin.slice(a, b)) + "</mark>";
+    son = b;
+  });
+  return html + esc(metin.slice(son));
+}
+
+/* Bir dersin dosyasını okuyup bölümlerine ayır */
+async function dersYukle(klasor, d) {
+  try {
+    const r = await fetch(kok + klasor + "/" + d.dosya);
+    if (!r.ok) return null;
+    const doc = new DOMParser().parseFromString(await r.text(), "text/html");
+    // Blok etiketlerin arasına boşluk koy ki kelimeler birbirine yapışmasın
+    doc.querySelectorAll("p,li,h1,h2,h3,h4,h5,h6,div,td,th,tr,pre,br,header,ul,ol,table").forEach(e => {
+      e.prepend(" ");
+      e.append(" ");
+    });
+    return [...doc.querySelectorAll("article.lesson-article")].map(a => {
+      const h1 = a.querySelector("h1");
+      const metin = a.textContent.replace(/\s+/g, " ").trim();
+      const g = a.querySelector(".training-markdown");
+      const govde = (g ? g.textContent : a.textContent).replace(/\s+/g, " ").trim();
+      return {
+        govde,
+        gf: fold(govde),
+        baslik: h1 ? h1.textContent.trim() : "Bölüm",
+        basliklar: [...a.querySelectorAll("h1,h2,h3,h4,h5")].map(h => h.textContent.replace(/\s+/g, " ").trim()),
+        metin,
+        f: fold(metin),
+      };
+    });
+  } catch (e) {
+    return null;
+  }
+}
+
+let indeks = [];
+let indeksHazir = false;
+const yuklenecekler = [
   ...dersler.map(d => ["dersler", d]),
   ...notlar.map(d => ["notlarim", d]),
-].map(async ([klasor, d]) => {
-  sayilar[klasor + d.dosya] = await bolumSayisi(klasor, d.dosya);
-})).then(() => { yanMenuCiz(); anaListeCiz(); });
+];
+const indeksSoz = Promise.all(yuklenecekler.map(async ([klasor, d]) => {
+  const bolumler = await dersYukle(klasor, d);
+  sayilar[klasor + d.dosya] = bolumler ? bolumler.length : null;
+  return bolumler ? { klasor, d, bolumler } : null;
+})).then(liste => {
+  indeks = liste.filter(Boolean);
+  indeksHazir = true;
+  yanMenuCiz();
+  anaListeCiz();
+});
+
+function aramaYap(q) {
+  const kelimeler = fold(q).split(/[^a-z0-9]+/).filter(Boolean);
+  if (!kelimeler.length || kelimeler.join("").length < 2) return null;
+  const res = kelimeler.map(kelimeRe);
+  const hepsi = f => res.every(re => { re.lastIndex = 0; return re.test(f); });
+  const sonuc = [];
+
+  indeks.forEach(({ klasor, d, bolumler }) => {
+    if (hepsi(fold(d.ad))) sonuc.push({ tur: "ders", puan: 200, klasor, d, n: 0, say: bolumler.length });
+    bolumler.forEach((b, i) => {
+      if (!hepsi(b.f)) return;
+      const bas = b.basliklar.find(h => hepsi(fold(h)));
+      let adet = 0;
+      res.forEach(re => { re.lastIndex = 0; adet += (b.f.match(re) || []).length; });
+      sonuc.push({ tur: "bolum", puan: (bas ? 100 : 0) + Math.min(adet, 50), klasor, d, n: i, b, bas });
+    });
+  });
+  sonuc.sort((x, y) => y.puan - x.puan);
+  return { kelimeler, res, sonuc };
+}
+
+function parcaHtml(o, res) {
+  if (o.tur === "ders") return `${o.say} bölümlü ders`;
+  if (o.bas) return `<span class="ara-etiket">Başlık</span> ${isaretliHtml(o.bas, res)}`;
+  const ilk = o.b.gf.length === o.b.govde.length ? aralikBul(o.b.gf, res)[0] : null;
+  if (!ilk) return isaretliHtml(o.b.baslik, res);
+  const bas = Math.max(0, ilk[0] - 60);
+  const son = Math.min(o.b.govde.length, ilk[1] + 110);
+  const parca = o.b.govde.slice(bas, son);
+  return (bas > 0 ? "… " : "") + isaretliHtml(parca, res) + (son < o.b.govde.length ? " …" : "");
+}
+
+const araKutu = document.getElementById("ara-kutu");
+if (araKutu) {
+  const araSonuc = document.getElementById("ara-sonuc");
+  const listeAlani = document.getElementById("liste-alani");
+  let sonKelimeler = [];
+  let zamanlayici;
+
+  async function araCalistir() {
+    const q = araKutu.value.trim();
+    if (!q) {
+      araSonuc.hidden = true;
+      araSonuc.innerHTML = "";
+      listeAlani.hidden = false;
+      return;
+    }
+    araSonuc.hidden = false;
+    listeAlani.hidden = true;
+    if (!indeksHazir) {
+      araSonuc.innerHTML = `<div class="ara-bilgi">Dersler taranıyor…</div>`;
+      await indeksSoz;
+      if (araKutu.value.trim() !== q) return;
+    }
+    if (!indeks.length) {
+      araSonuc.innerHTML = `<div class="ara-bilgi">Arama için siteyi Live Server ile aç (dosyaya çift tıklayarak açınca çalışmaz).</div>`;
+      return;
+    }
+    const a = aramaYap(q);
+    if (!a) {
+      araSonuc.innerHTML = `<div class="ara-bilgi">En az 2 harf yaz.</div>`;
+      return;
+    }
+    sonKelimeler = a.kelimeler;
+    if (!a.sonuc.length) {
+      araSonuc.innerHTML = `<div class="ara-bilgi">Sonuç bulunamadı. (Tam kelime aranır: "tc" yazınca "tcp" çıkmaz.)</div>`;
+      return;
+    }
+    const goster = a.sonuc.slice(0, 60);
+    araSonuc.innerHTML =
+      `<div class="ara-ozet">${a.sonuc.length} sonuç${a.sonuc.length > 60 ? " (ilk 60 gösteriliyor)" : ""}</div>` +
+      goster.map(o => {
+        const yol = o.tur === "ders"
+          ? `${esc(o.d.ad)}<span class="ara-etiket">Ders</span>`
+          : `${esc(o.d.ad)} › ${o.n + 1}. ${esc(o.b.baslik)}`;
+        const href = `${kok}${o.klasor}/${o.d.dosya}` + (o.tur === "bolum" ? `#bolum-${o.n + 1}` : "");
+        return `<a class="ara-oge" href="${href}" data-dosya="${esc(o.d.dosya)}" data-n="${o.n}">` +
+               `<div class="ara-yol">${yol}</div><div class="ara-parca">${parcaHtml(o, a.res)}</div></a>`;
+      }).join("");
+  }
+
+  araKutu.addEventListener("input", () => {
+    clearTimeout(zamanlayici);
+    zamanlayici = setTimeout(araCalistir, 200);
+  });
+  araKutu.addEventListener("keydown", e => {
+    if (e.key === "Escape") { araKutu.value = ""; araCalistir(); }
+  });
+  araSonuc.addEventListener("click", e => {
+    const a = e.target.closest(".ara-oge");
+    if (!a) return;
+    try {
+      sessionStorage.setItem("siber-ara", JSON.stringify({ k: sonKelimeler, d: a.dataset.dosya, b: +a.dataset.n + 1 }));
+    } catch (err) {}
+  });
+
+  const araLink = document.querySelector(".ara-link");
+  if (araLink) araLink.addEventListener("click", e => {
+    e.preventDefault();
+    document.getElementById("ara").scrollIntoView();
+    araKutu.focus();
+  });
+  if (location.hash === "#ara") araKutu.focus();
+}
+
+/* Arama sonucundan gelince bulunan kelimeleri sayfada işaretle ve oraya kaydır */
+function aramaIsaretiUygula() {
+  let v = null;
+  try {
+    v = JSON.parse(sessionStorage.getItem("siber-ara"));
+    sessionStorage.removeItem("siber-ara");
+  } catch (e) { return; }
+  if (!v || v.d !== suAnDosya || v.b !== aktif + 1) return;
+
+  const res = v.k.map(kelimeRe);
+  const kap = makaleler[aktif];
+  const gezgin = document.createTreeWalker(kap, NodeFilter.SHOW_TEXT);
+  const dugumler = [];
+  while (gezgin.nextNode()) dugumler.push(gezgin.currentNode);
+
+  dugumler.forEach(n => {
+    const s = n.nodeValue;
+    const f = fold(s);
+    if (f.length !== s.length) return;
+    const ar = aralikBul(f, res);
+    if (!ar.length) return;
+    const parca = document.createDocumentFragment();
+    let son = 0;
+    ar.forEach(([a, b]) => {
+      if (a > son) parca.append(s.slice(son, a));
+      const m = document.createElement("mark");
+      m.className = "ara-isaret";
+      m.textContent = s.slice(a, b);
+      parca.append(m);
+      son = b;
+    });
+    if (son < s.length) parca.append(s.slice(son));
+    n.replaceWith(parca);
+  });
+  const ilk = kap.querySelector(".ara-isaret");
+  if (ilk) ilk.scrollIntoView({ block: "center" });
+}
+if (makaleler.length) aramaIsaretiUygula();

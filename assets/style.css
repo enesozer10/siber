@@ -105,6 +105,31 @@ body {
 .ders-listesi .ad { flex: 1; font-weight: 600; }
 .ders-listesi small { color: #64748b; white-space: nowrap; }
 
+/* ===== Arama ===== */
+[hidden] { display: none !important; }
+.arama { max-width: 900px; margin: 0 auto 26px; scroll-margin-top: 80px; }
+#ara-kutu {
+    width: 100%; box-sizing: border-box; padding: 14px 18px; font-size: 1.05rem;
+    border: 2px solid #dbe3ee; border-radius: 10px; background: #fff; color: #1a252f; outline: none;
+}
+#ara-kutu:focus { border-color: #0d6efd; }
+#ara-sonuc { margin-top: 14px; display: grid; gap: 10px; }
+.ara-ozet, .ara-bilgi { color: #64748b; font-size: 0.92rem; }
+.ara-oge {
+    display: block; background: #fff; padding: 14px 18px; border-radius: 10px;
+    text-decoration: none; color: #1a252f; border-left: 5px solid #94a3b8;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+.ara-oge:hover { border-left-color: #0d6efd; box-shadow: 0 4px 14px rgba(13,110,253,0.18); }
+.ara-yol { font-weight: 600; font-size: 0.95rem; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.ara-etiket {
+    font-size: 0.72rem; background: #e7f0ff; color: #0d6efd;
+    padding: 2px 8px; border-radius: 20px; font-weight: 700;
+}
+.ara-parca { margin-top: 6px; color: #475569; font-size: 0.92rem; line-height: 1.5; }
+mark, .ara-isaret { background: #fde68a; color: inherit; border-radius: 3px; padding: 0 2px; }
+.training-markdown pre mark { color: #1e293b; }
+
 /* ===== Bölümler arası ilerleme ===== */
 .lesson-article.gizli { display: none; }
 .pager {
